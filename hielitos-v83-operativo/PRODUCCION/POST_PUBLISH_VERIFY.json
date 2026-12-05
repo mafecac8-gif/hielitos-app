@@ -1,0 +1,67 @@
+{
+  "cxc_live": {
+    "ss": 12388.0,
+    "reg": 930.0,
+    "total": 13318.0
+  },
+  "cxc_pre": {
+    "ss": 12388.0,
+    "reg": 930.0,
+    "total": 13318.0
+  },
+  "cxc_unchanged": true,
+  "stock_live": {
+    "Cubo": -45,
+    "Cilindro": -385
+  },
+  "stock_pre": {
+    "Cubo": -45,
+    "Cilindro": -385
+  },
+  "stock_unchanged": true,
+  "counts": {
+    "sales": [
+      1482,
+      1482
+    ],
+    "movements": [
+      291,
+      291
+    ],
+    "expenses": [
+      241,
+      241
+    ],
+    "activos_eq": true,
+    "maintenance_eq": true,
+    "checks_eq": true
+  },
+  "folio_890": {
+    "client": "SS Nacajuca 1",
+    "date": "2026-12-01",
+    "paid": 380,
+    "debt": 0,
+    "status": "Pagado",
+    "total": 380,
+    "lastPayDate": "2026-12-05",
+    "lastPayMethod": "Transferencia"
+  },
+  "folio_891": {
+    "client": "SS Nacajuca 3",
+    "date": "2026-12-01",
+    "paid": 247,
+    "debt": 0,
+    "status": "Pagado",
+    "total": 247,
+    "lastPayDate": "2026-12-05",
+    "lastPayMethod": "Transferencia"
+  },
+  "inventory_adjust_still_deferred": {
+    "if_physical_86_317": {
+      "Cubo": 131,
+      "Cilindro": 702
+    },
+    "applied": false
+  },
+  "migration_epoch_present": null
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v8.3-operativo-r2",
+  "status": "NOT_TESTED",
+  "approved": false,
+  "blocker": true,
+  "reason": "No se ejecutó la validación integral de 5 dispositivos (3 celulares + 2 computadoras) sobre backend de pruebas con cola durable, conflictos y recuperación. Las pruebas actuales cubren UI/local/Excel/aislamiento únicamente.",
+  "required_before_go": [
+    "Backend de pruebas independiente (no producción)",
+    "Flujo app → IDB → cola → backend → confirmación → otro dispositivo",
+    "Ventas/cobros/ediciones/eliminaciones concurrentes",
+    "Conciliación Excel concurrente",
+    "Offline + reintento + interrupción mid-sync",
+    "Prevención de reaparición de eliminados y de overwrite por clientes viejos"
+  ]
+}

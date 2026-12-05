@@ -1,0 +1,136 @@
+{
+  "version": "v8.3-operativo-r2-prod",
+  "PASS": 10,
+  "FAIL": 0,
+  "rows": [
+    {
+      "id": "VERSION",
+      "status": "PASS",
+      "meta": {
+        "version": "v8.3-operativo-r2-prod",
+        "safe": true,
+        "cloudDisabled": false,
+        "exceljs": true,
+        "inline": true,
+        "hasUrl": true,
+        "sec": {
+          "isolated": false,
+          "cloudDisabled": false,
+          "version": "v8.3-operativo-r2-prod",
+          "production": true
+        }
+      }
+    },
+    {
+      "id": "SAFE-TEST-ON-VIA-QUERY",
+      "status": "PASS",
+      "meta": {
+        "version": "v8.3-operativo-r2-prod",
+        "safe": true,
+        "cloudDisabled": false,
+        "exceljs": true,
+        "inline": true,
+        "hasUrl": true,
+        "sec": {
+          "isolated": false,
+          "cloudDisabled": false,
+          "version": "v8.3-operativo-r2-prod",
+          "production": true
+        }
+      }
+    },
+    {
+      "id": "EXCELJS",
+      "status": "PASS",
+      "meta": {
+        "version": "v8.3-operativo-r2-prod",
+        "safe": true,
+        "cloudDisabled": false,
+        "exceljs": true,
+        "inline": true,
+        "hasUrl": true,
+        "sec": {
+          "isolated": false,
+          "cloudDisabled": false,
+          "version": "v8.3-operativo-r2-prod",
+          "production": true
+        }
+      }
+    },
+    {
+      "id": "HAS-SUPABASE-URL",
+      "status": "PASS",
+      "meta": {
+        "version": "v8.3-operativo-r2-prod",
+        "safe": true,
+        "cloudDisabled": false,
+        "exceljs": true,
+        "inline": true,
+        "hasUrl": true,
+        "sec": {
+          "isolated": false,
+          "cloudDisabled": false,
+          "version": "v8.3-operativo-r2-prod",
+          "production": true
+        }
+      }
+    },
+    {
+      "id": "NO-CLOUD-DISABLED-FLAG",
+      "status": "PASS",
+      "meta": {
+        "version": "v8.3-operativo-r2-prod",
+        "safe": true,
+        "cloudDisabled": false,
+        "exceljs": true,
+        "inline": true,
+        "hasUrl": true,
+        "sec": {
+          "isolated": false,
+          "cloudDisabled": false,
+          "version": "v8.3-operativo-r2-prod",
+          "production": true
+        }
+      }
+    },
+    {
+      "id": "HIST-UI",
+      "status": "PASS",
+      "hist": {
+        "toggle": true,
+        "list": true,
+        "excelEnabled": true
+      }
+    },
+    {
+      "id": "EXCEL-ENABLED",
+      "status": "PASS",
+      "hist": {
+        "toggle": true,
+        "list": true,
+        "excelEnabled": true
+      }
+    },
+    {
+      "id": "LOCAL-SALE",
+      "status": "PASS",
+      "found": true
+    },
+    {
+      "id": "LOCAL-PERSIST",
+      "status": "PASS",
+      "persisted": true
+    },
+    {
+      "id": "SUPABASE-READ",
+      "status": "PASS",
+      "pull": {
+        "ok": true,
+        "status": 200,
+        "n": 1
+      }
+    }
+  ],
+  "note": "Validated under ?safeTest=1 (no cloud writes). Full multi-device sync still requires post-migration confirmation.",
+  "cloud_writes": false
+}

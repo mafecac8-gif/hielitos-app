@@ -1,0 +1,68 @@
+{
+  "isolated": true,
+  "production_untouched": true,
+  "PASS": 6,
+  "FAIL": 0,
+  "rows": [
+    {
+      "id": "A-SALE-PUSH",
+      "status": "PASS",
+      "pushA": {
+        "status": 200,
+        "n": 1
+      }
+    },
+    {
+      "id": "B-SEES-A-SALE",
+      "status": "PASS",
+      "pullB": {
+        "status": 200,
+        "sales": 1,
+        "clients": [
+          "SyncTest Hermana"
+        ]
+      }
+    },
+    {
+      "id": "B-PUSH",
+      "status": "PASS",
+      "pushB": {
+        "status": 200,
+        "n": 2
+      }
+    },
+    {
+      "id": "A-SEES-BOTH-NO-DUP",
+      "status": "PASS",
+      "hermana": 1,
+      "cunado": 1,
+      "pullA": {
+        "status": 200,
+        "sales": 2,
+        "clients": [
+          "SyncTest Hermana",
+          "SyncTest Cunado"
+        ]
+      }
+    },
+    {
+      "id": "REOPEN-PERSIST-PULL",
+      "status": "PASS",
+      "reopen": {
+        "status": 200,
+        "sales": 2,
+        "clients": [
+          "SyncTest Hermana",
+          "SyncTest Cunado"
+        ]
+      }
+    },
+    {
+      "id": "SERVER-NO-DUP",
+      "status": "PASS",
+      "serverSales": 2,
+      "unique": 2
+    }
+  ],
+  "note": "Mock Supabase on localhost; two Playwright contexts = two devices"
+}

@@ -1,0 +1,433 @@
+{
+  "cause": "Doble línea de cobro en payments[]: (1) Apartado Klar Sánchez sin nota + (2) Transferencia note conciliación Excel SS. El KPI suma ambas. paid/CxC usa min(sum,total) por lo que CxC no se infla.",
+  "equation": "67260 = 30248 (Excel SS) + 37012 (Apartado Klar vacío)",
+  "bank": {
+    "ss_deposit_sum": 30248,
+    "depositsFound": 16,
+    "depositsSum": 30248,
+    "deposits": [
+      {
+        "date": "2026-11-03",
+        "amount": 2337,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-04",
+        "amount": 1140,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-06",
+        "amount": 893,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-09",
+        "amount": 2508,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-10",
+        "amount": 836,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-12",
+        "amount": 3154,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-13",
+        "amount": 836,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-17",
+        "amount": 5510,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-18",
+        "amount": 456,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-19",
+        "amount": 1767,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-20",
+        "amount": 1995,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-23",
+        "amount": 3021,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-24",
+        "amount": 2033,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-26",
+        "amount": 418,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-27",
+        "amount": 1558,
+        "desc": ""
+      },
+      {
+        "date": "2026-11-30",
+        "amount": 1786,
+        "desc": ""
+      }
+    ]
+  },
+  "classification": {
+    "dupPairEmpty": 11704,
+    "dupPairExcel": 11704,
+    "emptyOnly": 25308,
+    "excelOnly": 18544,
+    "nDupSales": 27,
+    "nEmptyOnly": 69,
+    "nExcelOnly": 43
+  },
+  "recommended_cobros_nov_ss_without_dup": 30248,
+  "emptyOnly_needs_review": [
+    {
+      "folio": "676",
+      "client": "SS Nacajuca 2",
+      "saleDate": "2026-09-11",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 228,
+      "method": "Apartado Klar Sánchez",
+      "total": 228,
+      "paid": 228
+    },
+    {
+      "folio": "677",
+      "client": "SS Nacajuca 1",
+      "saleDate": "2026-09-11",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 342,
+      "method": "Apartado Klar Sánchez",
+      "total": 342,
+      "paid": 342
+    },
+    {
+      "folio": "682",
+      "client": "SS10 JALPA",
+      "saleDate": "2026-09-12",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 361,
+      "method": "Apartado Klar Sánchez",
+      "total": 361,
+      "paid": 361
+    },
+    {
+      "folio": "680",
+      "client": "SS Jalpa 8 El río",
+      "saleDate": "2026-09-12",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 361,
+      "method": "Apartado Klar Sánchez",
+      "total": 361,
+      "paid": 361
+    },
+    {
+      "folio": "681",
+      "client": "SS Jalpa 5 Amatitán",
+      "saleDate": "2026-09-12",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 266,
+      "method": "Apartado Klar Sánchez",
+      "total": 266,
+      "paid": 266
+    },
+    {
+      "folio": "683",
+      "client": "SS Nacajuca 1",
+      "saleDate": "2026-09-12",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 475,
+      "method": "Apartado Klar Sánchez",
+      "total": 475,
+      "paid": 475
+    },
+    {
+      "folio": "684",
+      "client": "SS Nacajuca 4",
+      "saleDate": "2026-09-12",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 361,
+      "method": "Apartado Klar Sánchez",
+      "total": 361,
+      "paid": 361
+    },
+    {
+      "folio": "725",
+      "client": "SS Nacajuca 1",
+      "saleDate": "2026-09-25",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 532,
+      "method": "Apartado Klar Sánchez",
+      "total": 532,
+      "paid": 532
+    },
+    {
+      "folio": "726",
+      "client": "SS Nacajuca 4",
+      "saleDate": "2026-09-25",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 437,
+      "method": "Apartado Klar Sánchez",
+      "total": 437,
+      "paid": 437
+    },
+    {
+      "folio": "727",
+      "client": "SS Jalpa 8 El río",
+      "saleDate": "2026-09-25",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 209,
+      "method": "Apartado Klar Sánchez",
+      "total": 209,
+      "paid": 209
+    },
+    {
+      "folio": "728",
+      "client": "SS Jalpa 6 Barrio Guadalupe",
+      "saleDate": "2026-09-25",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 247,
+      "method": "Apartado Klar Sánchez",
+      "total": 247,
+      "paid": 247
+    },
+    {
+      "folio": "729",
+      "client": "SS10 JALPA",
+      "saleDate": "2026-09-25",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 323,
+      "method": "Apartado Klar Sánchez",
+      "total": 323,
+      "paid": 323
+    },
+    {
+      "folio": "730",
+      "client": "SS Nacajuca 3",
+      "saleDate": "2026-09-26",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 437,
+      "method": "Apartado Klar Sánchez",
+      "total": 437,
+      "paid": 437
+    },
+    {
+      "folio": "731",
+      "client": "SS10 JALPA",
+      "saleDate": "2026-09-26",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 228,
+      "method": "Apartado Klar Sánchez",
+      "total": 228,
+      "paid": 228
+    },
+    {
+      "folio": "732",
+      "client": "SS AYAPA",
+      "saleDate": "2026-09-26",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 323,
+      "method": "Apartado Klar Sánchez",
+      "total": 323,
+      "paid": 323
+    },
+    {
+      "folio": "733",
+      "client": "SS Nacajuca 4",
+      "saleDate": "2026-09-26",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 380,
+      "method": "Apartado Klar Sánchez",
+      "total": 380,
+      "paid": 380
+    },
+    {
+      "folio": "734",
+      "client": "SS Nacajuca 2",
+      "saleDate": "2026-09-27",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 380,
+      "method": "Apartado Klar Sánchez",
+      "total": 380,
+      "paid": 380
+    },
+    {
+      "folio": "735",
+      "client": "SS AYAPA",
+      "saleDate": "2026-09-27",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 760,
+      "method": "Apartado Klar Sánchez",
+      "total": 760,
+      "paid": 760
+    },
+    {
+      "folio": "736",
+      "client": "SS Nacajuca 1",
+      "saleDate": "2026-09-27",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 285,
+      "method": "Apartado Klar Sánchez",
+      "total": 285,
+      "paid": 285
+    },
+    {
+      "folio": "737",
+      "client": "SS AYAPA",
+      "saleDate": "2026-09-28",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 570,
+      "method": "Apartado Klar Sánchez",
+      "total": 570,
+      "paid": 570
+    },
+    {
+      "folio": "738",
+      "client": "SS Jalpa 5 Amatitán",
+      "saleDate": "2026-09-28",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 475,
+      "method": "Apartado Klar Sánchez",
+      "total": 475,
+      "paid": 475
+    },
+    {
+      "folio": "739",
+      "client": "SS Nacajuca 3",
+      "saleDate": "2026-09-29",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 570,
+      "method": "Apartado Klar Sánchez",
+      "total": 570,
+      "paid": 570
+    },
+    {
+      "folio": "740",
+      "client": "SS Nacajuca 4",
+      "saleDate": "2026-09-29",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 380,
+      "method": "Apartado Klar Sánchez",
+      "total": 380,
+      "paid": 380
+    },
+    {
+      "folio": "741",
+      "client": "SS Nacajuca 1",
+      "saleDate": "2026-09-29",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 285,
+      "method": "Apartado Klar Sánchez",
+      "total": 285,
+      "paid": 285
+    },
+    {
+      "folio": "742",
+      "client": "SS10 JALPA",
+      "saleDate": "2026-09-30",
+      "payDates": [
+        "2026-11-03"
+      ],
+      "amount": 304,
+      "method": "Apartado Klar Sánchez",
+      "total": 304,
+      "paid": 304
+    }
+  ],
+  "emptyOnly_total": 25308,
+  "cxcSs": 13015,
+  "salesWithPaymentsSumExceedingTotal": 528,
+  "utilidadNov": {
+    "ventas": 41137,
+    "gEf": 4210,
+    "gTr": 1710.59,
+    "gKlar": 3085,
+    "utilidad": 32131.41
+  },
+  "klar": {
+    "bankCut": {
+      "total": 61949.46,
+      "diciembre": 1100,
+      "noviembre": 570.41,
+      "conservadores": 9471,
+      "sanchez_facturas": 50808.05
+    },
+    "postCutPending": null,
+    "klarInitial": 88825.65,
+    "displayMode": "bank_cut_dated"
+  },
+  "stock": {
+    "Cubo": 86,
+    "Cilindro": 317
+  },
+  "preserved": {
+    "adj": true,
+    "torrey": true
+  }
+}

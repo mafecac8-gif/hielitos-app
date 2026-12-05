@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-04T20:53:49.631600+00:00",
+  "status": "CANDIDATO_AISLADO_NO_PUBLICADO",
+  "source_file": "/workspace/hielitos.html",
+  "source_sha256": "c12407f6da5006f10a5e77c48737a8f965b6d301e351a15766f2304ae17336ef",
+  "candidate_sha256": "c74aa90d406e17c226828514f7e92b1b554300e147ca2a1383fbccbef2382c9e",
+  "candidate_bytes": 664370,
+  "app_version": "v8.1-candidato",
+  "changes": [
+    {
+      "label": "APP_VERSION",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "backup_constants",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "ui_ajuste_choice",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "datos_emergency_chips",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "backups_ui_max_text",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "createVersionedBackup",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "persistLocal_save",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "queueCloudSync",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "syncNow",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "saveProduction",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "editMove",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "kpi_prod",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "excel_ajuste_color",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "backup_emergency",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "disable_autobackup_writes",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "renderBackups_empty",
+      "occurrences_found": 1,
+      "replaced": 1
+    },
+    {
+      "label": "normalize_delta_ajuste",
+      "occurrences_found": 1,
+      "replaced": 1
+    }
+  ],
+  "not_done": [
+    "IndexedDB migration (proposal only)",
+    "Supabase schema/RPC conditional writes (needs auth)",
+    "No production deploy",
+    "No autobackup deletion"
+  ]
+}

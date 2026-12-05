@@ -1,0 +1,114 @@
+{
+  "dry": false,
+  "before": {
+    "stock": {
+      "Cubo": -45,
+      "Cilindro": -385
+    },
+    "cxc": {
+      "ss": 12388,
+      "reg": 930,
+      "total": 13318
+    },
+    "movements": 291,
+    "expenses": 241
+  },
+  "alreadyInv": false,
+  "applied": {
+    "inventory": {
+      "deltas": {
+        "Cubo": 131,
+        "Cilindro": 702
+      },
+      "stock": {
+        "Cubo": 86,
+        "Cilindro": 317
+      },
+      "moves": [
+        "adj-phys-cubo-20261205",
+        "adj-phys-cil-20261205"
+      ]
+    },
+    "torreyExpense": {
+      "created": true,
+      "opId": "exp-mant-torrey-20261203"
+    },
+    "bankCut": {
+      "asOf": "2026-12-04",
+      "pots": {
+        "sanchez_facturas": 50808.05,
+        "conservadores": 9471,
+        "noviembre": 570.41,
+        "diciembre": 1100,
+        "total": 61949.46
+      },
+      "postCutPending": {
+        "date": "2026-12-05",
+        "items": [
+          {
+            "folio": 890,
+            "client": "SS Nacajuca 1",
+            "amount": 380,
+            "method": "Transferencia"
+          },
+          {
+            "folio": 891,
+            "client": "SS Nacajuca 3",
+            "amount": 247,
+            "method": "Transferencia"
+          }
+        ],
+        "total": 627,
+        "status": "identified_not_bank_verified",
+        "projected_if_credited": {
+          "sanchez_facturas": 51435.05,
+          "conservadores": 9471,
+          "noviembre": 570.41,
+          "diciembre": 1100,
+          "total": 62576.46
+        }
+      }
+    }
+  },
+  "mantFound": {
+    "ts": 1796329986092,
+    "cost": 2500,
+    "desc": "Mantenimiento preventivo y limpieza de maquinaria Torrey"
+  },
+  "klarInitialPreserved": 88825.65,
+  "after": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 12388,
+      "reg": 930,
+      "total": 13318
+    },
+    "movements": 293,
+    "expenses": 242
+  },
+  "patchStatus": 200,
+  "verify": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "hasAdj": true,
+    "hasTorreyExp": true,
+    "bankCut": {
+      "total": 61949.46,
+      "diciembre": 1100,
+      "noviembre": 570.41,
+      "conservadores": 9471,
+      "sanchez_facturas": 50808.05
+    },
+    "cxc": {
+      "ss": 12388,
+      "reg": 930,
+      "total": 13318
+    },
+    "klarInitial": 88825.65
+  }
+}

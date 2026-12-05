@@ -1,0 +1,10 @@
+CONFIRMACIÓN FINAL V8.2.1
+=========================
+- Producción sin cambios: SÍ
+- Supabase de producción sin escrituras: SÍ
+- Conciliación histórica no importada: SÍ
+- Migración no ejecutada: SÍ
+- Ajustes reales no ejecutados: SÍ
+- Baselines anteriores protegidos (pq3, V8.2 r1, r4): SÍ
+- Publicación definitiva: NO (requiere autorización expresa)
+- Hosting privado iPhone: NO habilitado (requiere autorización expresa)

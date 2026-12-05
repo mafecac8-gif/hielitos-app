@@ -1,0 +1,12 @@
+{
+  "baseline_version": "v8.1-idb-candidato-pq3",
+  "baseline_file": "/opt/cursor/artifacts/V8_1_FUNCIONAL/hielitos_V8_1_IDB_CANDIDATO_pq3.html",
+  "baseline_sha256": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "ui_runs": [
+    "PRUEBAS_FUNCIONALES_UI_final1.json",
+    "PRUEBAS_FUNCIONALES_UI_final2.json",
+    "PRUEBAS_FUNCIONALES_UI_final3.json"
+  ],
+  "inventory_integral": "INVENTARIO_INTEGRAL_SAFE_TEST.json",
+  "pending_recovery": "D_STORAGE_SYNC_CHECKS.json"
+}

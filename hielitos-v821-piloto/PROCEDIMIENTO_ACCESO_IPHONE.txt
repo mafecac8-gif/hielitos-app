@@ -1,0 +1,35 @@
+HIELITOS AHH!! V8.2.1 — Acceso desde iPhone
+============================================
+
+Estado actual
+-------------
+El ZIP del piloto funciona en computadora (abrir index.html o servir la carpeta en local).
+
+En iPhone Safari, abrir un ZIP/HTML local es limitado. La alternativa segura recomendada
+es una publicación PRIVADA en Cursor (publish-app), con datos ficticios SAFE_TEST y
+SIN credenciales de producción.
+
+IMPORTANTE
+----------
+Esta publicación privada NO se ha habilitado todavía.
+Requiere autorización expresa del usuario en el chat (una frase clara del tipo:
+"Autorizo publicar el piloto V8.2.1 en privado").
+
+No se usarán:
+- Túneles públicos (ngrok u otros)
+- Credenciales productivas de Supabase
+- Datos financieros reales
+- Escrituras a producción
+
+Mientras tanto (computadora)
+----------------------------
+1. Descargar DESCARGAR_HIELITOS_V821_PILOTO.zip
+2. Extraer
+3. Abrir LEE_PRIMERO_APERTURA.txt
+4. Abrir index.html en Chrome/Edge/Firefox
+5. Seguir GUIA_VALIDACION_V821.txt
+
+Cuando autorice el hosting privado
+----------------------------------
+Se publicará solo el piloto V8.2.1 scrubbed, visibilidad privada, y se entregará
+el enlace dentro de Cursor para abrir en iPhone Safari / escritorio.

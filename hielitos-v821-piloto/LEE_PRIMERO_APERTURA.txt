@@ -1,0 +1,13 @@
+HIELITOS AHH!! V8.2.1 — PILOTO LOCAL
+===================================
+
+1. Extraer este ZIP completo (mantener la carpeta vendor/).
+2. Abrir index.html en un navegador de escritorio moderno.
+3. Verá el banner de prueba local (SAFE_TEST) — es correcto.
+4. Datos = ficticios. No conectar a Supabase de producción.
+5. Validar con GUIA_VALIDACION_V821.txt
+6. iPhone: leer PROCEDIMIENTO_ACCESO_IPHONE.txt (hosting privado pendiente de su autorización).
+
+Hashes e identificación: VERSION.json
+
+Producción no fue modificada. Migración no ejecutada.

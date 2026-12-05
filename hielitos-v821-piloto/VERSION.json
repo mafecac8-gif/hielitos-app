@@ -1,0 +1,19 @@
+{
+  "version": "v8.2.1-idb-candidato-r1",
+  "parent_v82_sha": "bfb692830625e3d9ec9a5a412659c4d876639d447a75b9020f75740b86c06b78",
+  "parent_pq3_sha": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "built_at": "2026-12-05T03:04:17.678819+00:00",
+  "hashes": {
+    "candidate": "c4dacfe5ec61ad0216ad9e93592fb17c307ef91e773f359577ba79a2132b6e51",
+    "pilot_index": "a92a7944d964f775a02a79e96a8ffe9f8f7dd630d3f6257dafb89dde7b05d08c",
+    "stabilization_js": "0fb3cad9568772390ce86053cf9ceecbfcb378b7aff89922e47df6163a29eb9e"
+  },
+  "root_cause_v82_001_002": "V8.2 mountV82UI replaced .seg innerHTML and wiped choice() onclick bindings; bottom nav also overlapped pay controls on mobile.",
+  "production_unchanged": true,
+  "supabase_prod_writes": false,
+  "r4_imported": false,
+  "migration_executed": false,
+  "inventory_adjustments_executed": false,
+  "pilot_index_sha256": "a92a7944d964f775a02a79e96a8ffe9f8f7dd630d3f6257dafb89dde7b05d08c",
+  "note": "SAFE_TEST pilot · no prod credentials"
+}

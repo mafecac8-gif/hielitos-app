@@ -1,0 +1,16 @@
+{
+  "version": "v8.3-operativo-r2-prod",
+  "base": "V8.3 R2 + hotfix historial + Excel habilitado",
+  "file": "hielitos.html",
+  "sha256": "7024b840db07c2290e4aca3f2812c857938a26060309011cafef59428d913ef4",
+  "supabase_url_host": "hdiugadrnvepalrxjljq.supabase.co",
+  "supabase_table": "hielitos_data",
+  "key_kind": "sb_publishable",
+  "safe_test_default": false,
+  "cloud_disabled": false,
+  "exceljs": "inline",
+  "service_role_embedded": false,
+  "writes_executed": false,
+  "migration_executed": false,
+  "built_at": "2026-12-05T05:06:25.020706+00:00"
+}

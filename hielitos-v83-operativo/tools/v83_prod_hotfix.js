@@ -192,11 +192,39 @@
     try{ return (typeof money==='function')?money(n):('$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2})); }catch(_){ return String(n); }
   }
 
+  /* Corte bancario autorizado 2026-12-04 — independiente del mes del EERR.
+     Se reinyecta en settings porque mergeKeepHistory no fusiona settings. */
+  var BANK_CUT_R2={
+    asOf:'2026-12-04',
+    pots:{sanchez_facturas:50808.05, conservadores:9471, noviembre:570.41, diciembre:1100, total:61949.46},
+    postCutPending:{
+      date:'2026-12-05', total:627, status:'identified_not_bank_verified',
+      items:[{folio:890,amount:380},{folio:891,amount:247}],
+      projected_if_credited:{sanchez_facturas:51435.05, conservadores:9471, noviembre:570.41, diciembre:1100, total:62576.46}
+    }
+  };
+  var CASH_PHYS_R2={asOf:'2026-10-31', amount:35638, note:'Efectivo físico de referencia; no es efectivo actual de diciembre'};
+
+  function ensureBankCutInDb(){
+    try{
+      if(!window.db) return null;
+      db.settings=db.settings||{};
+      var missing=!db.settings.bankCut || !db.settings.bankCut.pots;
+      db.settings.bankCut=BANK_CUT_R2;
+      db.settings.cashPhysicalCut=CASH_PHYS_R2;
+      db.settings.klarDisplayMode='bank_cut_dated';
+      if(missing){
+        try{ if(typeof persistLocal==='function') persistLocal(); else if(typeof save==='function') save(); }catch(_){}
+        try{ if(typeof queueCloudSync==='function') queueCloudSync(); }catch(_){}
+      }
+      return db.settings.bankCut;
+    }catch(_){ return BANK_CUT_R2; }
+  }
+
   /** Klar: saldo bancario por corte fechado (independiente del mes del EERR) */
   function applyKlarBankCutDisplay(){
     try{
-      if(!window.db || !db.settings || !db.settings.bankCut) return;
-      var cut=db.settings.bankCut;
+      var cut=ensureBankCutInDb()||BANK_CUT_R2;
       var pots=cut.pots||{};
       var pend=cut.postCutPending||{};
       var elS=document.getElementById('rKlarSaldo');
@@ -209,13 +237,11 @@
         elA.textContent=moneyLocal(pots.conservadores||0);
         elA.title='Corte bancario Conservadores al '+(cut.asOf||'')+' · distinto del fondo teórico de activos';
       }
-      /* Etiquetas más claras sin rediseñar layout */
       try{
-        var spanS=elS && elS.previousElementSibling;
         var labS=elS && elS.parentElement && elS.parentElement.querySelector('span');
-        if(labS && /Klar Súper Sánchez|Saldo Klar/i.test(labS.textContent||'')) labS.textContent='Klar Sánchez (corte '+((cut.asOf||'').slice(5)||'')+')';
+        if(labS) labS.textContent='Klar Sánchez (corte '+((cut.asOf||'').slice(5)||'')+')';
         var labA=elA && elA.parentElement && elA.parentElement.querySelector('span');
-        if(labA && /Klar Activos|Conservador/i.test(labA.textContent||'')) labA.textContent='Klar Conservadores (corte)';
+        if(labA) labA.textContent='Klar Conservadores (corte)';
       }catch(_){}
       var box=document.getElementById('v83BankCutNote');
       if(!box){
@@ -236,9 +262,30 @@
           ' · Dic '+moneyLocal(pots.diciembre)+
           ' · Total '+moneyLocal(pots.total)+
           (pend.total?('<br><span style="color:#68788c">Cobros post-corte identificados $'+pend.total+' (folios 890/891, '+escHtmlSafe(pend.date||'')+') — <b>no</b> presentados como saldo bancario verificado. Proyección si se acreditan: Sánchez '+moneyLocal(proj.sanchez_facturas)+' · Total '+moneyLocal(proj.total)+'.</span>'):'')+
-          (db.settings.cashPhysicalCut?('<br><span style="color:#68788c">Efectivo físico ref. '+escHtmlSafe(db.settings.cashPhysicalCut.asOf)+': '+moneyLocal(db.settings.cashPhysicalCut.amount)+' (no es efectivo actual de diciembre).</span>'):'');
+          ('<br><span style="color:#68788c">Efectivo físico ref. '+escHtmlSafe(CASH_PHYS_R2.asOf)+': '+moneyLocal(CASH_PHYS_R2.amount)+' (no es efectivo actual de diciembre).</span>');
       }
     }catch(_){}
+  }
+
+  function wrapMergeKeepBankCut(){
+    if(typeof mergeKeepHistory!=='function' || mergeKeepHistory.__v83Bank) return;
+    var _mk=mergeKeepHistory;
+    window.mergeKeepHistory=function(a,b){
+      var out=_mk.apply(this, arguments);
+      try{
+        out.settings=out.settings||{};
+        var sa=(a&&a.settings)||{}, sb=(b&&b.settings)||{};
+        out.settings.bankCut=sa.bankCut||sb.bankCut||BANK_CUT_R2;
+        out.settings.cashPhysicalCut=sa.cashPhysicalCut||sb.cashPhysicalCut||CASH_PHYS_R2;
+        out.settings.klarDisplayMode='bank_cut_dated';
+        if(sa.klarInitial!=null) out.settings.klarInitial=sa.klarInitial;
+        else if(sb.klarInitial!=null) out.settings.klarInitial=sb.klarInitial;
+        if(sa.physicalInventoryCut||sb.physicalInventoryCut)
+          out.settings.physicalInventoryCut=sa.physicalInventoryCut||sb.physicalInventoryCut;
+      }catch(_){}
+      return out;
+    };
+    window.mergeKeepHistory.__v83Bank=true;
   }
   function escHtmlSafe(s){ return String(s||'').replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);}); }
 
@@ -342,6 +389,25 @@
     }catch(_){}
   }
 
+  function wrapCalcCfoMetrics(){
+    if(typeof calcCfoMetrics!=='function' || calcCfoMetrics.__v83Bank) return;
+    var _c=calcCfoMetrics;
+    window.calcCfoMetrics=function(){
+      var m=_c.apply(this, arguments);
+      try{
+        var cut=ensureBankCutInDb()||BANK_CUT_R2;
+        if(m && cut && cut.pots){
+          m.klarSaldo=+cut.pots.sanchez_facturas||0;
+          m.klarActivosSaldo=+cut.pots.conservadores||0;
+          m.bankCutAsOf=cut.asOf;
+          m.bankCutPots=cut.pots;
+        }
+      }catch(_){}
+      return m;
+    };
+    window.calcCfoMetrics.__v83Bank=true;
+  }
+
   function wrapRenderKlar(){
     if(typeof render!=='function' || render.__v83Klar) return;
     var _r=render;
@@ -354,6 +420,9 @@
   }
 
   function boot(){
+    wrapMergeKeepBankCut();
+    wrapCalcCfoMetrics();
+    ensureBankCutInDb();
     fixLabels();
     ensureClientPicker();
     wrapMantExpenseLink();
@@ -365,6 +434,8 @@
     setTimeout(ensureLocalBackupOnce, 2500);
     setTimeout(applyKlarBankCutDisplay, 800);
     setTimeout(applyKlarBankCutDisplay, 2500);
+    setTimeout(ensureBankCutInDb, 1500);
+    setTimeout(ensureBankCutInDb, 5000);
     try{
       if(typeof mountV82UI==='function' && !mountV82UI.__v83Hotfix){
         var _m=mountV82UI;

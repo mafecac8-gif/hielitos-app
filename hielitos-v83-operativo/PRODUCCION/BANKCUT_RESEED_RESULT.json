@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-05T05:54:26.024Z",
+  "action": "reseed_bank_cut",
+  "backup": {
+    "path": "/opt/cursor/artifacts/RESPALDO_PRE_BANKCUT_RESEED_1796450066919.json",
+    "sha256": "f76cfaf637e3a5166e92e084183fec78f889e72ab7baf6993a6b20b275e33e19",
+    "bytes": 1002346
+  },
+  "before": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 12388,
+      "reg": 930,
+      "total": 13318
+    },
+    "settingsKeys": [
+      "v82",
+      "klarInitial",
+      "photoMigrationStats"
+    ],
+    "hadBankCut": false,
+    "klarInitial": 88825.65,
+    "hasAdj": true,
+    "hasTorrey": true
+  },
+  "patchStatus": 200,
+  "verify": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 12388,
+      "reg": 930,
+      "total": 13318
+    },
+    "bankCut": {
+      "total": 61949.46,
+      "diciembre": 1100,
+      "noviembre": 570.41,
+      "conservadores": 9471,
+      "sanchez_facturas": 50808.05
+    },
+    "bankCutAsOf": "2026-12-04",
+    "cashPhysical": {
+      "asOf": "2026-10-31",
+      "note": "Efectivo físico de referencia al 31-oct-2026; no es efectivo actual de diciembre",
+      "amount": 35638
+    },
+    "klarInitial": 88825.65,
+    "settingsKeys": [
+      "v82",
+      "bankCut",
+      "klarInitial",
+      "cashPhysicalCut",
+      "klarDisplayMode",
+      "photoMigrationStats"
+    ],
+    "hasAdj": true,
+    "hasTorrey": true
+  }
+}

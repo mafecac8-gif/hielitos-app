@@ -1,0 +1,6 @@
+
+
+# local test deps
+**/node_modules/
+package-lock.json
+hielitos-v83-operativo/package.json

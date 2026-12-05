@@ -1,0 +1,6 @@
+Estado real del piloto:
+- SAFE_TEST_MODE=true
+- CLOUD_DISABLED / SUPABASE vacío
+- Sincronización multi-dispositivo: NO VALIDADA end-to-end en este piloto
+- CAS/RPC aislado existe en harness V8.1; E2E 5 dispositivos: pendiente entorno autorizado
+- Datos: ficticios de demostración

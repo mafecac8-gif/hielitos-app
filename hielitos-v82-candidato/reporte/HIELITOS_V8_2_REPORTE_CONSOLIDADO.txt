@@ -1,0 +1,83 @@
+HIELITOS AHH!! V8.2 — REPORTE INTEGRAL
+Generado: 2026-12-05T01:08:46.667141+00:00
+Versión: v8.2-idb-candidato-r1
+Baseline padre pq3: bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9
+Candidate SHA: bfb692830625e3d9ec9a5a412659c4d876639d447a75b9020f75740b86c06b78
+Pilot SHA: b1d51388a512a55368ba78c34174933ad7d8b3276c367089293dbb407ac7be3e
+
+════════════════════════════════════
+RESUMEN EJECUTIVO
+════════════════════════════════════
+Se entregó el candidato aislado V8.2 sobre baseline V8.1 pq3 (intacta),
+con piloto SAFE_TEST sin credenciales ni escrituras a Supabase de producción.
+
+Pruebas automatizadas Playwright: PASS=15 FAIL=0 NOT_TESTED=1
+
+CONFIRMACIONES OBLIGATORIAS
+- PRODUCCIÓN SIN CAMBIOS.
+- SUPABASE DE PRODUCCIÓN SIN ESCRITURAS.
+- CONCILIACIÓN HISTÓRICA NO IMPORTADA (r4 no aplicado).
+- AJUSTES REALES DE INVENTARIO NO EJECUTADOS.
+- MIGRACIÓN NO EJECUTADA.
+
+════════════════════════════════════
+QUÉ SE IMPLEMENTÓ
+════════════════════════════════════
+- Modalidades de cobro Efectivo/Transferencia/Debe/Parcial con automación de montos
+- Reglas Súper Sánchez ($19, Debe, cobranza Transferencia)
+- Separación Producción / Compra hielo / Donación / Merma / Ajuste
+- Compra de hielo con gasto vinculado + origen de empaques
+- Inventario de empaques vacíos + reserva teórica vs transferida
+- Formularios integrales de edición (sin prompt nativo ordinario)
+- Panel de impacto de operación
+- Conciliación Excel SS (cargar → clasificar → autorizar → aplicar)
+- Piloto SAFE_TEST endurecido (sin secrets)
+
+════════════════════════════════════
+QUÉ SE PROBÓ REALMENTE
+════════════════════════════════════
+Ver PRUEBAS_V82_ACCEPTANCE.json (T01–T15 PASS). Navegador Chromium headless
+contra piloto local. Incluye persistencia reopen SAFE_TEST y análisis Excel ficticio.
+
+════════════════════════════════════
+QUÉ SE SIMULÓ / NO SE PROBÓ
+════════════════════════════════════
+- T16 E2E 5 dispositivos + CAS/API autenticada: NOT TESTED (piloto cloud-disabled)
+- Importación r4 / migración productiva: no ejecutadas
+- Publicación iPhone privada: propuesta pendiente de autorización expresa
+- Costeo inventario mezclado retroactivo: pendiente autorización
+
+════════════════════════════════════
+COMPARATIVO V8.1 vs V8.2
+════════════════════════════════════
+V8.1 pq3: estabilidad IDB, cola, CAS harness aislado, SAFE_TEST base
+V8.2: UX cobros, donaciones, empaques/reserva, compra hielo financiera,
+      conciliación SS, editores integrales, impacto de operación
+
+════════════════════════════════════
+PLAN MIGRACIÓN FUTURA (NO EJECUTAR)
+════════════════════════════════════
+1) Ventana mantenimiento autorizada
+2) Respaldo individual 5 dispositivos
+3) Identificar ops pendientes / colas
+4) Respaldo remoto consistente
+5) Conciliar movimientos post-corte
+6) Validar colecciones
+7) Bloquear versiones incompatibles
+8) Migración controlada
+9) Verificar saldos
+10) Validar sync
+11) Reversión sin pérdida de ops nuevas
+
+════════════════════════════════════
+IPhone
+════════════════════════════════════
+Abrir HTML desde Archivos iOS no garantiza IndexedDB.
+Alternativa: Cursor private app autenticada con este piloto.
+No túneles públicos / no GitHub Pages / no deploy sin autorización.
+
+════════════════════════════════════
+ARCHIVOS DESCARGABLES
+════════════════════════════════════
+- DESCARGAR_HIELITOS_V82_PILOTO.zip
+- DESCARGAR_HIELITOS_V82_REPORTE_INTEGRAL.zip

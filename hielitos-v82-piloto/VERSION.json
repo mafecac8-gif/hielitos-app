@@ -1,0 +1,16 @@
+{
+  "version": "v8.2-idb-candidato-r1",
+  "parent_baseline": "pq3",
+  "parent_sha256": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "built_at": "2026-12-05T01:18:32.852585Z",
+  "hashes": {
+    "candidate": "bfb692830625e3d9ec9a5a412659c4d876639d447a75b9020f75740b86c06b78",
+    "pilot_index": "b1d51388a512a55368ba78c34174933ad7d8b3276c367089293dbb407ac7be3e",
+    "enhancements_js": "dc4da56ac4eb0bf767dedea862d097182f33f3be87d01350020c97653a9931ab"
+  },
+  "production_unchanged": true,
+  "supabase_prod_writes": false,
+  "r4_imported": false,
+  "inventory_adjustments_executed": false,
+  "migration_executed": false
+}

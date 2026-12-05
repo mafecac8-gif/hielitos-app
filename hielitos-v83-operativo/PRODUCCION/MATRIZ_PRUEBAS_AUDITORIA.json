@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-05T16:30:00Z",
+  "zone_note": "Atlantic/Canary = UTC+0 en esta fecha",
+  "environment": "SAFE_TEST + mock API local — sin writes a producción",
+  "kpi_repro": {
+    "file": "/opt/cursor/artifacts/AUDIT_KPI_REPRO.json",
+    "allPass": true,
+    "incidence": "Venta efectivo regular + edición qty",
+    "result": "PASS con deltas: cash/ventas/cobros/bags/stock correctos; edición actualiza ventas/stock/deuda sin tocar cobros"
+  },
+  "integral_e2e": {
+    "file": "/opt/cursor/artifacts/AUDIT_INTEGRAL_E2E_MATRIX.json",
+    "allPass": true,
+    "cases": [
+      "audit_kpi_ready",
+      "render_outermost_audit",
+      "save_outermost_audit",
+      "ui_matches_reference_initial",
+      "A_cash_regular",
+      "B_edit_qty_paid_partial",
+      "C_credit_sale",
+      "D_collect_credit",
+      "E_transfer_regular",
+      "F_month_filter_preserves_stock",
+      "G_expense_cash",
+      "H_desktop_session_audit",
+      "I_reload_keeps_sales"
+    ]
+  },
+  "not_tested": [
+    "Safari iPhone físico",
+    "5 dispositivos concurrentes en esta corrida",
+    "Conciliación Excel SS completa re-ejecutada",
+    "Publish / merge a main"
+  ]
+}

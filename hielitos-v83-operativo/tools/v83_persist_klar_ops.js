@@ -118,7 +118,13 @@
         var rL=typeof persistLocal==='function'?persistLocal():{ok:false};
         try{ if(typeof createVersionedBackup==='function') createVersionedBackup(db,'auto',{silent:true}); }catch(_){}
         if(rL&&rL.ok){ try{ persistLocal(); }catch(_){} }
-        if(typeof render==='function') render();
+        if(typeof window.render==='function') window.render();
+        else if(typeof render==='function') render();
+        try{
+          if(window.__V83_AUDIT_KPI__ && typeof window.__V83_AUDIT_KPI__.refreshAllIndicators==='function'){
+            window.__V83_AUDIT_KPI__.refreshAllIndicators('save-honest');
+          }
+        }catch(_ar){}
         if(typeof updatePersistChips==='function') updatePersistChips();
         if(rL&&rL.ok){
           try{ if(typeof flushPendingOpsAfterPersistOk==='function') flushPendingOpsAfterPersistOk(); }catch(_){}
@@ -380,8 +386,10 @@
     if(typeof confirmCobroVenta!=='function' || confirmCobroVenta.__v83Impact) return;
     var _c=confirmCobroVenta;
     window.confirmCobroVenta=function(){
-      if(!window.__cobroCtx) return _c.apply(this, arguments);
-      var i=__cobroCtx.index;
+      var ctx=null;
+      try{ ctx=(typeof __cobroCtx!=='undefined'&&__cobroCtx)||window.__cobroCtx||null; }catch(_){ ctx=window.__cobroCtx||null; }
+      if(!ctx) return _c.apply(this, arguments);
+      var i=ctx.index;
       var s=db.sales&&db.sales[i];
       if(!s) return _c.apply(this, arguments);
       var debtBefore=+s.debt||0;
@@ -390,7 +398,7 @@
       var payDate=(fechaEl&&fechaEl.value)|| (typeof today==='function'?today():'');
       var extra=+((montoEl&&montoEl.value)||0);
       extra=Math.min(extra, debtBefore);
-      var method=__cobroCtx.forceTransfer?'Transferencia': (typeof canonicalCollectionMethod==='function'?canonicalCollectionMethod(__cobroCtx.method):__cobroCtx.method);
+      var method=ctx.forceTransfer?'Transferencia': (typeof canonicalCollectionMethod==='function'?canonicalCollectionMethod(ctx.method):ctx.method);
       if(isSs(s.client)) method='Transferencia';
       var klarBefore=computeOperativeKlar(db);
       var out=_c.apply(this, arguments);

@@ -1,17 +1,20 @@
 {
-  "version": "v8.3-operativo-r2-prod",
-  "base": "V8.3 R2 + hotfix historial + Excel habilitado",
-  "file": "hielitos.html",
-  "sha256": "608dcec60ed4d83a6f4ad390cc0407ae251ec1d79b33d28131174a6f5a428ccd",
-  "supabase_url_host": "hdiugadrnvepalrxjljq.supabase.co",
-  "supabase_table": "hielitos_data",
-  "key_kind": "sb_publishable",
-  "safe_test_default": false,
-  "cloud_disabled": false,
-  "exceljs": "inline",
-  "service_role_embedded": false,
+  "version": "v8.3-operativo-r2-prod+auditoria-kpi",
+  "audit_branch": "cursor/auditoria-integral-r2-4af0",
+  "built_at": "2026-12-05T16:18:14.237667+00:00",
+  "supabase_id": 3,
   "writes_executed": false,
-  "migration_executed": false,
-  "built_at": "2026-12-05T07:11:23.781826+00:00",
-  "fix": "dashboard-month-filter: paint EERR from calcCfoMetrics + periodKey + rebindPeriodControls"
+  "published": false,
+  "merge_authorized": false,
+  "patches": [
+    "cashToday_payment_date",
+    "v83_audit_kpi_integrity",
+    "save_window_render",
+    "confirmCobro_ctx_safe",
+    "inline_edit_scroll"
+  ],
+  "e2e": {
+    "kpi_repro": "PASS",
+    "integral_matrix": "PASS 13/13"
+  }
 }

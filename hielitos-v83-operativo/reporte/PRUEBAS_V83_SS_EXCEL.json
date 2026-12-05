@@ -1,0 +1,121 @@
+{
+  "version": "v8.3-operativo-r1",
+  "PASS": 9,
+  "FAIL": 0,
+  "rows": [
+    {
+      "id": "ISO-CLOUD",
+      "status": "PASS",
+      "iso": {
+        "blocked": true,
+        "fetchBody": {
+          "error": "blocked_by_v83_isolation"
+        }
+      }
+    },
+    {
+      "id": "SS-VISIBLE",
+      "status": "PASS",
+      "label": "Conciliar Excel Súper Sánchez"
+    },
+    {
+      "id": "SS-ANALYZE",
+      "status": "PASS",
+      "preview1": {
+        "n": 4,
+        "kinds": {
+          "factura_nueva": 3,
+          "pago_nuevo": 1
+        },
+        "fileHash": "fh_2f0d548e_6837",
+        "selected": 4
+      }
+    },
+    {
+      "id": "SS-ENVIADA-NOT-PAY",
+      "status": "PASS",
+      "enviada": {
+        "kind": "factura_nueva",
+        "selected": true,
+        "reason": "Factura SS no encontrada en la app",
+        "status": "ENVIADA"
+      }
+    },
+    {
+      "id": "SS-APPLY",
+      "status": "PASS",
+      "after1": {
+        "n9001": true,
+        "debt9001": 380,
+        "pay9001": "Debe",
+        "debt9002": 0,
+        "paid9002": 836,
+        "method": "Transferencia",
+        "hist": {
+          "id": "ssrec_mx9w95lj_w3hetb",
+          "ts": 1796443797655,
+          "fileName": "v83_ss_control_folio_ficticio.xlsx",
+          "fileHash": "fh_2f0d548e_6837",
+          "proposed": 4,
+          "authorized": 4,
+          "applied": 4,
+          "omitted": 0,
+          "cxcBefore": 1026,
+          "cxcAfter": 988,
+          "backupId": "bak_1796443797655",
+          "status": "applied",
+          "revertHint": "Restaurar respaldo bak_1796443797655 desde Datos → respaldos versionados"
+        },
+        "salesN": 4
+      }
+    },
+    {
+      "id": "SS-ENVIADA-STAYS-DEBE",
+      "status": "PASS",
+      "enviadaSale": {
+        "debt": 418,
+        "paid": 0,
+        "payments": 0,
+        "status": "Debe"
+      }
+    },
+    {
+      "id": "SS-IDEMPOTENT",
+      "status": "PASS",
+      "after2": {
+        "salesN": 4,
+        "pays9002": 1,
+        "lastHist": {
+          "id": "ssrec_mx9w95lj_w3hetb",
+          "ts": 1796443797655,
+          "fileName": "v83_ss_control_folio_ficticio.xlsx",
+          "fileHash": "fh_2f0d548e_6837",
+          "proposed": 4,
+          "authorized": 4,
+          "applied": 4,
+          "omitted": 0,
+          "cxcBefore": 1026,
+          "cxcAfter": 988,
+          "backupId": "bak_1796443797655",
+          "status": "applied",
+          "revertHint": "Restaurar respaldo bak_1796443797655 desde Datos → respaldos versionados"
+        }
+      }
+    },
+    {
+      "id": "SS-PERSIST",
+      "status": "PASS",
+      "persisted": {
+        "salesN": 4,
+        "histN": 1
+      }
+    },
+    {
+      "id": "SS-ONLY-SS",
+      "status": "PASS",
+      "regs": 0
+    }
+  ],
+  "production_unchanged": true,
+  "supabase_prod_writes": false
+}

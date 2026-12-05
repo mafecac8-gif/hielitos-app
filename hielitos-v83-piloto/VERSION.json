@@ -1,9 +1,10 @@
 {
   "version": "v8.3-operativo-r1",
   "mode": "SAFE_TEST",
-  "published_look": true,
-  "visual_redesign": "SUSPENDED",
-  "pilot_index_sha256": "38bcefccf9bc9a53cc802001553ff818a6201e3cd725164e228cb45118887065",
-  "built_at": "2026-12-05T03:52:17.974285+00:00",
-  "production_unchanged": true
+  "cloud_isolation": true,
+  "ss_excel": "r4-rules",
+  "pilot_index_sha256": "05fcd9c7de24011d7711ae9cc9dd85bb8f5a6ffc9ef0b9a3b6165b4a9d38587b",
+  "built_at": "2026-12-05T04:10:07.618662+00:00",
+  "production_unchanged": true,
+  "supabase_prod_writes": false
 }

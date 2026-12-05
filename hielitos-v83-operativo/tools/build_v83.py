@@ -17,6 +17,8 @@ PILOT_DIR = ROOT / "hielitos-v83-piloto"
 ART = Path("/opt/cursor/artifacts") / "V8_3_OPERATIVO"
 ENH = CAND_DIR / "tools" / "v82_enhancements.js"
 OPS = CAND_DIR / "tools" / "v83_ops_patch.js"
+SEC = CAND_DIR / "tools" / "v83_security_isolation.js"
+SSX = CAND_DIR / "tools" / "v83_ss_excel.js"
 VENDOR = CAND_DIR / "vendor" / "exceljs.min.js"
 
 EXPECTED_PQ3 = "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9"
@@ -92,9 +94,28 @@ def scrub_for_pilot(html: str) -> str:
     html = html.replace("APP_VERSION='v8.1-idb-candidato-pq3'", f"APP_VERSION='{VERSION}'")
     html = html.replace("APP_VERSION='v8.2-idb-candidato-r1'", f"APP_VERSION='{VERSION}'")
     html = html.replace("APP_VERSION='v8.2.1-idb-candidato-r1'", f"APP_VERSION='{VERSION}'")
+    # Strip CDN ExcelJS — pilot uses local vendor only
+    html = re.sub(
+        r'<script[^>]+src="https://cdn[^"]*exceljs[^"]*"[^>]*></script>',
+        '<script src="vendor/exceljs.min.js"></script>',
+        html,
+        flags=re.I,
+    )
+    # Neuter dormant browser→Supabase credential paths in shipped pilot
+    html = re.sub(
+        r"\{apikey:SUPABASE_KEY,Authorization:'Bearer '\+SUPABASE_KEY(?:,'Content-Type':[^}]*)?\}",
+        "{'X-V83-Blocked':'1'}",
+        html,
+    )
+    html = html.replace(
+        "body:JSON.stringify({id:'fotos-checklist',name:'fotos-checklist',public:true})",
+        "body:JSON.stringify({blocked:true})",
+    )
     # strip any remaining publishable keys / project refs
     if "sb_publishable_" in html or "hdiugadrnvepalrxjljq" in html:
         raise SystemExit("scrub failed: prod credential residue")
+    if re.search(r"Authorization:'Bearer '\+SUPABASE_KEY", html):
+        raise SystemExit("scrub failed: Authorization+SUPABASE_KEY still present")
     return html
 
 
@@ -115,16 +136,22 @@ def build() -> dict:
     html = BASELINE.read_text(encoding="utf-8", errors="replace")
     # keep published UI tokens already in pq3; bump version marker
     html = html.replace("APP_VERSION='v8.1-idb-candidato-pq3'", f"APP_VERSION='{VERSION}'")
+    # Prefer local ExcelJS over any CDN already in baseline
+    html = re.sub(
+        r'<script[^>]+src="https://cdn[^"]*exceljs[^"]*"[^>]*></script>',
+        '<script src="vendor/exceljs.min.js"></script>',
+        html,
+        flags=re.I,
+    )
+    if "vendor/exceljs.min.js" not in html:
+        html = html.replace("</head>", '<script src="vendor/exceljs.min.js"></script>\n</head>', 1)
+
     enh = ENH.read_text(encoding="utf-8")
     ops = OPS.read_text(encoding="utf-8")
-    # load exceljs as external for pilot; embed stub path note in candidate
-    if "exceljs.min.js" not in html:
-        html = html.replace(
-            "</head>",
-            '<script src="vendor/exceljs.min.js"></script>\n</head>',
-            1,
-        )
-    html = inject_scripts(html, [enh, ops])
+    sec = SEC.read_text(encoding="utf-8")
+    ssx = SSX.read_text(encoding="utf-8")
+    # Order: enhancements → ops → SS excel → security last (overrides cloud)
+    html = inject_scripts(html, [enh, ops, ssx, sec])
 
     cand_path = CAND_DIR / "hielitos_V8_3_OPERATIVO_r1.html"
     cand_path.write_text(html, encoding="utf-8")
@@ -164,12 +191,15 @@ def build() -> dict:
         "pilot_index_sha": sha256(PILOT_DIR / "index.html"),
         "enhancements_sha": sha256(ENH),
         "ops_patch_sha": sha256(OPS),
+        "security_sha": sha256(SEC),
+        "ss_excel_sha": sha256(SSX),
         "built_at": datetime.now(timezone.utc).isoformat(),
         "production_unchanged": True,
         "supabase_prod_writes": False,
         "migration_executed": False,
         "r4_imported": False,
         "visual_redesign": "SUSPENDED",
+        "cloud_isolation": True,
     }
     (CAND_DIR / "V83_BUILD_META.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     (ART / "V83_BUILD_META.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

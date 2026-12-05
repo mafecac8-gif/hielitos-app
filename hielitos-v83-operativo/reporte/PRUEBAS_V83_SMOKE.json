@@ -59,15 +59,15 @@
       "status": "PASS",
       "mov": {
         "compra": {
-          "id": "buy_mx9vmcul_6sou59",
-          "opId": "buy_mx9vmcul_6sou59",
+          "id": "buy_mx9w92oy_paujop",
+          "opId": "buy_mx9w92oy_paujop",
           "date": "2026-12-05",
           "tipo": "Cubo",
           "mov": "Compra hielo",
           "qty": 10,
           "delta": 10,
           "comment": "",
-          "ts": 1796442733965,
+          "ts": 1796443793890,
           "provider": "Ever",
           "unitCost": 16,
           "totalCost": 160,
@@ -75,7 +75,7 @@
           "ownPacks": 0,
           "provPacks": 10,
           "packCost": 0,
-          "linkedExpenseId": "buy_mx9vmcul_6sou59_exp",
+          "linkedExpenseId": "buy_mx9w92oy_paujop_exp",
           "account": "Efectivo",
           "payMethod": "Efectivo",
           "ref": ""

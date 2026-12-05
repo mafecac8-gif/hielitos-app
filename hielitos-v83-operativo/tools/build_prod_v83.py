@@ -32,6 +32,7 @@ XLOADER = CAND_DIR / "tools" / "v83_exceljs_loader.js"
 # Production layout: history collapse + Excel ENABLED
 VLAYOUT_PROD = CAND_DIR / "tools" / "v83_ventas_layout_prod.js"
 HOTFIX = CAND_DIR / "tools" / "v83_prod_hotfix.js"
+SS_FIX = CAND_DIR / "tools" / "v83_ss_excel_fix_r2.js"
 
 EXPECTED_PQ3 = "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9"
 VERSION = "v8.3-operativo-r2-prod"
@@ -250,7 +251,8 @@ def build() -> dict:
         # NOTE: no historico_loader in production (migration is separate JSON import)
         # NOTE: no cloud-blocking isolation
         PROD_SECURITY,
-        HOTFIX.read_text(encoding="utf-8"),  # labels + iOS client picker (last wins)
+        HOTFIX.read_text(encoding="utf-8"),  # labels + iOS client picker + Klar cut + mant↔gasto
+        SS_FIX.read_text(encoding="utf-8"),  # Excel SS categories / no mass auto-select
     ]
     html = inject_scripts(html, scripts)
     html = wire_production(html, url, key, table)

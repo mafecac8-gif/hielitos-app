@@ -188,20 +188,189 @@
     }catch(_){}
   }
 
+  function moneyLocal(n){
+    try{ return (typeof money==='function')?money(n):('$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2})); }catch(_){ return String(n); }
+  }
+
+  /** Klar: saldo bancario por corte fechado (independiente del mes del EERR) */
+  function applyKlarBankCutDisplay(){
+    try{
+      if(!window.db || !db.settings || !db.settings.bankCut) return;
+      var cut=db.settings.bankCut;
+      var pots=cut.pots||{};
+      var pend=cut.postCutPending||{};
+      var elS=document.getElementById('rKlarSaldo');
+      var elA=document.getElementById('rKlarActivosSaldo');
+      if(elS){
+        elS.textContent=moneyLocal(pots.sanchez_facturas||0);
+        elS.title='Corte bancario Sánchez Facturas al '+(cut.asOf||'')+' · no usa klarInitial+mes';
+      }
+      if(elA){
+        elA.textContent=moneyLocal(pots.conservadores||0);
+        elA.title='Corte bancario Conservadores al '+(cut.asOf||'')+' · distinto del fondo teórico de activos';
+      }
+      /* Etiquetas más claras sin rediseñar layout */
+      try{
+        var spanS=elS && elS.previousElementSibling;
+        var labS=elS && elS.parentElement && elS.parentElement.querySelector('span');
+        if(labS && /Klar Súper Sánchez|Saldo Klar/i.test(labS.textContent||'')) labS.textContent='Klar Sánchez (corte '+((cut.asOf||'').slice(5)||'')+')';
+        var labA=elA && elA.parentElement && elA.parentElement.querySelector('span');
+        if(labA && /Klar Activos|Conservador/i.test(labA.textContent||'')) labA.textContent='Klar Conservadores (corte)';
+      }catch(_){}
+      var box=document.getElementById('v83BankCutNote');
+      if(!box){
+        var host=document.getElementById('rKlarSaldo');
+        host=host && host.closest('.kpis, .grid, .card, main');
+        if(host){
+          box=document.createElement('div');
+          box.id='v83BankCutNote';
+          box.style.cssText='grid-column:1/-1;margin:8px 0 4px;padding:10px 12px;background:#f0f7ff;border:1px solid #cfe0f5;border-radius:12px;font-size:12px;line-height:1.45;color:#17324d';
+          host.appendChild(box);
+        }
+      }
+      if(box){
+        var proj=pend.projected_if_credited||{};
+        box.innerHTML='<b>Corte bancario '+escHtmlSafe(cut.asOf||'')+'</b>: Sánchez '+moneyLocal(pots.sanchez_facturas)+
+          ' · Conservadores '+moneyLocal(pots.conservadores)+
+          ' · Nov '+moneyLocal(pots.noviembre)+
+          ' · Dic '+moneyLocal(pots.diciembre)+
+          ' · Total '+moneyLocal(pots.total)+
+          (pend.total?('<br><span style="color:#68788c">Cobros post-corte identificados $'+pend.total+' (folios 890/891, '+escHtmlSafe(pend.date||'')+') — <b>no</b> presentados como saldo bancario verificado. Proyección si se acreditan: Sánchez '+moneyLocal(proj.sanchez_facturas)+' · Total '+moneyLocal(proj.total)+'.</span>'):'')+
+          (db.settings.cashPhysicalCut?('<br><span style="color:#68788c">Efectivo físico ref. '+escHtmlSafe(db.settings.cashPhysicalCut.asOf)+': '+moneyLocal(db.settings.cashPhysicalCut.amount)+' (no es efectivo actual de diciembre).</span>'):'');
+      }
+    }catch(_){}
+  }
+  function escHtmlSafe(s){ return String(s||'').replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);}); }
+
+  function findExpenseForMant(m){
+    if(!m||!window.db) return null;
+    var list=db.expenses||[];
+    for(var i=0;i<list.length;i++){
+      var e=list[i];
+      if(e.linkedMantTs===m.ts || e.opId==='exp-mant-'+m.ts) return e;
+      if(m.linkedExpenseOpId && (e.opId===m.linkedExpenseOpId || e.id===m.linkedExpenseOpId)) return e;
+      if(e.date===m.date && Math.abs((+e.amount||0)-(+m.cost||0))<0.01 && /mantenimiento|torrey|preventivo/i.test(String(e.provider||'')+String(e.comment||''))) return e;
+    }
+    return null;
+  }
+
+  function upsertExpenseForMant(m, opts){
+    opts=opts||{};
+    if(!m || !(+m.cost>0)) return null;
+    var existing=findExpenseForMant(m);
+    if(existing){
+      existing.amount=+m.cost;
+      existing.date=m.date||existing.date;
+      existing.linkedMantTs=m.ts;
+      m.linkedExpenseOpId=existing.opId||existing.id;
+      m.linkedExpenseTs=existing.ts;
+      return existing;
+    }
+    var method=opts.method||'Pendiente confirmar';
+    var account=opts.account||null;
+    var payStatus=opts.paymentStatus||'pendiente_confirmacion';
+    var exp={
+      ts:Date.now(),
+      opId:'exp-mant-'+m.ts,
+      date:m.date|| (typeof today==='function'?today():''),
+      provider:'Mantenimiento '+(m.tipo||'')+' '+(m.detalle||m.equipo||'')+' '+(m.tech||''),
+      amount:+m.cost,
+      invoice:'No',
+      method:method,
+      paymentStatus:payStatus,
+      account:account,
+      category:'Mantenimiento '+(m.tipo||'equipo'),
+      comment:'Vinculado a mantenimiento ts '+m.ts+(opts.note?(' · '+opts.note):''),
+      linkedMantTs:m.ts,
+      fromMantLink:true,
+      doesNotAffectCashUntilPaid: payStatus!=='pagado'
+    };
+    db.expenses=db.expenses||[];
+    db.expenses.push(exp);
+    m.linkedExpenseOpId=exp.opId;
+    m.linkedExpenseTs=exp.ts;
+    db.linkedOps=db.linkedOps||[];
+    db.linkedOps.push({id:'link-mant-'+m.ts, kind:'maintenance_expense', mantTs:m.ts, expenseId:exp.opId, ts:Date.now()});
+    return exp;
+  }
+
+  function wrapMantExpenseLink(){
+    if(typeof saveMant!=='function' || saveMant.__v83Linked) return;
+    var _sm=saveMant;
+    window.saveMant=function(){
+      var beforeLen=(db.maintenance||[]).length;
+      var r=_sm.apply(this, arguments);
+      try{
+        var m=(db.maintenance||[])[(db.maintenance||[]).length-1];
+        if(m && (db.maintenance||[]).length>beforeLen && +m.cost>0){
+          var method='Pendiente confirmar', account=null, paymentStatus='pendiente_confirmacion';
+          try{
+            var ask=window.prompt('Mantenimiento con costo $'+m.cost+'. Método de pago (Efectivo / Transferencia / Apartado Klar / Pendiente confirmar):','Pendiente confirmar');
+            if(ask!=null && String(ask).trim()) method=String(ask).trim();
+            if(!/^pendiente/i.test(method)){
+              var acc=window.prompt('Cuenta de origen (Efectivo / Klar Sánchez / Klar Conservadores) o vacío si pendiente:','');
+              if(acc!=null && String(acc).trim()) account=String(acc).trim();
+              paymentStatus='pagado';
+            }
+          }catch(_){}
+          upsertExpenseForMant(m,{method:method, account:account, paymentStatus:paymentStatus});
+          if(typeof save==='function') save();
+          if(typeof render==='function') render();
+          try{ toast('🔗 Gasto vinculado al mantenimiento'); }catch(_){}
+        }
+      }catch(_){}
+      return r;
+    };
+    window.saveMant.__v83Linked=true;
+
+    /* Edit cost sync */
+    if(typeof editMant==='function' && !editMant.__v83Linked){
+      /* best-effort: after edits, sync linked expense if present via periodic hook in render */
+    }
+  }
+
+  function syncMantExpenseCosts(){
+    try{
+      (db.maintenance||[]).forEach(function(m){
+        if(!(+m.cost>0)) return;
+        var e=findExpenseForMant(m);
+        if(e && Math.abs((+e.amount||0)-(+m.cost||0))>0.01){
+          e.amount=+m.cost;
+          e.linkedMantTs=m.ts;
+        }
+      });
+    }catch(_){}
+  }
+
+  function wrapRenderKlar(){
+    if(typeof render!=='function' || render.__v83Klar) return;
+    var _r=render;
+    window.render=function(){
+      var out=_r.apply(this, arguments);
+      try{ applyKlarBankCutDisplay(); syncMantExpenseCosts(); }catch(_){}
+      return out;
+    };
+    window.render.__v83Klar=true;
+  }
+
   function boot(){
     fixLabels();
     ensureClientPicker();
+    wrapMantExpenseLink();
+    wrapRenderKlar();
     setTimeout(fixLabels, 300);
     setTimeout(fixLabels, 1200);
     setTimeout(ensureClientPicker, 400);
     setTimeout(function(){ try{ if(typeof refreshClientDatalist==='function') refreshClientDatalist(); }catch(_){} }, 600);
     setTimeout(ensureLocalBackupOnce, 2500);
+    setTimeout(applyKlarBankCutDisplay, 800);
+    setTimeout(applyKlarBankCutDisplay, 2500);
     try{
       if(typeof mountV82UI==='function' && !mountV82UI.__v83Hotfix){
         var _m=mountV82UI;
         window.mountV82UI=function(){
           var r=_m.apply(this, arguments);
-          setTimeout(function(){ fixLabels(); ensureClientPicker(); }, 0);
+          setTimeout(function(){ fixLabels(); ensureClientPicker(); applyKlarBankCutDisplay(); }, 0);
           return r;
         };
         window.mountV82UI.__v83Hotfix=true;

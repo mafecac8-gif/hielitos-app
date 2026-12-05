@@ -1,37 +1,33 @@
 {
-  "at": "2026-12-05T17:45:00Z",
-  "zone_note": "Atlantic/Canary = UTC+0 en esta fecha",
-  "environment": "SAFE_TEST KPI + mock CAS sync real — sin writes a producción",
-  "kpi_repro": {
-    "file": "/opt/cursor/artifacts/AUDIT_KPI_REPRO.json",
-    "allPass": true,
-    "incidence": "Venta efectivo regular + edición qty",
-    "result": "PASS"
+  "at": "2026-12-05T17:47:00Z",
+  "zone_note": "Atlantic/Canary = UTC+0",
+  "candidate": "v8.3-operativo-r2-prod+audit8",
+  "audit_rev": "audit8-20261205",
+  "ci_github_actions": "NOT_CONFIGURED",
+  "suites": {
+    "kpi_repro": { "result": "PASS", "file": "/opt/cursor/artifacts/AUDIT_KPI_REPRO.json" },
+    "integral_e2e": { "result": "PASS 13/13", "file": "/opt/cursor/artifacts/AUDIT_INTEGRAL_E2E_MATRIX.json" },
+    "delete_sync": { "result": "PASS 9/9", "file": "/opt/cursor/artifacts/AUDIT_DELETE_SYNC_E2E.json" },
+    "final_verify": { "result": "PASS 7/7", "file": "/opt/cursor/artifacts/AUDIT_FINAL_VERIFY.json" }
   },
-  "integral_e2e": {
-    "file": "/opt/cursor/artifacts/AUDIT_INTEGRAL_E2E_MATRIX.json",
-    "allPass": true,
-    "cases": 13
-  },
-  "delete_sync_concurrency": {
-    "file": "/opt/cursor/artifacts/AUDIT_DELETE_SYNC_E2E.json",
-    "allPass": true,
-    "backend": "isolated CAS mock (real syncNow writes)",
-    "cases": [
-      "A_delete_propagates_both_devices",
-      "B_concurrent_delete_and_new_sale",
-      "C_offline_reconnect_no_resurrect",
-      "D_expense_delete_propagates",
-      "E_reload_multi_sync_stable",
-      "F_stale_tombstone_and_cas",
-      "KPI_delete_reverts_effects"
-    ]
+  "prod_readonly": {
+    "file": "/opt/cursor/artifacts/AUDIT_FINAL_PROD_READONLY_META.json",
+    "tombstone_report": "/opt/cursor/artifacts/AUDIT_FINAL_TOMBSTONE_READONLY.json",
+    "excl": 537,
+    "writeEpoch": 486,
+    "resurrected_live_candidate": {
+      "client": "Prueba",
+      "opId": "sale_mxalip1j_9htpr5",
+      "action": "report_only_no_auto_delete"
+    }
   },
   "not_tested": [
+    "GitHub Actions CI (no workflows in repo)",
     "Safari iPhone físico",
-    "5 dispositivos reales concurrentes en prod",
-    "Conciliación Excel SS completa re-ejecutada en esta extensión",
-    "Publish / merge a main",
-    "Borrado de la venta de prueba real en Supabase id=3 (intencionalmente no hecho)"
+    "5 dispositivos reales concurrentes en producción",
+    "Re-import Excel SS completo en UI esta corrida",
+    "Reportes Excel/CSV/JSON byte-a-byte",
+    "Donaciones / producción / merma E2E dedicado",
+    "Mantenimiento / activos / checklist E2E dedicado"
   ]
 }

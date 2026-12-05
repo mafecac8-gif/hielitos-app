@@ -23,18 +23,42 @@
       var tx=(el.textContent||'');
       if(/candidato|aislad|SAFE_TEST|V8\.2|R1|piloto/i.test(tx)) el.remove();
     });
-    var pill=document.getElementById('appVer')||document.querySelector('.brand small, #appVersion, .pill');
-    if(pill){
-      pill.textContent=PROD_VER;
-      pill.style.maxWidth='100%';
-      pill.style.overflow='hidden';
-      pill.style.textOverflow='ellipsis';
-      pill.style.whiteSpace='nowrap';
-    }
+    /* Header: evitar desborde en iPhone — logo + pastilla corta + sync compacto */
+    var narrow = (window.innerWidth||400) < 520;
     var brand=document.querySelector('.brand');
     if(brand){
       brand.style.minWidth='0';
+      brand.style.flex='1 1 auto';
       brand.style.overflow='hidden';
+      var h1=brand.querySelector('h1');
+      if(h1){
+        if(narrow){ h1.style.display='none'; }
+        else {
+          h1.style.display='';
+          h1.style.whiteSpace='nowrap';
+          h1.style.overflow='hidden';
+          h1.style.textOverflow='ellipsis';
+          h1.style.maxWidth='42vw';
+        }
+      }
+      var img=brand.querySelector('img');
+      if(img && narrow){
+        img.style.width='92px';
+        img.style.maxHeight='48px';
+      }
+    }
+    var pill=document.getElementById('appVer')||document.querySelector('.brand small, #appVersion, .pill');
+    if(pill){
+      pill.id=pill.id||'appVer';
+      pill.textContent=narrow ? 'R2 PROD' : PROD_VER;
+      pill.title=PROD_VER;
+      pill.style.flex='0 0 auto';
+      pill.style.maxWidth=narrow ? '78px' : '160px';
+      pill.style.overflow='hidden';
+      pill.style.textOverflow='ellipsis';
+      pill.style.whiteSpace='nowrap';
+      pill.style.fontSize=narrow ? '11px' : '12px';
+      pill.style.padding=narrow ? '6px 8px' : '';
     }
     var top=document.querySelector('header.top, .top');
     if(top){
@@ -42,10 +66,25 @@
     }
     var toprow=document.querySelector('.toprow');
     if(toprow){
+      toprow.style.display='flex';
       toprow.style.flexWrap='nowrap';
+      toprow.style.alignItems='center';
+      toprow.style.gap=narrow ? '8px' : '12px';
       toprow.style.minWidth='0';
       toprow.style.maxWidth='100%';
+      toprow.style.width='100%';
     }
+    /* Compactar chip de sync si existe a la derecha del header */
+    document.querySelectorAll('.toprow > *:last-child, #onlineStatus, .syncchip, .statuspill').forEach(function(el){
+      if(!el || el===brand || el===pill) return;
+      el.style.flex='0 1 auto';
+      el.style.minWidth='0';
+      el.style.maxWidth=narrow ? '42vw' : '46vw';
+      el.style.overflow='hidden';
+      el.style.textOverflow='ellipsis';
+      el.style.whiteSpace='nowrap';
+      el.style.fontSize=narrow ? '11px' : '';
+    });
   }
 
   function norm(s){

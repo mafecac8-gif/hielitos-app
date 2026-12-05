@@ -35,6 +35,7 @@ HOTFIX = CAND_DIR / "tools" / "v83_prod_hotfix.js"
 SS_FIX = CAND_DIR / "tools" / "v83_ss_excel_fix_r2.js"
 CIERRE_AE = CAND_DIR / "tools" / "v83_cierre_ae.js"
 AUDIT_KPI = CAND_DIR / "tools" / "v83_audit_kpi_integrity.js"
+AUDIT_TOMB = CAND_DIR / "tools" / "v83_audit_tombstone_sync.js"
 PERSIST_KLAR = CAND_DIR / "tools" / "v83_persist_klar_ops.js"
 
 EXPECTED_PQ3 = "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9"
@@ -259,6 +260,7 @@ def build() -> dict:
         CIERRE_AE.read_text(encoding="utf-8"),  # CAS + pin id=3 + settings sticky + legacy sink
         PERSIST_KLAR.read_text(encoding="utf-8"),  # honest persist + Klar operativo dinámico
         AUDIT_KPI.read_text(encoding="utf-8"),  # refresh KPI canónico (outermost) post-mutación/sync
+        AUDIT_TOMB.read_text(encoding="utf-8"),  # tombstones anti-resurrección + sync lost-check
     ]
     html = inject_scripts(html, scripts)
     html = wire_production(html, url, key, table)

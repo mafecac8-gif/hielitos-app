@@ -1141,9 +1141,14 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       const localTsBefore=new Set((db.expenses||[]).map(x=>String(x.ts)).concat((db.sales||[]).map(x=>String(x.ts))));
       const prevSig=JSON.stringify({s:db.sales.length,e:db.expenses.length,m:db.movements.length,c:Object.keys(db.checks).length,fin:(db.sales||[]).reduce((a,x)=>a+(+x.debt||0)+(+x.paid||0),0)});
       if(remote){ db=normalize(mergeRecovery(mergeKeepHistory(db,remote))); } else { db=normalize(mergeRecovery(db)); }
-      /* Verificar que merge no perdió ts locales */
+      /* Verificar que merge no perdió ts locales (ignorando eliminaciones intencionales / tombstones) */
       const afterTs=new Set((db.expenses||[]).map(x=>String(x.ts)).concat((db.sales||[]).map(x=>String(x.ts))));
-      let lost=0; localTsBefore.forEach(t=>{ if(t&&t!=='undefined'&&!afterTs.has(t)) lost++; });
+      const tombAll=new Set();
+      try{
+        const dr=db.__deletedRecords||{};
+        Object.keys(dr).forEach(k=>{(dr[k]||[]).forEach(v=>tombAll.add(String(v)));});
+      }catch(_){}
+      let lost=0; localTsBefore.forEach(t=>{ if(t&&t!=='undefined'&&!afterTs.has(t)&&!tombAll.has(String(t))) lost++; });
       if(lost>0){ persistStatus.remote='error'; updatePersistChips(); if(!silent) toast('⚠️ Sync cancelado: merge perdería '+lost+' registro(s)'); return; }
       db.__updatedAt=Date.now(); dedupeInventoryBeforeRecalc();
       let rL=persistLocal();
@@ -1211,25 +1216,47 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     });
     return out;
   }
+  function recordTombKeys(kind,recordOrKey){
+    const keys=[];
+    if(recordOrKey==null||recordOrKey==='') return keys;
+    if(kind==='checks'){ keys.push(String(recordOrKey)); return keys; }
+    if(kind==='activos'){
+      keys.push(String((recordOrKey&&recordOrKey.id)!=null?recordOrKey.id:recordOrKey));
+      return keys.filter(Boolean);
+    }
+    if(kind==='pagosActivos'){ keys.push(pagoSig(recordOrKey||{})); return keys.filter(Boolean); }
+    if(typeof recordOrKey==='object'){
+      if(recordOrKey.opId!=null&&recordOrKey.opId!=='') keys.push(String(recordOrKey.opId));
+      if(recordOrKey.id!=null&&recordOrKey.id!==''&&String(recordOrKey.id)!==String(recordOrKey.opId||'')) keys.push(String(recordOrKey.id));
+      const s=itemSig(recordOrKey); if(s) keys.push(String(s));
+      if(recordOrKey.ts!=null&&recordOrKey.ts!=='') keys.push(String(recordOrKey.ts));
+    } else keys.push(String(recordOrKey));
+    return [...new Set(keys.filter(Boolean))];
+  }
+  function isTombstonedRecord(kind,record,tomb){
+    const bag=(tomb&&tomb[kind])||[];
+    if(!bag.length) return false;
+    const set=new Set(bag.map(String));
+    return recordTombKeys(kind,record).some(k=>set.has(String(k)));
+  }
   function markDeleted(kind,recordOrKey){
     if(!db.__deletedRecords) db.__deletedRecords={sales:[],expenses:[],movements:[],maintenance:[],checks:[],activos:[],pagosActivos:[]};
     const dr=db.__deletedRecords;
     if(!dr[kind]) dr[kind]=[];
-    let key=kind==='checks'?String(recordOrKey):(kind==='activos'?String(recordOrKey&&recordOrKey.id||recordOrKey):(kind==='pagosActivos'?pagoSig(recordOrKey||{}):itemSig(recordOrKey||{})));
-    if(!key) return;
-    if(!dr[kind].includes(key)) dr[kind].push(key);
+    recordTombKeys(kind,recordOrKey).forEach(key=>{
+      if(key&&!dr[kind].includes(key)) dr[kind].push(key);
+    });
   }
   function applyDeletedFilter(d,tomb){
     d=normalize(d||{});
     tomb=tomb||mergeDeletedTombstones(d,{});
     d.__deletedRecords=tomb;
-    const skip=(k,sig)=>sig&&(tomb[k]||[]).includes(sig);
-    ['sales','movements','expenses','maintenance'].forEach(k=>{d[k]=(d[k]||[]).filter(x=>!skip(k,itemSig(x)));});
+    ['sales','movements','expenses','maintenance'].forEach(k=>{d[k]=(d[k]||[]).filter(x=>!isTombstonedRecord(k,x,tomb));});
     const checks={};
-    Object.entries(d.checks||{}).forEach(([ck,cv])=>{if(!skip('checks',ck)) checks[ck]=cv;});
+    Object.entries(d.checks||{}).forEach(([ck,cv])=>{if(!isTombstonedRecord('checks',ck,tomb)) checks[ck]=cv;});
     d.checks=checks;
-    d.activos=(d.activos||[]).filter(x=>!skip('activos',String(x.id||'')));
-    d.pagosActivos=(d.pagosActivos||[]).filter(x=>!skip('pagosActivos',pagoSig(x)));
+    d.activos=(d.activos||[]).filter(x=>!isTombstonedRecord('activos',x,tomb));
+    d.pagosActivos=(d.pagosActivos||[]).filter(x=>!isTombstonedRecord('pagosActivos',x,tomb));
     return d;
   }
   function mergeKeepHistory(a,b){
@@ -1240,7 +1267,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       let m=new Map();
       [...(a[k]||[]),...(b[k]||[])].forEach(x=>{
         const s=sig(x);
-        if((tomb[k]||[]).includes(s)) return;
+        if(isTombstonedRecord(k,x,tomb)) return;
         if(k==='sales'&&m.has(s)) x=mergeTwoSales(m.get(s),x);
         else if(k!=='sales'&&m.has(s)){let prev=m.get(s); if((+prev.__editedAt||0)>(+x.__editedAt||0)) x=prev;}
         m.set(s,x);
@@ -1250,7 +1277,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     reconcileAllSales(a);
     const allChecks={};
     [...Object.entries(b.checks||{}),...Object.entries(a.checks||{})].forEach(([ck,cv])=>{
-      if((tomb.checks||[]).includes(ck)) return;
+      if(isTombstonedRecord('checks',ck,tomb)) return;
       if(!allChecks[ck]) allChecks[ck]=cv;
       else allChecks[ck]=mergeTwoChecks(allChecks[ck],cv);
     });
@@ -1265,15 +1292,14 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     a.__updatedAt=Math.max(+a.__updatedAt||0,+b.__updatedAt||0,Date.now());
     const activosById={};
     [...(b.activos||[]),...(a.activos||[])].forEach(x=>{
-      const id=String(x.id||'');
-      if((tomb.activos||[]).includes(id)) return;
+      if(isTombstonedRecord('activos',x,tomb)) return;
       activosById[x.id]=x;
     });
     a.activos=Object.values(activosById);
     const pagosM=new Map();
     [...(b.pagosActivos||[]),...(a.pagosActivos||[])].forEach(x=>{
       const s=pagoSig(x);
-      if((tomb.pagosActivos||[]).includes(s)) return;
+      if(isTombstonedRecord('pagosActivos',x,tomb)) return;
       pagosM.set(s,x);
     });
     a.pagosActivos=[...pagosM.values()];
@@ -4718,10 +4744,8 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     let ok=await appConfirm('¿Eliminar esta venta? Se revertirá su efecto de inventario al recalcular.','Eliminar venta');
     if(!ok) return;
     let s=db.sales[i];
-    if(s&& (s.opId||s.id)){
-      db.__deletedRecords=db.__deletedRecords||{};
-      db.__deletedRecords.sales=db.__deletedRecords.sales||[];
-      db.__deletedRecords.sales.push(String(s.opId||s.id));
+    if(s){
+      markDeleted('sales', s);
       db.reserveLedger=(db.reserveLedger||[]).filter(function(r){return r.saleOpId!==(s.opId||s.id);});
     }
     db.sales.splice(i,1); recalcStock(); save();
@@ -4733,7 +4757,10 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       if(!ok) return;
       if(e.opId){
         let mi=db.movements.findIndex(function(m){return m.opId===e.opId;});
-        if(mi>=0) db.movements.splice(mi,1);
+        if(mi>=0){
+          markDeleted('movements', db.movements[mi]);
+          db.movements.splice(mi,1);
+        }
         db.packMoves=(db.packMoves||[]).filter(function(p){return p.opId!==e.opId;});
         /* recompute pack stock from moves if counted */
         recomputePackStock();
@@ -4742,6 +4769,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       let ok=await appConfirm('¿Eliminar este gasto?','Eliminar');
       if(!ok) return;
     }
+    if(e) markDeleted('expenses', e);
     db.expenses.splice(i,1); recalcStock(); save();
   }
   async function v82DeleteMoveImpl(i){
@@ -4750,6 +4778,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       let ok=await appConfirm('¿Eliminar compra de hielo y su registro financiero vinculado?','Eliminar compra');
       if(!ok) return;
       if(m.opId){
+        (db.expenses||[]).forEach(function(e){ if(e&&e.opId===m.opId) markDeleted('expenses', e); });
         db.expenses=db.expenses.filter(function(e){return e.opId!==m.opId;});
         db.packMoves=(db.packMoves||[]).filter(function(p){return p.opId!==m.opId;});
         recomputePackStock();
@@ -4758,6 +4787,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       let ok=await appConfirm('¿Eliminar este movimiento?','Eliminar');
       if(!ok) return;
     }
+    if(m) markDeleted('movements', m);
     db.movements.splice(i,1); recalcStock(); save();
   }
   function recomputePackStock(){
@@ -7743,7 +7773,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       (mainDb[kind]||[]).forEach(function(x){ map.set(itemSig(x), x); });
       (legacyDb[kind]||[]).forEach(function(x){
         var s = itemSig(x);
-        if((tomb[kind]||[]).includes(s)) return;
+        if(typeof isTombstonedRecord==='function' ? isTombstonedRecord(kind,x,tomb) : (tomb[kind]||[]).includes(s)) return;
         if(!map.has(s)){
           map.set(s, x);
           added++;
@@ -7755,6 +7785,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     }
     ['sales','expenses','movements','maintenance'].forEach(ingest);
     mainDb.__deletedRecords = tomb;
+    if(typeof applyDeletedFilter==='function') applyDeletedFilter(mainDb, tomb);
     reconcileAllSales(mainDb);
     return { added: added };
   }
@@ -8612,6 +8643,262 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<script>
+/* ===== V8.3 Auditoría — tombstones / anti-resurrección =====
+ * Causa raíz:
+ * - v82DeleteSaleImpl guardaba opId/id en __deletedRecords.
+ * - mergeKeepHistory / applyDeletedFilter filtraban con itemSig (ts).
+ * - Las claves no coincidían → el merge reintroducía la venta desde el otro dispositivo.
+ * - deleteExpense/deleteMove v82 no llamaban markDeleted.
+ * - syncNow trataba un ts ausente por tombstone como “pérdida” y abortaba el upload.
+ * Sin rediseño. Sin writes a producción desde este archivo.
+ */
+(function v83AuditTombstoneSync(){
+  var OP = 'audit-tombstone-sync-20261205';
+
+  function asArr(x){ return Array.isArray(x) ? x : []; }
+  /** `db` es let léxico global — NO está en window.db. */
+  function liveDb(){
+    try{ if(typeof db !== 'undefined' && db) return db; }catch(_){}
+    try{ if(window.db) return window.db; }catch(_){}
+    return null;
+  }
+  function ensureTomb(d){
+    d = d || liveDb() || {};
+    d.__deletedRecords = d.__deletedRecords || {};
+    ['sales','expenses','movements','maintenance','checks','activos','pagosActivos'].forEach(function(k){
+      d.__deletedRecords[k] = asArr(d.__deletedRecords[k]).map(String);
+    });
+    return d.__deletedRecords;
+  }
+
+  function itemSigSafe(x){
+    try{
+      if(typeof itemSig === 'function') return String(itemSig(x) || '');
+    }catch(_){}
+    if(!x) return '';
+    if(x.ts != null && x.ts !== '') return String(x.ts);
+    return [x.date,x.client,x.tipo,x.qty,x.total,x.provider,x.amount,x.equipo,x.desc,x.mov]
+      .map(function(v){ return String(v == null ? '' : v); }).join('|');
+  }
+  function pagoSigSafe(x){
+    try{ if(typeof pagoSig === 'function') return String(pagoSig(x) || ''); }catch(_){}
+    return [x && x.ts, x && x.activoId, x && x.monto, x && x.fecha].map(function(v){ return String(v == null ? '' : v); }).join('|');
+  }
+
+  /** Todas las claves con las que un registro puede aparecer en tombstones. */
+  function recordTombKeys(kind, recordOrKey){
+    var keys = [];
+    if(recordOrKey == null || recordOrKey === '') return keys;
+    if(kind === 'checks'){
+      keys.push(String(recordOrKey));
+      return keys;
+    }
+    if(kind === 'activos'){
+      if(typeof recordOrKey === 'object') keys.push(String(recordOrKey.id || ''));
+      else keys.push(String(recordOrKey));
+      return keys.filter(Boolean);
+    }
+    if(kind === 'pagosActivos'){
+      keys.push(pagoSigSafe(recordOrKey));
+      return keys.filter(Boolean);
+    }
+    if(typeof recordOrKey === 'object'){
+      if(recordOrKey.opId != null && recordOrKey.opId !== '') keys.push(String(recordOrKey.opId));
+      if(recordOrKey.id != null && recordOrKey.id !== '' && String(recordOrKey.id) !== String(recordOrKey.opId || '')){
+        keys.push(String(recordOrKey.id));
+      }
+      var sig = itemSigSafe(recordOrKey);
+      if(sig) keys.push(sig);
+      if(recordOrKey.ts != null && recordOrKey.ts !== '') keys.push(String(recordOrKey.ts));
+    } else {
+      keys.push(String(recordOrKey));
+    }
+    var out = [], seen = {};
+    keys.forEach(function(k){
+      k = String(k || '');
+      if(!k || seen[k]) return;
+      seen[k] = 1; out.push(k);
+    });
+    return out;
+  }
+
+  function tombSet(tomb, kind){
+    var s = new Set();
+    asArr(tomb && tomb[kind]).forEach(function(k){ s.add(String(k)); });
+    return s;
+  }
+
+  function isTombstoned(kind, record, tomb){
+    var set = tombSet(tomb, kind);
+    if(!set.size) return false;
+    return recordTombKeys(kind, record).some(function(k){ return set.has(k); });
+  }
+
+  function pushTombKeys(kind, recordOrKey){
+    var dr = ensureTomb(window.db);
+    if(!dr[kind]) dr[kind] = [];
+    recordTombKeys(kind, recordOrKey).forEach(function(k){
+      if(dr[kind].indexOf(k) < 0) dr[kind].push(k);
+    });
+    return dr[kind];
+  }
+
+  function patchMarkDeleted(){
+    window.markDeleted = function(kind, recordOrKey){
+      pushTombKeys(kind, recordOrKey);
+    };
+    window.markDeleted.__v83Tomb = true;
+  }
+
+  function patchApplyDeletedFilter(){
+    window.applyDeletedFilter = function(d, tomb){
+      d = (typeof normalize === 'function') ? normalize(d || {}) : (d || {});
+      tomb = tomb || (typeof mergeDeletedTombstones === 'function'
+        ? mergeDeletedTombstones(d, {})
+        : ensureTomb(d));
+      d.__deletedRecords = tomb;
+      ['sales','movements','expenses','maintenance'].forEach(function(k){
+        d[k] = asArr(d[k]).filter(function(x){ return !isTombstoned(k, x, tomb); });
+      });
+      var checks = {};
+      Object.keys(d.checks || {}).forEach(function(ck){
+        if(!isTombstoned('checks', ck, tomb)) checks[ck] = d.checks[ck];
+      });
+      d.checks = checks;
+      d.activos = asArr(d.activos).filter(function(x){ return !isTombstoned('activos', x, tomb); });
+      d.pagosActivos = asArr(d.pagosActivos).filter(function(x){ return !isTombstoned('pagosActivos', x, tomb); });
+      return d;
+    };
+    window.applyDeletedFilter.__v83Tomb = true;
+  }
+
+  function patchMergeKeepHistory(){
+    if(typeof window.mergeKeepHistory !== 'function') return;
+    if(window.mergeKeepHistory.__v83TombOuter) return;
+    var _mk = window.mergeKeepHistory;
+    window.mergeKeepHistory = function(a, b){
+      var out = _mk.apply(this, arguments);
+      try{
+        var tomb = (typeof mergeDeletedTombstones === 'function')
+          ? mergeDeletedTombstones(a || {}, b || {})
+          : ensureTomb(out);
+        /* Unión explícita por si wrappers intermedios truncaron tombstones */
+        var t2 = ensureTomb(out);
+        ['sales','expenses','movements','maintenance','checks','activos','pagosActivos'].forEach(function(k){
+          var set = new Set(asArr(t2[k]).concat(asArr(tomb[k])).map(String));
+          t2[k] = Array.from(set);
+        });
+        out.__deletedRecords = t2;
+        if(typeof applyDeletedFilter === 'function') out = applyDeletedFilter(out, t2);
+        /* Segunda pasada por opId/id por si quedaron huérfanos */
+        ['sales','expenses','movements','maintenance'].forEach(function(k){
+          out[k] = asArr(out[k]).filter(function(x){ return !isTombstoned(k, x, t2); });
+        });
+      }catch(e){ console.warn('merge tombstone reinforce', e); }
+      return out;
+    };
+    window.mergeKeepHistory.__v83TombOuter = true;
+  }
+
+  function wrapDeletes(){
+    function wrapOne(name, kind, beforeFn){
+      var fn = window[name];
+      if(typeof fn !== 'function' || fn.__v83Tomb) return;
+      window[name] = async function(i){
+        try{
+          var d = liveDb() || {};
+          var arr = asArr(d[kind]);
+          var rec = arr[i];
+          if(rec) pushTombKeys(kind, rec);
+          if(typeof beforeFn === 'function') beforeFn(rec, i);
+        }catch(_){}
+        return await fn.apply(this, arguments);
+      };
+      window[name].__v83Tomb = true;
+    }
+    wrapOne('deleteSale', 'sales', function(s){
+      if(!s) return;
+      try{
+        var d = liveDb();
+        if(!d) return;
+        d.reserveLedger = asArr(d.reserveLedger).filter(function(r){
+          return r.saleOpId !== (s.opId || s.id);
+        });
+      }catch(_){}
+    });
+    wrapOne('deleteExpense', 'expenses', function(e){
+      if(!e) return;
+      var d = liveDb(); if(!d) return;
+      if(e.opId){
+        asArr(d.movements).forEach(function(m){
+          if(m && m.opId === e.opId) pushTombKeys('movements', m);
+        });
+      }
+    });
+    wrapOne('deleteMove', 'movements', function(m){
+      if(!m) return;
+      var d = liveDb(); if(!d) return;
+      if(m.opId){
+        asArr(d.expenses).forEach(function(e){
+          if(e && e.opId === m.opId) pushTombKeys('expenses', e);
+        });
+      }
+    });
+    wrapOne('deleteMant', 'maintenance');
+
+    /* v82 impls assigned to window.delete* — also patch the impls if still reachable */
+    ['v82DeleteSaleImpl','v82DeleteExpenseImpl','v82DeleteMoveImpl'].forEach(function(n){
+      if(typeof window[n] === 'function' && !window[n].__v83Tomb){
+        /* already covered via window.delete* wrap when aliased */
+      }
+    });
+  }
+
+  /** Tras sync: reaplicar filtro de tombstones (anti-resurrección) y refrescar KPI. */
+  function wrapSyncReinforce(){
+    if(typeof window.syncNow !== 'function' || window.syncNow.__v83TombRein) return;
+    var _sy = window.syncNow;
+    window.syncNow = async function(silent, ctx){
+      var out = await _sy.apply(this, arguments);
+      try{
+        var d = liveDb();
+        if(d && typeof applyDeletedFilter === 'function'){
+          var filtered = applyDeletedFilter(d, ensureTomb(d));
+          try{ db = filtered; }catch(_){}
+          try{ if(window.db) window.db = filtered; }catch(_){}
+        }
+        if(window.__V83_AUDIT_KPI__ && typeof window.__V83_AUDIT_KPI__.refreshAllIndicators === 'function'){
+          window.__V83_AUDIT_KPI__.refreshAllIndicators('sync-tomb');
+        }
+      }catch(_){}
+      return out;
+    };
+    window.syncNow.__v83TombRein = true;
+  }
+
+  function boot(){
+    patchMarkDeleted();
+    patchApplyDeletedFilter();
+    patchMergeKeepHistory();
+    wrapDeletes();
+    wrapSyncReinforce();
+    setTimeout(function(){ patchMarkDeleted(); patchApplyDeletedFilter(); patchMergeKeepHistory(); wrapDeletes(); wrapSyncReinforce(); }, 400);
+    setTimeout(function(){ patchMarkDeleted(); patchApplyDeletedFilter(); patchMergeKeepHistory(); wrapDeletes(); wrapSyncReinforce(); }, 1200);
+    setTimeout(function(){ patchMergeKeepHistory(); wrapDeletes(); wrapSyncReinforce(); }, 3000);
+    window.__V83_AUDIT_TOMB__ = {
+      op: OP,
+      recordTombKeys: recordTombKeys,
+      isTombstoned: isTombstoned,
+      pushTombKeys: pushTombKeys
+    };
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
 

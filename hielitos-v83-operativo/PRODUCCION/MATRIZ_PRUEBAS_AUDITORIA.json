@@ -1,36 +1,37 @@
 {
-  "at": "2026-12-05T16:30:00Z",
+  "at": "2026-12-05T17:45:00Z",
   "zone_note": "Atlantic/Canary = UTC+0 en esta fecha",
-  "environment": "SAFE_TEST + mock API local — sin writes a producción",
+  "environment": "SAFE_TEST KPI + mock CAS sync real — sin writes a producción",
   "kpi_repro": {
     "file": "/opt/cursor/artifacts/AUDIT_KPI_REPRO.json",
     "allPass": true,
     "incidence": "Venta efectivo regular + edición qty",
-    "result": "PASS con deltas: cash/ventas/cobros/bags/stock correctos; edición actualiza ventas/stock/deuda sin tocar cobros"
+    "result": "PASS"
   },
   "integral_e2e": {
     "file": "/opt/cursor/artifacts/AUDIT_INTEGRAL_E2E_MATRIX.json",
     "allPass": true,
+    "cases": 13
+  },
+  "delete_sync_concurrency": {
+    "file": "/opt/cursor/artifacts/AUDIT_DELETE_SYNC_E2E.json",
+    "allPass": true,
+    "backend": "isolated CAS mock (real syncNow writes)",
     "cases": [
-      "audit_kpi_ready",
-      "render_outermost_audit",
-      "save_outermost_audit",
-      "ui_matches_reference_initial",
-      "A_cash_regular",
-      "B_edit_qty_paid_partial",
-      "C_credit_sale",
-      "D_collect_credit",
-      "E_transfer_regular",
-      "F_month_filter_preserves_stock",
-      "G_expense_cash",
-      "H_desktop_session_audit",
-      "I_reload_keeps_sales"
+      "A_delete_propagates_both_devices",
+      "B_concurrent_delete_and_new_sale",
+      "C_offline_reconnect_no_resurrect",
+      "D_expense_delete_propagates",
+      "E_reload_multi_sync_stable",
+      "F_stale_tombstone_and_cas",
+      "KPI_delete_reverts_effects"
     ]
   },
   "not_tested": [
     "Safari iPhone físico",
-    "5 dispositivos concurrentes en esta corrida",
-    "Conciliación Excel SS completa re-ejecutada",
-    "Publish / merge a main"
+    "5 dispositivos reales concurrentes en prod",
+    "Conciliación Excel SS completa re-ejecutada en esta extensión",
+    "Publish / merge a main",
+    "Borrado de la venta de prueba real en Supabase id=3 (intencionalmente no hecho)"
   ]
 }

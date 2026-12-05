@@ -99,8 +99,10 @@ Al registrar una venta de contado en efectivo de cliente ≠ Súper Sánchez:
 |-------|-----------|-----------|
 | KPI repro (deltas) | **PASS** | `/opt/cursor/artifacts/AUDIT_KPI_REPRO.json` |
 | Matriz integral E2E (13/13) | **PASS** | `/opt/cursor/artifacts/AUDIT_INTEGRAL_E2E_MATRIX.json` |
+| Delete/sync concurrencia A–F (9/9) | **PASS** | `/opt/cursor/artifacts/AUDIT_DELETE_SYNC_E2E.json` |
 
-Casos A–I: venta efectivo, edición qty, crédito, cobro posterior, transferencia, filtro mes, gasto, sesión escritorio, reload.
+Casos A–I KPI: venta efectivo, edición qty, crédito, cobro, transferencia, filtro mes, gasto, desktop, reload.  
+Concurrencia: dos sesiones + backend CAS aislado (sync real, no nube bloqueada). Ver `DIAGNOSTICO_RESURRECCION_ELIMINACIONES.md`.
 
 ## 7. Limitaciones / NOT TESTED
 

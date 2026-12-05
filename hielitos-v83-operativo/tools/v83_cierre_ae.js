@@ -116,7 +116,7 @@
       (mainDb[kind]||[]).forEach(function(x){ map.set(itemSig(x), x); });
       (legacyDb[kind]||[]).forEach(function(x){
         var s = itemSig(x);
-        if((tomb[kind]||[]).includes(s)) return;
+        if(typeof isTombstonedRecord==='function' ? isTombstonedRecord(kind,x,tomb) : (tomb[kind]||[]).includes(s)) return;
         if(!map.has(s)){
           map.set(s, x);
           added++;
@@ -128,6 +128,7 @@
     }
     ['sales','expenses','movements','maintenance'].forEach(ingest);
     mainDb.__deletedRecords = tomb;
+    if(typeof applyDeletedFilter==='function') applyDeletedFilter(mainDb, tomb);
     reconcileAllSales(mainDb);
     return { added: added };
   }

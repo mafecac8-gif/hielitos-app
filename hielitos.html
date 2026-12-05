@@ -6723,7 +6723,9 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     catch(_){ return false; }
   }
 
-  /** Ventas por fecha de venta + cobros por fecha de pago (corrige mezcla EERR). */
+  function isDupExcludedPay(p){ return !!(p && p.__ssDupExcluded); }
+
+  /** Ventas por fecha de venta + cobros por fecha de pago (ignora duplicados SS marcados). */
   function computeVentasCobros(periodSales, allSales){
     var vSs=0,vReg=0,vPub=0,vTot=0;
     (periodSales||[]).forEach(function(s){
@@ -6734,7 +6736,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
       else if(isPubClient(s.client)) vPub+=tot;
       else vReg+=tot;
     });
-    var cEf=0,cTrReg=0,cTrSs=0;
+    var cEf=0,cTrReg=0,cTrSs=0,cDup=0;
     (allSales||[]).forEach(function(s){
       if(isDonSaleHF(s)) return;
       var pays=Array.isArray(s.payments)&&s.payments.length?s.payments:null;
@@ -6742,6 +6744,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
         pays.forEach(function(p){
           if(typeof inPeriod==='function' ? !inPeriod(p.date) : true) return;
           var a=+p.amount||0;
+          if(isDupExcludedPay(p)){ cDup+=a; return; }
           var meth=String(p.method||'');
           if(/efectivo/i.test(meth)) cEf+=a;
           else if(isSsClientHF(s.client)) cTrSs+=a;
@@ -6759,7 +6762,7 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     return {
       ventasSs:vSs, ventasReg:vReg, ventasPub:vPub, ventasBrutas:vTot,
       cobrosEfectivo:cEf, cobrosTrReg:cTrReg, cobrosTrSs:cTrSs,
-      cobrosTotal:cEf+cTrReg+cTrSs
+      cobrosTotal:cEf+cTrReg+cTrSs, cobrosDupExcluded:cDup
     };
   }
 
@@ -6801,13 +6804,79 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
         '<div class="kpi" style="border-top-color:var(--azul)"><span>Transf. regulares</span><b id="rCobroTrReg">'+moneyLocal(m.cobrosTrReg)+'</b></div>'+
         '<div class="kpi" style="border-top-color:var(--azul)"><span>Transf. Súper Sánchez</span><b id="rCobroTrSs">'+moneyLocal(m.cobrosTrSs)+'</b></div>'+
         '<div class="kpi" style="border-top-color:var(--azul)"><span>Total cobrado</span><b id="rCobroTot">'+moneyLocal(m.cobrosTotal)+'</b></div>'+
-        '</div>';
-      /* legacy ids: show ventas total / cobros for any code reading them */
+        '</div>'+
+        (m.cobrosDupExcluded?('<div style="margin-top:6px;font-size:11px;color:#68788c">Duplicados SS excluidos del periodo: '+moneyLocal(m.cobrosDupExcluded)+' (auditable, no borrados).</div>'):'')+
+        '<div style="margin-top:8px;font-size:11px;color:#68788c">Resultado del periodo = ventas − gastos (preliminar; aún sin costo de inventario ni amortizaciones completas).</div>';
+      /* legacy ids */
       var rV=document.getElementById('rVentas'); if(rV) rV.textContent=moneyLocal(m.ventasBrutas);
       var rE=document.getElementById('rVEfectivo'); if(rE) rE.textContent=moneyLocal(m.cobrosEfectivo);
       var rT=document.getElementById('rVTransferencia'); if(rT) rT.textContent=moneyLocal(m.cobrosTrReg);
       var rU=document.getElementById('rUtil'); if(rU && m.utilidadNeta!=null) rU.textContent=moneyLocal(m.utilidadNeta);
+      try{
+        var utilLab=rU && rU.parentElement && rU.parentElement.querySelector('span');
+        if(utilLab) utilLab.textContent='Resultado preliminar';
+      }catch(_){}
     }catch(_){}
+  }
+
+  function wrapReconcileSkipDupPays(){
+    if(typeof reconcileSalePayments!=='function' || reconcileSalePayments.__v83Dup) return;
+    var _rec=reconcileSalePayments;
+    window.reconcileSalePayments=function(s){
+      var out=_rec.apply(this, arguments);
+      try{
+        if(s && Array.isArray(s.payments) && s.payments.some(isDupExcludedPay) && !isDonSaleHF(s)){
+          var sum=s.payments.filter(function(p){ return !isDupExcludedPay(p); }).reduce(function(a,p){ return a+(+p.amount||0); },0);
+          s.paid=Math.min(sum, +s.total||0);
+          s.debt=Math.max(0, (+s.total||0)-s.paid);
+          s.status=s.debt>0.009?'Debe':'Pagado';
+          if(s.debt>0.009) s.pay='Debe';
+        }
+      }catch(_){}
+      return out||s;
+    };
+    window.reconcileSalePayments.__v83Dup=true;
+  }
+
+  function wrapSaleCobradoSkipDup(){
+    if(typeof saleCobradoByMethod!=='function' || saleCobradoByMethod.__v83Dup) return;
+    var _sc=saleCobradoByMethod;
+    window.saleCobradoByMethod=function(s, method){
+      if(!s||isSsClientHF(s.client)||isDonSaleHF(s)) return _sc.apply(this, arguments);
+      if(Array.isArray(s.payments)&&s.payments.length){
+        return s.payments.filter(function(p){ return !isDupExcludedPay(p) && String(p.method||'')===method; })
+          .reduce(function(a,p){ return a+(+p.amount||0); },0);
+      }
+      return _sc.apply(this, arguments);
+    };
+    window.saleCobradoByMethod.__v83Dup=true;
+  }
+
+  function wrapMergePreferDupFlags(){
+    if(typeof mergeTwoSales!=='function' || mergeTwoSales.__v83Dup) return;
+    var _m=mergeTwoSales;
+    window.mergeTwoSales=function(a,b){
+      var merged=_m.apply(this, arguments);
+      try{
+        /* Prefer payment objects that carry __ssDupExcluded when keys collide after normalize */
+        var byLoose={};
+        (merged.payments||[]).forEach(function(p){
+          var k=[p.date||'',(+p.amount||0),p.method||'',p.note||''].join('|');
+          var prev=byLoose[k];
+          if(!prev) byLoose[k]=p;
+          else if(p.__ssDupExcluded && !prev.__ssDupExcluded) byLoose[k]=p;
+          else if(p.__ssDupExcluded===prev.__ssDupExcluded && (+p.__ssDupAt||p.__ssDupAt||'')>(+prev.__ssDupAt||prev.__ssDupAt||'')) byLoose[k]=p;
+        });
+        /* Also: if same date+amount+Apartado Klar from both sides, keep excluded */
+        merged.payments=Object.values(byLoose);
+        if((a&&a.__ssDupFixOp)||(b&&b.__ssDupFixOp)){
+          merged.__ssDupFixOp=a.__ssDupFixOp||b.__ssDupFixOp;
+          merged.__ssDupFixAt=Math.max(+a.__ssDupFixAt||0,+b.__ssDupFixAt||0);
+        }
+      }catch(_){}
+      return merged;
+    };
+    window.mergeTwoSales.__v83Dup=true;
   }
 
   var LAST_EERR_M=null;
@@ -6881,10 +6950,51 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     window.render.__v83Klar=true;
   }
 
+  /** Reaplica marcas de duplicado SS si sync trae líneas sin flag (idempotente). */
+  function ensureSsDupFlagsLocal(){
+    try{
+      if(!window.db || !db.settings || !db.settings.ssDupPaymentFix) return 0;
+      var n=0;
+      (db.sales||[]).forEach(function(s){
+        if(!isSsClientHF(s.client) || isDonSaleHF(s)) return;
+        var pays=s.payments||[];
+        var excel=pays.filter(function(p){ return /conciliaci[oó]n\s*excel\s*ss/i.test(String(p.note||'')); });
+        if(!excel.length) return;
+        var excelSum=excel.reduce(function(a,p){ return a+(+p.amount||0); },0);
+        var total=+s.total||0;
+        var excelAmts={};
+        excel.forEach(function(p){ excelAmts[(+p.amount||0).toFixed(2)]=true; });
+        var covers=excelSum>=total-0.02 && total>0;
+        pays.forEach(function(p){
+          if(p.__ssDupExcluded) return;
+          var meth=String(p.method||'');
+          if(!/apartado\s*klar/i.test(meth) && !(/klar/i.test(meth)&&!String(p.note||'').trim())) return;
+          var amt=(+p.amount||0).toFixed(2);
+          if(excelAmts[amt] || covers){
+            p.__ssDupExcluded=true;
+            p.__ssDupOpId=db.settings.ssDupPaymentFix.opId||'ss-dup-exclude-local';
+            p.__ssDupReason=excelAmts[amt]?'Re-marcado local: mismo importe que Excel SS':'Re-marcado local: factura cubierta por Excel SS';
+            n++;
+          }
+        });
+        if(n) s.__editedAt=Date.now();
+      });
+      if(n){
+        try{ if(typeof persistLocal==='function') persistLocal(); }catch(_){}
+        try{ if(typeof queueCloudSync==='function') queueCloudSync(); }catch(_){}
+      }
+      return n;
+    }catch(_){ return 0; }
+  }
+
   function boot(){
     wrapMergeKeepBankCut();
+    wrapMergePreferDupFlags();
+    wrapReconcileSkipDupPays();
+    wrapSaleCobradoSkipDup();
     wrapCalcCfoMetrics();
     ensureBankCutInDb();
+    ensureSsDupFlagsLocal();
     fixLabels();
     ensureClientPicker();
     wrapMantExpenseLink();
@@ -6898,6 +7008,8 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     setTimeout(applyKlarBankCutDisplay, 2500);
     setTimeout(ensureBankCutInDb, 1500);
     setTimeout(ensureBankCutInDb, 5000);
+    setTimeout(ensureSsDupFlagsLocal, 3000);
+    setTimeout(ensureSsDupFlagsLocal, 8000);
     try{
       if(typeof mountV82UI==='function' && !mountV82UI.__v83Hotfix){
         var _m=mountV82UI;
@@ -7053,7 +7165,11 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
 
     if(hasRecognizablePayment(row, st)){
       var already=(existing.payments||[]).some(function(p){
-        return p.date===row.payDate && Math.abs((+p.amount||0)-(+row.amount||0))<0.009;
+        if(p && p.__ssDupExcluded) return false;
+        if(p.date===row.payDate && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
+        /* Idempotencia: ya hay cobro Excel SS por el mismo importe */
+        if(/conciliaci[oó]n\s*excel\s*ss/i.test(String(p.note||'')) && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
+        return false;
       }) || ((+existing.debt||0)<=0.009 && (+existing.paid||0)>0);
       if(already || (+existing.debt||0)<=0.009){
         /* Ya conciliada / pagada — no proponer cobro ni conflicto por ENVIADA+fecha */

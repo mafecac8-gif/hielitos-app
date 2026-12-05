@@ -134,7 +134,11 @@
 
     if(hasRecognizablePayment(row, st)){
       var already=(existing.payments||[]).some(function(p){
-        return p.date===row.payDate && Math.abs((+p.amount||0)-(+row.amount||0))<0.009;
+        if(p && p.__ssDupExcluded) return false;
+        if(p.date===row.payDate && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
+        /* Idempotencia: ya hay cobro Excel SS por el mismo importe */
+        if(/conciliaci[oó]n\s*excel\s*ss/i.test(String(p.note||'')) && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
+        return false;
       }) || ((+existing.debt||0)<=0.009 && (+existing.paid||0)>0);
       if(already || (+existing.debt||0)<=0.009){
         /* Ya conciliada / pagada — no proponer cobro ni conflicto por ENVIADA+fecha */

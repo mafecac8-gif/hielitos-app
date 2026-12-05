@@ -1,0 +1,469 @@
+{
+  "at": "2026-12-05T06:25:27.156Z",
+  "opId": "ss-dup-exclude-20261205",
+  "dry": false,
+  "backup": {
+    "path": "/opt/cursor/artifacts/RESPALDO_PRE_SS_DUP_FIX_1796451927875.json",
+    "sha256": "4b0434f08cb15796d75f268482650b589e3a2f1db547bf9f16d5f5f15fe7e2aa",
+    "bytes": 1002651
+  },
+  "before": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "total": 13945
+    },
+    "novSs": {
+      "valid": 67260,
+      "excel": 30248,
+      "emptyKlar": 37012,
+      "other": 0,
+      "excluded": 0
+    },
+    "hasAdj": true,
+    "hasTorrey": true,
+    "bankCut": {
+      "total": 61949.46,
+      "diciembre": 1100,
+      "noviembre": 570.41,
+      "conservadores": 9471,
+      "sanchez_facturas": 50808.05
+    }
+  },
+  "marked": {
+    "salesTouched": 528,
+    "paymentLines": 529,
+    "sample": [
+      {
+        "folio": "268",
+        "client": "SS4",
+        "saleDate": "2026-05-01",
+        "payDate": "2026-05-18",
+        "amount": 228,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "267",
+        "client": "SS3",
+        "saleDate": "2026-05-01",
+        "payDate": "2026-05-18",
+        "amount": 570,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "270",
+        "client": "SS1",
+        "saleDate": "2026-05-02",
+        "payDate": "2026-05-02",
+        "amount": 247,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "269",
+        "client": "SS10 JALPA",
+        "saleDate": "2026-05-01",
+        "payDate": "2026-05-01",
+        "amount": 285,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "271",
+        "client": "SS2",
+        "saleDate": "2026-05-02",
+        "payDate": "2026-05-02",
+        "amount": 323,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "272",
+        "client": "SS10 JALPA",
+        "saleDate": "2026-05-02",
+        "payDate": "2026-05-02",
+        "amount": 228,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "274",
+        "client": "SS3",
+        "saleDate": "2026-05-03",
+        "payDate": "2026-05-18",
+        "amount": 304,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "273",
+        "client": "SS4",
+        "saleDate": "2026-05-03",
+        "payDate": "2026-05-18",
+        "amount": 627,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "275",
+        "client": "SS2",
+        "saleDate": "2026-05-04",
+        "payDate": "2026-05-04",
+        "amount": 228,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "276",
+        "client": "SS3",
+        "saleDate": "2026-05-04",
+        "payDate": "2026-05-04",
+        "amount": 285,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "277",
+        "client": "SS3",
+        "saleDate": "2026-05-06",
+        "payDate": "2026-05-06",
+        "amount": 285,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "278",
+        "client": "SS1",
+        "saleDate": "2026-05-06",
+        "payDate": "2026-05-06",
+        "amount": 190,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "279",
+        "client": "SS10 JALPA",
+        "saleDate": "2026-05-06",
+        "payDate": "2026-05-06",
+        "amount": 380,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "281",
+        "client": "SS1",
+        "saleDate": "2026-05-08",
+        "payDate": "2026-05-26",
+        "amount": 171,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "282",
+        "client": "SS3",
+        "saleDate": "2026-05-09",
+        "payDate": "2026-05-26",
+        "amount": 304,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "280",
+        "client": "SS10 JALPA",
+        "saleDate": "2026-05-08",
+        "payDate": "2026-05-26",
+        "amount": 323,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "283",
+        "client": "SS4",
+        "saleDate": "2026-05-08",
+        "payDate": "2026-05-26",
+        "amount": 361,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "287",
+        "client": "SS2",
+        "saleDate": "2026-05-09",
+        "payDate": "2026-05-26",
+        "amount": 247,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "284",
+        "client": "SS3",
+        "saleDate": "2026-05-08",
+        "payDate": "2026-05-26",
+        "amount": 304,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "285",
+        "client": "SS1",
+        "saleDate": "2026-05-09",
+        "payDate": "2026-05-26",
+        "amount": 418,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "286",
+        "client": "SS4",
+        "saleDate": "2026-05-09",
+        "payDate": "2026-05-26",
+        "amount": 627,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "289",
+        "client": "SS3",
+        "saleDate": "2026-05-10",
+        "payDate": "2026-05-26",
+        "amount": 627,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "288",
+        "client": "SS10 JALPA",
+        "saleDate": "2026-05-10",
+        "payDate": "2026-05-26",
+        "amount": 456,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "290",
+        "client": "SS4",
+        "saleDate": "2026-05-10",
+        "payDate": "2026-05-26",
+        "amount": 171,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      },
+      {
+        "folio": "291",
+        "client": "SS1",
+        "saleDate": "2026-05-10",
+        "payDate": "2026-05-26",
+        "amount": 247,
+        "method": "Apartado Klar Sánchez",
+        "reason": "Mismo importe que cobro conciliación Excel SS en la misma venta"
+      }
+    ]
+  },
+  "markedByMonth": {
+    "2026-05": 11533,
+    "2026-06": 28994,
+    "2026-07": 26187,
+    "2026-08": 39615,
+    "2026-09": 55043,
+    "2026-10": 15029,
+    "2026-11": 37012
+  },
+  "afterPreview": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "total": 13945
+    },
+    "novSs": {
+      "valid": 30248,
+      "excel": 30248,
+      "emptyKlar": 0,
+      "other": 0,
+      "excluded": 37012
+    },
+    "monthly": {
+      "2026-05": {
+        "ventasSs": 29279,
+        "ventasReg": 68293.74,
+        "ventasTot": 97572.74,
+        "cobrosEf": 82523.74,
+        "cobrosTrReg": 10790,
+        "cobrosTrSs": 13623,
+        "cobrosTot": 106936.74,
+        "dupsExcluded": 11533,
+        "gastosEf": 23004,
+        "gastosTr": 6290,
+        "gastosKlar": 15185.78,
+        "resultadoPreliminar": 53092.96
+      },
+      "2026-06": {
+        "ventasSs": 27303,
+        "ventasReg": 28800,
+        "ventasTot": 56103,
+        "cobrosEf": 20210,
+        "cobrosTrReg": 8810,
+        "cobrosTrSs": 30894,
+        "cobrosTot": 59914,
+        "dupsExcluded": 28994,
+        "gastosEf": 9011,
+        "gastosTr": 1463.99,
+        "gastosKlar": 44764.6,
+        "resultadoPreliminar": 863.41
+      },
+      "2026-07": {
+        "ventasSs": 36803,
+        "ventasReg": 30707,
+        "ventasTot": 67510,
+        "cobrosEf": 22985,
+        "cobrosTrReg": 5430,
+        "cobrosTrSs": 32319,
+        "cobrosTot": 60734,
+        "dupsExcluded": 26187,
+        "gastosEf": 15906,
+        "gastosTr": 10333.67,
+        "gastosKlar": 55585.33,
+        "resultadoPreliminar": -14315
+      },
+      "2026-08": {
+        "ventasSs": 54369,
+        "ventasReg": 24963,
+        "ventasTot": 79332,
+        "cobrosEf": 17375,
+        "cobrosTrReg": 9173,
+        "cobrosTrSs": 43748,
+        "cobrosTot": 70296,
+        "dupsExcluded": 39615,
+        "gastosEf": 8393,
+        "gastosTr": 6173,
+        "gastosKlar": 65520,
+        "resultadoPreliminar": -754
+      },
+      "2026-09": {
+        "ventasSs": 45353,
+        "ventasReg": 19100,
+        "ventasTot": 64453,
+        "cobrosEf": 16530,
+        "cobrosTrReg": 4320,
+        "cobrosTrSs": 52554,
+        "cobrosTot": 73404,
+        "dupsExcluded": 55043,
+        "gastosEf": 4988,
+        "gastosTr": 6667.22,
+        "gastosKlar": 44324,
+        "resultadoPreliminar": 8473.78
+      },
+      "2026-10": {
+        "ventasSs": 28766,
+        "ventasReg": 12625,
+        "ventasTot": 41391,
+        "cobrosEf": 10175,
+        "cobrosTrReg": 2815,
+        "cobrosTrSs": 35891,
+        "cobrosTot": 48881,
+        "dupsExcluded": 15029,
+        "gastosEf": 4630,
+        "gastosTr": 6267.19,
+        "gastosKlar": 40775,
+        "resultadoPreliminar": -10281.19
+      },
+      "2026-11": {
+        "ventasSs": 28462,
+        "ventasReg": 12675,
+        "ventasTot": 41137,
+        "cobrosEf": 10105,
+        "cobrosTrReg": 2040,
+        "cobrosTrSs": 30248,
+        "cobrosTot": 42393,
+        "dupsExcluded": 37012,
+        "gastosEf": 4210,
+        "gastosTr": 1710.59,
+        "gastosKlar": 3085,
+        "resultadoPreliminar": 32131.41
+      },
+      "2026-12": {
+        "ventasSs": 2356,
+        "ventasReg": 1160,
+        "ventasTot": 3516,
+        "cobrosEf": 560,
+        "cobrosTrReg": 1100,
+        "cobrosTrSs": 1881,
+        "cobrosTot": 3541,
+        "dupsExcluded": 0,
+        "gastosEf": 0,
+        "gastosTr": 0,
+        "gastosKlar": 0,
+        "resultadoPreliminar": 3516
+      }
+    }
+  },
+  "novCheck": {
+    "expected": {
+      "ventasSs": 28462,
+      "ventasReg": 12675,
+      "ventasTot": 41137,
+      "cobrosEf": 10105,
+      "cobrosTrReg": 2040,
+      "cobrosTrSs": 30248,
+      "cobrosTot": 42393
+    },
+    "actual": {
+      "ventasSs": 28462,
+      "ventasReg": 12675,
+      "ventasTot": 41137,
+      "cobrosEf": 10105,
+      "cobrosTrReg": 2040,
+      "cobrosTrSs": 30248,
+      "cobrosTot": 42393
+    },
+    "ok": true
+  },
+  "patchStatus": 200,
+  "verify": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "total": 13945
+    },
+    "novSs": {
+      "valid": 30248,
+      "excel": 30248,
+      "emptyKlar": 0,
+      "other": 0,
+      "excluded": 37012
+    },
+    "excludedCount": 529,
+    "bankCut": {
+      "total": 61949.46,
+      "diciembre": 1100,
+      "noviembre": 570.41,
+      "conservadores": 9471,
+      "sanchez_facturas": 50808.05
+    },
+    "hasAdj": true,
+    "hasTorrey": true,
+    "f890": {
+      "paid": 0,
+      "debt": 380,
+      "status": "Debe"
+    },
+    "f891": {
+      "paid": 0,
+      "debt": 247,
+      "status": "Debe"
+    }
+  }
+}

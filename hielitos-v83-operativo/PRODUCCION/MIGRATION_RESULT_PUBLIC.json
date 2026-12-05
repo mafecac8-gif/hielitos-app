@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "row_id": 3,
+  "before_cxc": {
+    "ss": 32143,
+    "reg": 3290,
+    "pg": 0,
+    "total": 35433,
+    "ssBags": 1687,
+    "ssInvoices": 78,
+    "regDetail": {
+      "Sra. Clara": 30,
+      "Tía Vicky": 30,
+      "Jimmy": 30,
+      "Toby": 40,
+      "Parroquia (mamá)": 2100,
+      "Tío Javier": 60,
+      "T javier": 90,
+      "Jasón": 60,
+      "Pepé Vidal": 30,
+      "Cesar": 500,
+      "Chuleta": 120,
+      "Cliente Prueba Cobro": 200
+    }
+  },
+  "after_cxc": {
+    "ss": 13015,
+    "reg": 930,
+    "pg": 0,
+    "total": 13945,
+    "ssBags": 685,
+    "ssInvoices": 35,
+    "regDetail": {
+      "Jimmy": 30,
+      "Toby": 40,
+      "Tío Javier": 60,
+      "T javier": 90,
+      "Jasón": 60,
+      "Pepé Vidal": 30,
+      "Cesar": 500,
+      "Chuleta": 120
+    }
+  },
+  "verified_cxc": {
+    "ss": 13015,
+    "reg": 930,
+    "pg": 0,
+    "total": 13945,
+    "ssBags": 685,
+    "ssInvoices": 35,
+    "regDetail": {
+      "Jimmy": 30,
+      "Toby": 40,
+      "Tío Javier": 60,
+      "T javier": 90,
+      "Jasón": 60,
+      "Pepé Vidal": 30,
+      "Cesar": 500,
+      "Chuleta": 120
+    }
+  },
+  "epoch": "2026-12-05-r4-go",
+  "inventory_adjustment_applied": false,
+  "inventory_pending": {
+    "Cubo": 86,
+    "Cilindro": 317,
+    "total": 403
+  },
+  "writes_executed": true
+}

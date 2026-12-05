@@ -1,0 +1,37 @@
+{
+  "open": {
+    "exists": true,
+    "display": "block",
+    "opts": 40
+  },
+  "filtered": [
+    "Chuchín",
+    "Chuleta",
+    "Chuy mesero"
+  ],
+  "selected": "Chuleta",
+  "ssNames": [
+    "SS Nacajuca 1",
+    "SS Nacajuca 2",
+    "SS Nacajuca 3",
+    "SS Nacajuca 4",
+    "SS Nacajuca 5"
+  ],
+  "ss": {
+    "client": "SS Nacajuca 1",
+    "price": "19",
+    "pay": "Debe",
+    "tipo": "Cilindro"
+  },
+  "labels": {
+    "title": "Hielitos AHH!!",
+    "appVer": "v8.3-operativo-r2-prod",
+    "obsolete": false,
+    "banner": null,
+    "overflow": true
+  },
+  "hist": {
+    "exists": false,
+    "html": null
+  }
+}

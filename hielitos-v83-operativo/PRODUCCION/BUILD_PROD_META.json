@@ -2,7 +2,7 @@
   "version": "v8.3-operativo-r2-prod",
   "base": "V8.3 R2 + hotfix historial + Excel habilitado",
   "file": "hielitos.html",
-  "sha256": "540175b316cb47d504dcf6b3580f1e40adcf59283069b8b3310bd6708554a141",
+  "sha256": "608dcec60ed4d83a6f4ad390cc0407ae251ec1d79b33d28131174a6f5a428ccd",
   "supabase_url_host": "hdiugadrnvepalrxjljq.supabase.co",
   "supabase_table": "hielitos_data",
   "key_kind": "sb_publishable",
@@ -12,5 +12,6 @@
   "service_role_embedded": false,
   "writes_executed": false,
   "migration_executed": false,
-  "built_at": "2026-12-05T06:50:53.585982+00:00"
+  "built_at": "2026-12-05T07:11:23.781826+00:00",
+  "fix": "dashboard-month-filter: paint EERR from calcCfoMetrics + periodKey + rebindPeriodControls"
 }

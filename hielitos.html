@@ -6888,6 +6888,26 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
 
   var LAST_EERR_M=null;
 
+  /** Clave del periodo UI: invalida cache EERR al cambiar mes/día/rango/año. */
+  function currentPeriodKey(){
+    try{
+      var modeEl=document.getElementById('reportMode');
+      var mode=(modeEl&&modeEl.value)||'month';
+      if(mode==='day') return 'day:'+String((document.getElementById('reportDate')||{}).value||'');
+      if(mode==='range') return 'range:'+String((document.getElementById('reportStart')||{}).value||'')+'..'+String((document.getElementById('reportEnd')||{}).value||'');
+      if(mode==='year') return 'year:'+String((document.getElementById('reportYear')||{}).value||'');
+      return 'month:'+String((document.getElementById('reportMonth')||{}).value||'');
+    }catch(_){ return 'unknown'; }
+  }
+
+  function metricsForCurrentPeriod(){
+    var all=(window.db&&db.sales)||[];
+    var salesD=all.filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
+    var expD=((window.db&&db.expenses)||[]).filter(function(e){ return typeof inPeriod==='function'?inPeriod(e.date):true; });
+    var pagosD=((window.db&&db.pagosActivos)||[]).filter(function(p){ return typeof inPeriod==='function'?inPeriod(p.fecha):true; });
+    return typeof calcCfoMetrics==='function'?calcCfoMetrics(salesD,expD,db,pagosD):null;
+  }
+
   function wrapCalcCfoMetrics(){
     if(typeof calcCfoMetrics!=='function' || calcCfoMetrics.__v83Bank) return;
     var _c=calcCfoMetrics;
@@ -6902,21 +6922,25 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
           m.bankCutPots=cut.pots;
         }
         var all=(dbRef&&dbRef.sales)||(window.db&&db.sales)||[];
-        var period=sales;
-        if(!period || !period.length){
-          period=(all||[]).filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
+        /* Array explícito (incluso []) = filtro del caller; no rellenar con otro mes. */
+        var period=Array.isArray(sales) ? sales : null;
+        if(period===null){
+          if(typeof inPeriod==='function'){
+            period=(all||[]).filter(function(s){ return inPeriod(s.date); });
+          } else {
+            try{
+              var modeEl=document.getElementById('reportMode');
+              var monthEl=document.getElementById('reportMonth');
+              if(modeEl && modeEl.value==='month' && monthEl && monthEl.value){
+                period=all.filter(function(s){ return String(s.date||'').startsWith(monthEl.value); });
+              } else {
+                period=all.slice();
+              }
+            }catch(_){ period=all.slice(); }
+          }
         }
-        /* Fallback: si el filtro del periodo llegó vacío pero hay mes seleccionado, usar prefijo YYYY-MM */
-        if((!period || !period.length) && all && all.length){
-          try{
-            var modeEl=document.getElementById('reportMode');
-            var monthEl=document.getElementById('reportMonth');
-            if(modeEl && modeEl.value==='month' && monthEl && monthEl.value){
-              period=all.filter(function(s){ return String(s.date||'').startsWith(monthEl.value); });
-            }
-          }catch(_){}
-        }
-        var split=computeVentasCobros(period||[], all);
+        if(!Array.isArray(period)) period=[];
+        var split=computeVentasCobros(period, all);
         Object.assign(m, split);
         /* Estado de resultados: utilidad sobre VENTAS del periodo, no sobre cobros mezclados */
         m.ventasTotal=split.ventasBrutas;
@@ -6925,12 +6949,39 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
         m.vTransferencia=split.cobrosTrReg;
         m.utilidadNeta=split.ventasBrutas - (+m.gEfectivo||0) - (+m.gTransferencia||0) - (+m.gKlar||0);
         m.__eerrFixed=true;
+        m.__periodKey=currentPeriodKey();
         m.__periodSalesCount=(period||[]).length;
         LAST_EERR_M=m;
+        /* Crítico: los listeners change del periodo llaman al render ORIGINAL (no window.render).
+           Pintar aquí garantiza que ventas/cobros/resultado sigan el mes aunque el wrapper no corra. */
+        applyEerrVentasCobrosDisplay(m);
+        applyKlarBankCutDisplay();
       }catch(_){}
       return m;
     };
     window.calcCfoMetrics.__v83Bank=true;
+  }
+
+  /** Re-enlaza controles de periodo a window.render (cubre wrappers posteriores). */
+  function rebindPeriodControls(){
+    try{
+      ['reportMode','reportDate','reportStart','reportEnd','reportMonth','reportYear'].forEach(function(id){
+        var el=document.getElementById(id);
+        if(!el || el.__v83PeriodBound) return;
+        el.addEventListener('change', function(){
+          try{
+            if(id==='reportMode' && typeof toggleReportControls==='function') toggleReportControls();
+            if(typeof window.render==='function') window.render();
+            else if(typeof metricsForCurrentPeriod==='function'){
+              var m=metricsForCurrentPeriod();
+              applyEerrVentasCobrosDisplay(m);
+              applyKlarBankCutDisplay();
+            }
+          }catch(_){}
+        });
+        el.__v83PeriodBound=true;
+      });
+    }catch(_){}
   }
 
   function wrapRenderKlar(){
@@ -6939,18 +6990,20 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     window.render=function(){
       var out=_r.apply(this, arguments);
       try{
-        /* Usar métricas del render (salesD correcto); no refiltrar a ciegas */
+        /* Alinear panel EERR al periodo UI actual (no reutilizar mes anterior). */
+        var key=currentPeriodKey();
         var m=LAST_EERR_M;
-        if(!m || !m.__eerrFixed){
-          var all=(window.db&&db.sales)||[];
-          var salesD=all.filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
-          var expD=((window.db&&db.expenses)||[]).filter(function(e){ return typeof inPeriod==='function'?inPeriod(e.date):true; });
-          var pagosD=((window.db&&db.pagosActivos)||[]).filter(function(p){ return typeof inPeriod==='function'?inPeriod(p.fecha):true; });
-          m=typeof calcCfoMetrics==='function'?calcCfoMetrics(salesD,expD,db,pagosD):null;
+        if(!m || !m.__eerrFixed || m.__periodKey!==key){
+          m=metricsForCurrentPeriod();
+        }
+        if(!m || m.__periodKey!==key){
+          LAST_EERR_M=null;
+          m=metricsForCurrentPeriod();
         }
         applyEerrVentasCobrosDisplay(m);
         applyKlarBankCutDisplay();
         syncMantExpenseCosts();
+        rebindPeriodControls();
       }catch(_){}
       return out;
     };
@@ -7029,6 +7082,9 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     ensureClientPicker();
     wrapMantExpenseLink();
     wrapRenderKlar();
+    rebindPeriodControls();
+    setTimeout(rebindPeriodControls, 500);
+    setTimeout(rebindPeriodControls, 2000);
     setTimeout(fixLabels, 300);
     setTimeout(fixLabels, 1200);
     setTimeout(ensureClientPicker, 400);
@@ -7056,7 +7112,6 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
-
 </script>
 <script>
 /* ===== V8.3 R2 — parche conciliación Excel SS (sin auto-aplicar masivo) =====

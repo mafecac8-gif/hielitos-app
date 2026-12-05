@@ -1081,10 +1081,25 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     if(rows && rows.length){cloudRowId=rows[0].id; return normalize(rows[0].data||{});}
     cloudRowId=null; return null;
   }
+  
+  /* Migration epoch gate — block legacy clients from overwriting reconciled data */
+  const MIN_SYNC_CLIENT='v8.3-operativo-r2-prod';
+  function clientMayWriteCloud(){
+    try{
+      if(typeof SAFE_TEST_MODE!=='undefined' && SAFE_TEST_MODE) return false;
+      return String(APP_VERSION||'').indexOf('v8.3-operativo-r2-prod')>=0;
+    }catch(_){ return false; }
+  }
+
   async function uploadRemoteDB(){
     if(SAFE_TEST_MODE){
       console.warn('SAFE_TEST_MODE: escritura a Supabase bloqueada');
       return;
+    }
+    if(!clientMayWriteCloud()){
+      console.warn('Legacy client blocked from cloud write', APP_VERSION);
+      if(typeof toast==='function') toast('⚠️ Actualiza la app (V8.3 R2 prod) para sincronizar');
+      throw new Error('legacy_client_blocked');
     }
     /* Re-read remote once more before writing to prevent overwriting concurrent changes */
     try{

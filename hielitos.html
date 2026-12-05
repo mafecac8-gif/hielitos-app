@@ -6810,6 +6810,8 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     }catch(_){}
   }
 
+  var LAST_EERR_M=null;
+
   function wrapCalcCfoMetrics(){
     if(typeof calcCfoMetrics!=='function' || calcCfoMetrics.__v83Bank) return;
     var _c=calcCfoMetrics;
@@ -6824,7 +6826,21 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
           m.bankCutPots=cut.pots;
         }
         var all=(dbRef&&dbRef.sales)||(window.db&&db.sales)||[];
-        var split=computeVentasCobros(sales||[], all);
+        var period=sales;
+        if(!period || !period.length){
+          period=(all||[]).filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
+        }
+        /* Fallback: si el filtro del periodo llegó vacío pero hay mes seleccionado, usar prefijo YYYY-MM */
+        if((!period || !period.length) && all && all.length){
+          try{
+            var modeEl=document.getElementById('reportMode');
+            var monthEl=document.getElementById('reportMonth');
+            if(modeEl && modeEl.value==='month' && monthEl && monthEl.value){
+              period=all.filter(function(s){ return String(s.date||'').startsWith(monthEl.value); });
+            }
+          }catch(_){}
+        }
+        var split=computeVentasCobros(period||[], all);
         Object.assign(m, split);
         /* Estado de resultados: utilidad sobre VENTAS del periodo, no sobre cobros mezclados */
         m.ventasTotal=split.ventasBrutas;
@@ -6833,6 +6849,8 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
         m.vTransferencia=split.cobrosTrReg;
         m.utilidadNeta=split.ventasBrutas - (+m.gEfectivo||0) - (+m.gTransferencia||0) - (+m.gKlar||0);
         m.__eerrFixed=true;
+        m.__periodSalesCount=(period||[]).length;
+        LAST_EERR_M=m;
       }catch(_){}
       return m;
     };
@@ -6845,10 +6863,15 @@ el.innerHTML=item('Sin respaldos versionados',legacyNote||'Los respaldos compact
     window.render=function(){
       var out=_r.apply(this, arguments);
       try{
-        var salesD=(window.db&&db.sales||[]).filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
-        var expD=(window.db&&db.expenses||[]).filter(function(e){ return typeof inPeriod==='function'?inPeriod(e.date):true; });
-        var pagosD=(window.db&&db.pagosActivos||[]).filter(function(p){ return typeof inPeriod==='function'?inPeriod(p.fecha):true; });
-        var m=typeof calcCfoMetrics==='function'?calcCfoMetrics(salesD,expD,db,pagosD):null;
+        /* Usar métricas del render (salesD correcto); no refiltrar a ciegas */
+        var m=LAST_EERR_M;
+        if(!m || !m.__eerrFixed){
+          var all=(window.db&&db.sales)||[];
+          var salesD=all.filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
+          var expD=((window.db&&db.expenses)||[]).filter(function(e){ return typeof inPeriod==='function'?inPeriod(e.date):true; });
+          var pagosD=((window.db&&db.pagosActivos)||[]).filter(function(p){ return typeof inPeriod==='function'?inPeriod(p.fecha):true; });
+          m=typeof calcCfoMetrics==='function'?calcCfoMetrics(salesD,expD,db,pagosD):null;
+        }
         applyEerrVentasCobrosDisplay(m);
         applyKlarBankCutDisplay();
         syncMantExpenseCosts();

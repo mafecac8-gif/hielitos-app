@@ -132,16 +132,15 @@
       changes.push('fecha'); afterObj.date=row.noteDate; reasons.push('Fecha de nota distinta');
     }
 
+    var alreadyPaid = (existing.payments||[]).some(function(p){
+      if(p && p.__ssDupExcluded) return false;
+      if(row.payDate && p.date===row.payDate && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
+      if(/conciliaci[oó]n\s*excel\s*ss/i.test(String(p.note||'')) && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
+      return false;
+    }) || ((+existing.debt||0)<=0.009 && (+existing.paid||0)>0);
+
     if(hasRecognizablePayment(row, st)){
-      var already=(existing.payments||[]).some(function(p){
-        if(p && p.__ssDupExcluded) return false;
-        if(p.date===row.payDate && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
-        /* Idempotencia: ya hay cobro Excel SS por el mismo importe */
-        if(/conciliaci[oó]n\s*excel\s*ss/i.test(String(p.note||'')) && Math.abs((+p.amount||0)-(+row.amount||0))<0.009) return true;
-        return false;
-      }) || ((+existing.debt||0)<=0.009 && (+existing.paid||0)>0);
-      if(already || (+existing.debt||0)<=0.009){
-        /* Ya conciliada / pagada — no proponer cobro ni conflicto por ENVIADA+fecha */
+      if(alreadyPaid || (+existing.debt||0)<=0.009){
         reasons.push('Cobro ya registrado o saldo en cero — no duplicar');
       }else{
         changes.push('pago_nuevo');
@@ -158,8 +157,16 @@
         reason:'Estatus pagado sin fecha de pago — no inventar fecha', impact:{cxc:0, inventory:0}};
     }
 
-    if(row.related && String(row.related).trim() && !/^n\/?a$/i.test(String(row.related).trim())){
-      changes.push('relacionada');
+    var hasRelated = !!(row.related && String(row.related).trim() && !/^n\/?a$/i.test(String(row.related).trim()));
+    var hasNewPaidInv = !!(row.newPaidInvoice && String(row.newPaidInvoice).trim() && !/^n\/?a$/i.test(String(row.newPaidInvoice).trim()));
+    if(hasRelated || hasNewPaidInv){
+      /* Sustitución fiscal: si ya hay cobro (directo/relacionada) no es conflicto accionable */
+      if(alreadyPaid || hasRecognizablePayment(row, st)){
+        reasons.push('Factura relacionada/sustitución con cobro Excel reconocido — sin duplicar');
+      }else{
+        changes.push('relacionada');
+        reasons.push('Factura relacionada sin cobro comprobado — revisar');
+      }
     }
 
     if(!changes.length){
@@ -172,6 +179,13 @@
     if(onlyStore){
       return {kind:'ya_conciliada', category:'already_ok', unambiguous:true, selected:false, row:row, existing:existing, before:before, after:before,
         reason:'Sucursal equivalente / alias — sin cambio operativo', impact:{cxc:0, inventory:0}};
+    }
+
+    /* Fecha sola (sin importe/pago nuevo) cuando cobro ya cuadra → already_ok */
+    var onlyFecha=changes.length===1 && changes[0]==='fecha';
+    if(onlyFecha && (alreadyPaid || Math.abs((+existing.total||0)-(+row.amount||0))<0.009)){
+      return {kind:'ya_conciliada', category:'already_ok', unambiguous:true, selected:false, row:row, existing:existing, before:before, after:before,
+        reason:'Fecha nota≠app pero importe/cobro ya conciliados — sin cambio operativo', impact:{cxc:0, inventory:0}};
     }
 
     var blocked=changes.indexOf('pago_sobre_saldado')>=0;
@@ -256,14 +270,47 @@
       if(v==null||v==='') return '';
       if(v instanceof Date){ var d=new Date(v.getTime()-v.getTimezoneOffset()*60000); return d.toISOString().slice(0,10); }
       if(typeof v==='number'){ var epoch=new Date(Date.UTC(1899,11,30)); var d2=new Date(epoch.getTime()+v*86400000); return d2.toISOString().slice(0,10); }
+      if(typeof v==='object' && v.result!=null) return excelDate(v.result, mergedCarry);
       var s=String(v).trim();
+      if(!s) return '';
       if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
       var m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
       if(m){ var dd=+m[1], mm=+m[2], yy=+m[3]; if(yy<100) yy+=2000; return yy+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0'); }
+      /* Fechas en español / typos frecuentes (AGOSOT, Dic, 1 Dic, 20 agosto 2026) */
+      var months={ene:1,enero:1,feb:2,febrero:2,mar:3,marzo:3,abr:4,abril:4,may:5,mayo:5,jun:6,junio:6,jul:7,julio:7,ago:8,agosot:8,agosto:8,sep:9,sept:9,septiembre:9,oct:10,octubre:10,nov:11,noviembre:11,dic:12,diciembre:12};
+      var es=s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\./g,' ');
+      var em=es.match(/^(\d{1,2})\s+([a-z]+)\s+(\d{2,4})$/) || es.match(/^(\d{1,2})\s+([a-z]+)$/);
+      if(em){
+        var day=+em[1], mon=months[em[2]], year=em[3]?+em[3]:2026;
+        if(year<100) year+=2000;
+        if(mon) return year+'-'+String(mon).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+      }
       return '';
     }
 
-    var payDateCarry='', payCarryInvoice='', payColIdx=-1, header=[], rows=[];
+    function colLettersToIndex(letters){
+      var n=0, s=String(letters||'').toUpperCase();
+      for(var i=0;i<s.length;i++) n=n*26+(s.charCodeAt(i)-64);
+      return n; /* 1-based Excel column */
+    }
+    /** Mapa fila→fecha de pago SOLO dentro de rangos merge reales de la columna de pago. */
+    function buildMergedPayMap(ws, payCol1Based){
+      var map={};
+      var merges=(ws.model && ws.model.merges) || [];
+      merges.forEach(function(str){
+        var m=String(str).match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/i);
+        if(!m) return;
+        var c1=colLettersToIndex(m[1]), c2=colLettersToIndex(m[3]), r1=+m[2], r2=+m[4];
+        if(c1!==payCol1Based || c2!==payCol1Based) return;
+        var master=ws.getRow(r1).getCell(payCol1Based).value;
+        var dt=excelDate(master,'');
+        if(!dt) return;
+        for(var rr=r1; rr<=r2; rr++) map[rr]=dt;
+      });
+      return map;
+    }
+
+    var payColIdx=-1, header=[], rows=[], headerRowNum=1;
     sheet.eachRow(function(row, rowNumber){
       var vals=row.values.slice(1).map(function(v){
         if(v && typeof v==='object' && v.result!=null) return v.result;
@@ -275,25 +322,19 @@
         if(!header.length){
           header=vals.map(function(h){return String(h||'').trim();});
           payColIdx=header.findIndex(function(h){return /fecha\s*de\s*pago|fecha\s*pago/i.test(h);});
+          headerRowNum=rowNumber;
           return;
         }
       }
       if(!header.length) return;
       var obj={}; header.forEach(function(h,i){ obj[h]=vals[i]; });
-      var invNow=pickControlInvoice(obj);
-      if(payColIdx>=0){
-        var rawPay=vals[payColIdx];
-        var parsed=excelDate(rawPay,'');
-        if(parsed){ payDateCarry=parsed; payCarryInvoice=invNow||payCarryInvoice; }
-        else if((rawPay==null||rawPay==='') && payDateCarry){
-          if(!invNow || invNow===payCarryInvoice) obj[header[payColIdx]]=payDateCarry;
-          else { payDateCarry=''; payCarryInvoice=invNow; }
-        }
-      }
-      if(invNow) payCarryInvoice=payCarryInvoice||invNow;
+      obj.__rowNumber=rowNumber;
       rows.push(obj);
     });
     if(!header.length){ toast('⚠️ Encabezados no detectados'); return; }
+
+    var payCol1Based = payColIdx>=0 ? (payColIdx+1) : 15;
+    var mergedPay = buildMergedPayMap(sheet, payCol1Based);
 
     var parsed=rows.map(function(r){
       var invoice=pickControlInvoice(r);
@@ -303,12 +344,25 @@
       var status=pickStatus(r);
       var noteDate=excelDate(r['FECHA NOTA']||r['Fecha de nota']||r['Fecha nota'],'');
       var invDate=excelDate(r['FECHA FACTURA']||r['Fecha de factura']||r['Fecha factura'],'');
-      var payDate=excelDate(r['FECHA DE PAGO']||r['Fecha de pago']||r['Fecha pago'],'');
+      var payRaw=r['FECHA DE PAGO']||r['Fecha de pago']||r['Fecha pago'];
+      var payDate=excelDate(payRaw,'') || mergedPay[r.__rowNumber] || '';
       if(!noteDate) noteDate=invDate;
       var fiscal=String(r['FOLIO FISCAL']||r['Folio fiscal']||r['UUID']||'').trim();
       var related=String(r['FOLIO FACTURA RELACIONADA']||r['Facturas relacionadas']||'').trim();
-      return {invoice:invoice, store:store, amount:amount, bags:bags, status:status, noteDate:noteDate, invDate:invDate, payDate:payDate, fiscal:fiscal, related:related, client:'Súper Sánchez', raw:r};
+      var newPaidInvoice=String(r['FOLIO NUEVA FACTURA PAGADA']||r['Folio nueva factura pagada']||'').trim();
+      return {invoice:invoice, store:store, amount:amount, bags:bags, status:status, noteDate:noteDate, invDate:invDate, payDate:payDate, fiscal:fiscal, related:related, newPaidInvoice:newPaidInvoice, client:'Súper Sánchez', raw:r, __rowNumber:r.__rowNumber, __payFromMerge:!!(!excelDate(payRaw,'') && mergedPay[r.__rowNumber])};
     }).filter(function(row){ return !!(row.invoice || row.amount); });
+
+    /* Segunda pasada: pago válido en factura relacionada / nueva factura pagada */
+    var payByInvoice={};
+    parsed.forEach(function(row){ if(row.invoice && row.payDate) payByInvoice[String(row.invoice)]=row.payDate; });
+    parsed.forEach(function(row){
+      if(row.payDate) return;
+      var rel=String(row.related||'').trim();
+      var neu=String(row.newPaidInvoice||'').trim();
+      if(rel && payByInvoice[rel]) row.payDate=payByInvoice[rel];
+      else if(neu && payByInvoice[neu]) row.payDate=payByInvoice[neu];
+    });
 
     var diffs=parsed.map(function(row){
       var existing=findExistingSaleR2(row.invoice, row.fiscal);

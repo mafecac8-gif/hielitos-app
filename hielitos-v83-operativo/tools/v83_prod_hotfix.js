@@ -281,6 +281,13 @@
         else if(sb.klarInitial!=null) out.settings.klarInitial=sb.klarInitial;
         if(sa.physicalInventoryCut||sb.physicalInventoryCut)
           out.settings.physicalInventoryCut=sa.physicalInventoryCut||sb.physicalInventoryCut;
+        /* Nunca perder catálogo de exclusiones SS */
+        if(sa.ssDupPaymentFix||sb.ssDupPaymentFix){
+          out.settings.ssDupPaymentFix=Object.assign({}, sb.ssDupPaymentFix||{}, sa.ssDupPaymentFix||{});
+          var sigA=(sa.ssDupPaymentFix&&sa.ssDupPaymentFix.signatures)||[];
+          var sigB=(sb.ssDupPaymentFix&&sb.ssDupPaymentFix.signatures)||[];
+          if(sigA.length||sigB.length) out.settings.ssDupPaymentFix.signatures=sigA.length>=sigB.length?sigA:sigB;
+        }
       }catch(_){}
       return out;
     };
@@ -630,8 +637,31 @@
   /** Reaplica marcas de duplicado SS si sync trae líneas sin flag (idempotente). */
   function ensureSsDupFlagsLocal(){
     try{
-      if(!window.db || !db.settings || !db.settings.ssDupPaymentFix) return 0;
+      if(!window.db) return 0;
       var n=0;
+      /* Incluso sin settings: re-excluir migración gemela de Excel SS */
+      (db.sales||[]).forEach(function(s){
+        if(!isSsClientHF(s.client) || isDonSaleHF(s)) return;
+        var pays=s.payments||[];
+        var excel=pays.filter(function(p){ return /conciliaci[oó]n\s*excel\s*ss/i.test(String(p.note||'')) && !p.__ssDupExcluded; });
+        if(!excel.length) return;
+        pays.forEach(function(p){
+          if(p.__ssDupExcluded) return;
+          if(!/migraci[oó]n/i.test(String(p.note||''))) return;
+          var twin=excel.some(function(e){ return Math.abs((+e.amount||0)-(+p.amount||0))<0.009; });
+          if(twin){
+            p.__ssDupExcluded=true;
+            p.__ssDupOpId=p.__ssDupOpId||'ss-migracion-twin-local';
+            p.__ssDupReason='Re-marcado local: migración gemela de Excel SS';
+            p.__ssDupSticky=true;
+            n++;
+          }
+        });
+      });
+      if(!db.settings || !db.settings.ssDupPaymentFix){
+        if(n){ try{ if(typeof persistLocal==='function') persistLocal(); }catch(_){ } }
+        return n;
+      }
       (db.sales||[]).forEach(function(s){
         if(!isSsClientHF(s.client) || isDonSaleHF(s)) return;
         var pays=s.payments||[];

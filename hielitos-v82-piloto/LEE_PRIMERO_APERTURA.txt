@@ -1,0 +1,28 @@
+HIELITOS AHH!! V8.2 — PILOTO SAFE_TEST
+Versión: v8.2-idb-candidato-r1
+Generado: 2026-12-05T01:08:26.494836Z
+
+APERTURA EN COMPUTADORA
+1. Descomprime DESCARGAR_HIELITOS_V82_PILOTO.zip
+2. Abre index.html en Chrome/Edge/Firefox (doble clic o arrastrar al navegador).
+3. Debe verse el banner verde V8.2 SAFE_TEST con datos ficticios.
+4. Trabaja offline; no escribe a Supabase de producción.
+
+APERTURA EN IPHONE (Safari)
+- Abrir un .html desde Archivos en iOS NO garantiza IndexedDB ni persistencia correcta.
+- Alternativa segura: alojamiento privado autenticado (Cursor private app) con este mismo paquete.
+- No usar túneles públicos ni GitHub Pages.
+- Pedir autorización expresa antes de cualquier publicación privada.
+
+RESTRICCIONES
+- PRODUCCIÓN SIN CAMBIOS
+- SUPABASE PRODUCCIÓN SIN ESCRITURAS
+- NO importar r4
+- NO ajustes reales de inventario / migración
+
+HASHES
+{
+  "candidate": "bfb692830625e3d9ec9a5a412659c4d876639d447a75b9020f75740b86c06b78",
+  "pilot_index": "b1d51388a512a55368ba78c34174933ad7d8b3276c367089293dbb407ac7be3e",
+  "enhancements_js": "dc4da56ac4eb0bf767dedea862d097182f33f3be87d01350020c97653a9931ab"
+}

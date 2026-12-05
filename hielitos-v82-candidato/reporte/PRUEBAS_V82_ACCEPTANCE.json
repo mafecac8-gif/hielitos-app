@@ -1,0 +1,765 @@
+{
+  "version": "v8.2-idb-candidato-r1",
+  "total": 16,
+  "PASS": 15,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "NOT_TESTED": 1,
+  "rows": [
+    {
+      "id": "T01",
+      "scenario": "Banner V8.2 SAFE_TEST visible",
+      "expected": "contains V8.2",
+      "observed": "HIELITOS AHH!! V8.2 · candidato aislado · v8.2-idb-candidato-r1 · SAFE_TEST",
+      "status": "PASS",
+      "evidence": {},
+      "at": "2026-12-05T01:08:28.371Z"
+    },
+    {
+      "id": "T02",
+      "scenario": "Venta Efectivo sin capturar monto",
+      "expected": "paid=total debt=0 Pagado",
+      "observed": {
+        "id": "sale_mx9prrdk_ev4beh",
+        "date": "2026-12-05",
+        "client": "Cliente Efectivo Demo",
+        "tipo": "Cubo",
+        "qty": 2,
+        "price": 30,
+        "total": 60,
+        "pay": "Efectivo",
+        "paid": 60,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796432908376,
+            "date": "2026-12-05",
+            "amount": 60,
+            "method": "Efectivo",
+            "note": "auto-venta"
+          }
+        ],
+        "ts": 1796432908376,
+        "opId": "sale_mx9prrdk_ev4beh",
+        "packOrigin": "own_assumed_unknown",
+        "lastPayDate": "2026-12-05",
+        "lastPayMethod": "Efectivo",
+        "__reserveAdded": 0
+      },
+      "status": "PASS",
+      "evidence": {
+        "paidBefore": "60",
+        "sale": {
+          "id": "sale_mx9prrdk_ev4beh",
+          "date": "2026-12-05",
+          "client": "Cliente Efectivo Demo",
+          "tipo": "Cubo",
+          "qty": 2,
+          "price": 30,
+          "total": 60,
+          "pay": "Efectivo",
+          "paid": 60,
+          "debt": 0,
+          "status": "Pagado",
+          "comment": "",
+          "payments": [
+            {
+              "ts": 1796432908376,
+              "date": "2026-12-05",
+              "amount": 60,
+              "method": "Efectivo",
+              "note": "auto-venta"
+            }
+          ],
+          "ts": 1796432908376,
+          "opId": "sale_mx9prrdk_ev4beh",
+          "packOrigin": "own_assumed_unknown",
+          "lastPayDate": "2026-12-05",
+          "lastPayMethod": "Efectivo",
+          "__reserveAdded": 0
+        }
+      },
+      "at": "2026-12-05T01:08:28.380Z"
+    },
+    {
+      "id": "T03",
+      "scenario": "Venta Transferencia auto",
+      "expected": "paid=25 Pagado",
+      "observed": {
+        "id": "sale_mx9prrdp_j0m9j8",
+        "date": "2026-12-05",
+        "client": "Cliente Transfer Demo",
+        "tipo": "Cubo",
+        "qty": 1,
+        "price": 25,
+        "total": 25,
+        "pay": "Transferencia",
+        "paid": 25,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796432908381,
+            "date": "2026-12-05",
+            "amount": 25,
+            "method": "Transferencia",
+            "note": "auto-venta"
+          }
+        ],
+        "ts": 1796432908381,
+        "opId": "sale_mx9prrdp_j0m9j8",
+        "packOrigin": "own_assumed_unknown",
+        "lastPayDate": "2026-12-05",
+        "lastPayMethod": "Transferencia",
+        "__reserveAdded": 0
+      },
+      "status": "PASS",
+      "evidence": {
+        "sale": {
+          "id": "sale_mx9prrdp_j0m9j8",
+          "date": "2026-12-05",
+          "client": "Cliente Transfer Demo",
+          "tipo": "Cubo",
+          "qty": 1,
+          "price": 25,
+          "total": 25,
+          "pay": "Transferencia",
+          "paid": 25,
+          "debt": 0,
+          "status": "Pagado",
+          "comment": "",
+          "payments": [
+            {
+              "ts": 1796432908381,
+              "date": "2026-12-05",
+              "amount": 25,
+              "method": "Transferencia",
+              "note": "auto-venta"
+            }
+          ],
+          "ts": 1796432908381,
+          "opId": "sale_mx9prrdp_j0m9j8",
+          "packOrigin": "own_assumed_unknown",
+          "lastPayDate": "2026-12-05",
+          "lastPayMethod": "Transferencia",
+          "__reserveAdded": 0
+        }
+      },
+      "at": "2026-12-05T01:08:28.385Z"
+    },
+    {
+      "id": "T04",
+      "scenario": "Venta Debe",
+      "expected": "paid=0 debt=60",
+      "observed": {
+        "id": "sale_mx9prre4_wowwz9",
+        "date": "2026-12-05",
+        "client": "Cliente Debe Demo",
+        "tipo": "Cubo",
+        "qty": 3,
+        "price": 20,
+        "total": 60,
+        "pay": "Debe",
+        "paid": 0,
+        "debt": 60,
+        "status": "Debe",
+        "comment": "",
+        "payments": [],
+        "ts": 1796432908396,
+        "opId": "sale_mx9prre4_wowwz9",
+        "packOrigin": "own_assumed_unknown",
+        "__reserveAdded": 0
+      },
+      "status": "PASS",
+      "evidence": {
+        "sale": {
+          "id": "sale_mx9prre4_wowwz9",
+          "date": "2026-12-05",
+          "client": "Cliente Debe Demo",
+          "tipo": "Cubo",
+          "qty": 3,
+          "price": 20,
+          "total": 60,
+          "pay": "Debe",
+          "paid": 0,
+          "debt": 60,
+          "status": "Debe",
+          "comment": "",
+          "payments": [],
+          "ts": 1796432908396,
+          "opId": "sale_mx9prre4_wowwz9",
+          "packOrigin": "own_assumed_unknown",
+          "__reserveAdded": 0
+        }
+      },
+      "at": "2026-12-05T01:08:28.400Z"
+    },
+    {
+      "id": "T05",
+      "scenario": "Pago parcial",
+      "expected": "paid=15 debt=25",
+      "observed": {
+        "id": "sale_mx9prre9_k2b7sc",
+        "date": "2026-12-05",
+        "client": "Cliente Parcial Demo",
+        "tipo": "Cubo",
+        "qty": 4,
+        "price": 10,
+        "total": 40,
+        "pay": "Debe",
+        "paid": 15,
+        "debt": 25,
+        "status": "Debe",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796432908401,
+            "date": "2026-12-05",
+            "amount": 15,
+            "method": "Efectivo",
+            "note": "parcial"
+          }
+        ],
+        "ts": 1796432908401,
+        "opId": "sale_mx9prre9_k2b7sc",
+        "packOrigin": "own_assumed_unknown",
+        "lastPayDate": "2026-12-05",
+        "lastPayMethod": "Efectivo",
+        "__reserveAdded": 0
+      },
+      "status": "PASS",
+      "evidence": {
+        "sale": {
+          "id": "sale_mx9prre9_k2b7sc",
+          "date": "2026-12-05",
+          "client": "Cliente Parcial Demo",
+          "tipo": "Cubo",
+          "qty": 4,
+          "price": 10,
+          "total": 40,
+          "pay": "Debe",
+          "paid": 15,
+          "debt": 25,
+          "status": "Debe",
+          "comment": "",
+          "payments": [
+            {
+              "ts": 1796432908401,
+              "date": "2026-12-05",
+              "amount": 15,
+              "method": "Efectivo",
+              "note": "parcial"
+            }
+          ],
+          "ts": 1796432908401,
+          "opId": "sale_mx9prre9_k2b7sc",
+          "packOrigin": "own_assumed_unknown",
+          "lastPayDate": "2026-12-05",
+          "lastPayMethod": "Efectivo",
+          "__reserveAdded": 0
+        }
+      },
+      "at": "2026-12-05T01:08:28.405Z"
+    },
+    {
+      "id": "T06",
+      "scenario": "Sánchez precio 19 y Debe",
+      "expected": "price=19 paid=0 total=190",
+      "observed": {
+        "ui": {
+          "price": "19",
+          "pay": "Debe"
+        },
+        "sale": {
+          "id": "sale_mx9prreg_kwmjyd",
+          "date": "2026-12-05",
+          "client": "Súper Sánchez Centro",
+          "tipo": "Cubo",
+          "qty": 10,
+          "price": 19,
+          "total": 190,
+          "pay": "Debe",
+          "paid": 0,
+          "debt": 190,
+          "status": "Debe",
+          "comment": "",
+          "payments": [],
+          "ts": 1796432908408,
+          "opId": "sale_mx9prreg_kwmjyd",
+          "packOrigin": "own_assumed_unknown",
+          "ssSale": true,
+          "__reserveAdded": 0
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "ui": {
+          "price": "19",
+          "pay": "Debe"
+        },
+        "sale": {
+          "id": "sale_mx9prreg_kwmjyd",
+          "date": "2026-12-05",
+          "client": "Súper Sánchez Centro",
+          "tipo": "Cubo",
+          "qty": 10,
+          "price": 19,
+          "total": 190,
+          "pay": "Debe",
+          "paid": 0,
+          "debt": 190,
+          "status": "Debe",
+          "comment": "",
+          "payments": [],
+          "ts": 1796432908408,
+          "opId": "sale_mx9prreg_kwmjyd",
+          "packOrigin": "own_assumed_unknown",
+          "ssSale": true,
+          "__reserveAdded": 0
+        }
+      },
+      "at": "2026-12-05T01:08:28.412Z"
+    },
+    {
+      "id": "T07",
+      "scenario": "Donación impacto",
+      "expected": "stock-20 commercial 600 income 0 no sale",
+      "observed": {
+        "before": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 134
+          },
+          "sales": 9
+        },
+        "after": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 114
+          },
+          "mov": {
+            "id": "don_mx9prrep_0a1g5g",
+            "opId": "don_mx9prrep_0a1g5g",
+            "date": "2026-12-05",
+            "tipo": "Cilindro",
+            "mov": "Donación",
+            "qty": 20,
+            "delta": -20,
+            "comment": "Donación prueba V8.2",
+            "ts": 1796432908417,
+            "destinatario": "Parroquia Demo",
+            "commercialValue": 600,
+            "packCostAssociated": 33,
+            "income": 0,
+            "cxc": 0,
+            "reserve": 0,
+            "isDonation": true
+          },
+          "sales": 9,
+          "movBefore": 4,
+          "movAfter": 5,
+          "activeMov": "Donación"
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 134
+          },
+          "sales": 9
+        },
+        "after": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 114
+          },
+          "mov": {
+            "id": "don_mx9prrep_0a1g5g",
+            "opId": "don_mx9prrep_0a1g5g",
+            "date": "2026-12-05",
+            "tipo": "Cilindro",
+            "mov": "Donación",
+            "qty": 20,
+            "delta": -20,
+            "comment": "Donación prueba V8.2",
+            "ts": 1796432908417,
+            "destinatario": "Parroquia Demo",
+            "commercialValue": 600,
+            "packCostAssociated": 33,
+            "income": 0,
+            "cxc": 0,
+            "reserve": 0,
+            "isDonation": true
+          },
+          "sales": 9,
+          "movBefore": 4,
+          "movAfter": 5,
+          "activeMov": "Donación"
+        }
+      },
+      "at": "2026-12-05T01:08:28.421Z"
+    },
+    {
+      "id": "T08",
+      "scenario": "Compra hielo empaque proveedor",
+      "expected": "+50 hielo gasto 800 ownPacks 0",
+      "observed": {
+        "before": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 114
+          },
+          "expenses": 1
+        },
+        "after": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 164
+          },
+          "mov": {
+            "id": "buy_mx9prrf5_o73778",
+            "opId": "buy_mx9prrf5_o73778",
+            "date": "2026-12-05",
+            "tipo": "Cilindro",
+            "mov": "Compra hielo",
+            "qty": 50,
+            "delta": 50,
+            "comment": "",
+            "ts": 1796432908433,
+            "provider": "Ever",
+            "unitCost": 16,
+            "totalCost": 800,
+            "packOrigin": "provider",
+            "ownPacks": 0,
+            "provPacks": 50,
+            "packCost": 0,
+            "linkedExpenseId": "buy_mx9prrf5_o73778_exp",
+            "account": "Efectivo",
+            "payMethod": "Efectivo",
+            "ref": ""
+          },
+          "exp": {
+            "id": "buy_mx9prrf5_o73778_exp",
+            "opId": "buy_mx9prrf5_o73778",
+            "date": "2026-12-05",
+            "provider": "Ever",
+            "amount": 800,
+            "invoice": "No",
+            "method": "Efectivo",
+            "account": "Efectivo",
+            "ref": "",
+            "category": "Compra de hielo terminado",
+            "isInventoryPurchase": true,
+            "tipo": "Cilindro",
+            "qty": 50,
+            "unitCost": 16,
+            "packOrigin": "provider",
+            "packCost": 0,
+            "estimatedProductCost": 800,
+            "comment": "Compra hielo Cilindro x50",
+            "ts": 1796432908434,
+            "linkedMovementId": "buy_mx9prrf5_o73778"
+          }
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 114
+          },
+          "expenses": 1
+        },
+        "after": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 164
+          },
+          "mov": {
+            "id": "buy_mx9prrf5_o73778",
+            "opId": "buy_mx9prrf5_o73778",
+            "date": "2026-12-05",
+            "tipo": "Cilindro",
+            "mov": "Compra hielo",
+            "qty": 50,
+            "delta": 50,
+            "comment": "",
+            "ts": 1796432908433,
+            "provider": "Ever",
+            "unitCost": 16,
+            "totalCost": 800,
+            "packOrigin": "provider",
+            "ownPacks": 0,
+            "provPacks": 50,
+            "packCost": 0,
+            "linkedExpenseId": "buy_mx9prrf5_o73778_exp",
+            "account": "Efectivo",
+            "payMethod": "Efectivo",
+            "ref": ""
+          },
+          "exp": {
+            "id": "buy_mx9prrf5_o73778_exp",
+            "opId": "buy_mx9prrf5_o73778",
+            "date": "2026-12-05",
+            "provider": "Ever",
+            "amount": 800,
+            "invoice": "No",
+            "method": "Efectivo",
+            "account": "Efectivo",
+            "ref": "",
+            "category": "Compra de hielo terminado",
+            "isInventoryPurchase": true,
+            "tipo": "Cilindro",
+            "qty": 50,
+            "unitCost": 16,
+            "packOrigin": "provider",
+            "packCost": 0,
+            "estimatedProductCost": 800,
+            "comment": "Compra hielo Cilindro x50",
+            "ts": 1796432908434,
+            "linkedMovementId": "buy_mx9prrf5_o73778"
+          }
+        }
+      },
+      "at": "2026-12-05T01:08:28.439Z"
+    },
+    {
+      "id": "T09",
+      "scenario": "Compra hielo empaque propio",
+      "expected": "+50 hielo -50 pack cost 82.5",
+      "observed": {
+        "before": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 164
+          },
+          "pack": {
+            "Cubo": 200,
+            "Cilindro": 200,
+            "_initialCubo": 200,
+            "_initialCilindro": 200
+          }
+        },
+        "after": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 214
+          },
+          "pack": {
+            "Cubo": 200,
+            "Cilindro": 150,
+            "_initialCubo": 200,
+            "_initialCilindro": 200
+          },
+          "mov": {
+            "id": "buy_mx9prrfi_6io9zp",
+            "opId": "buy_mx9prrfi_6io9zp",
+            "date": "2026-12-05",
+            "tipo": "Cilindro",
+            "mov": "Compra hielo",
+            "qty": 50,
+            "delta": 50,
+            "comment": "",
+            "ts": 1796432908446,
+            "provider": "Ever",
+            "unitCost": 16,
+            "totalCost": 800,
+            "packOrigin": "own",
+            "ownPacks": 50,
+            "provPacks": 0,
+            "packCost": 82.5,
+            "linkedExpenseId": "buy_mx9prrfi_6io9zp_exp",
+            "account": "Efectivo",
+            "payMethod": "Efectivo",
+            "ref": ""
+          }
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "before": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 164
+          },
+          "pack": {
+            "Cubo": 200,
+            "Cilindro": 200,
+            "_initialCubo": 200,
+            "_initialCilindro": 200
+          }
+        },
+        "after": {
+          "stock": {
+            "Cubo": 97,
+            "Cilindro": 214
+          },
+          "pack": {
+            "Cubo": 200,
+            "Cilindro": 150,
+            "_initialCubo": 200,
+            "_initialCilindro": 200
+          },
+          "mov": {
+            "id": "buy_mx9prrfi_6io9zp",
+            "opId": "buy_mx9prrfi_6io9zp",
+            "date": "2026-12-05",
+            "tipo": "Cilindro",
+            "mov": "Compra hielo",
+            "qty": 50,
+            "delta": 50,
+            "comment": "",
+            "ts": 1796432908446,
+            "provider": "Ever",
+            "unitCost": 16,
+            "totalCost": 800,
+            "packOrigin": "own",
+            "ownPacks": 50,
+            "provPacks": 0,
+            "packCost": 82.5,
+            "linkedExpenseId": "buy_mx9prrfi_6io9zp_exp",
+            "account": "Efectivo",
+            "payMethod": "Efectivo",
+            "ref": ""
+          }
+        }
+      },
+      "at": "2026-12-05T01:08:28.451Z"
+    },
+    {
+      "id": "T10",
+      "scenario": "Edición gasto formulario integral",
+      "expected": "amount 125 sin prompt nativo",
+      "observed": {
+        "opened": {
+          "ok": true,
+          "display": "block"
+        },
+        "exp": {
+          "date": "2026-12-05",
+          "provider": "Gasto Edit Demo",
+          "amount": 125,
+          "invoice": "No",
+          "method": "Efectivo",
+          "ts": 1796432908456,
+          "comment": "editado sin prompt",
+          "__editedAt": 1796432908479
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "opened": {
+          "ok": true,
+          "display": "block"
+        },
+        "exp": {
+          "date": "2026-12-05",
+          "provider": "Gasto Edit Demo",
+          "amount": 125,
+          "invoice": "No",
+          "method": "Efectivo",
+          "ts": 1796432908456,
+          "comment": "editado sin prompt",
+          "__editedAt": 1796432908479
+        }
+      },
+      "at": "2026-12-05T01:08:28.487Z"
+    },
+    {
+      "id": "T11",
+      "scenario": "Empaques sin conteo inicial",
+      "expected": "Pendiente de validación",
+      "observed": "Sin conteo inicial / Pendiente de validaciónNo se inventa inventario inicial de empaques.",
+      "status": "PASS",
+      "evidence": {
+        "status": "Sin conteo inicial / Pendiente de validaciónNo se inventa inventario inicial de empaques."
+      },
+      "at": "2026-12-05T01:08:28.488Z"
+    },
+    {
+      "id": "T12",
+      "scenario": "Donación no genera reserva",
+      "expected": "donReserve false",
+      "observed": {
+        "donReserve": false,
+        "summary": {
+          "theoretical": 0,
+          "transferred": 0,
+          "pendingTransfer": 0,
+          "replenishNeed": 0,
+          "gap": 0
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "r": {
+          "donReserve": false,
+          "summary": {
+            "theoretical": 0,
+            "transferred": 0,
+            "pendingTransfer": 0,
+            "replenishNeed": 0,
+            "gap": 0
+          }
+        }
+      },
+      "at": "2026-12-05T01:08:28.489Z"
+    },
+    {
+      "id": "T13",
+      "scenario": "Persistencia cierre/reapertura SAFE_TEST",
+      "expected": "venta Persist Demo presente",
+      "observed": {
+        "fromDb": true,
+        "fromLs": true
+      },
+      "status": "PASS",
+      "evidence": {
+        "found": {
+          "fromDb": true,
+          "fromLs": true
+        }
+      },
+      "at": "2026-12-05T01:08:29.351Z"
+    },
+    {
+      "id": "T14",
+      "scenario": "Piloto sin credenciales prod",
+      "expected": "no secrets",
+      "observed": [],
+      "status": "PASS",
+      "evidence": {
+        "bad": []
+      },
+      "at": "2026-12-05T01:08:29.354Z"
+    },
+    {
+      "id": "T15",
+      "scenario": "Carga/análisis Excel SS ficticio",
+      "expected": "preview clasificado",
+      "observed": "Archivo: PLANTILLA_SS_CONCILIACION_FICTICIA.xlsx\nResumen: factura_nueva: 2\n FACTURA_NUEVA · FACTURA F-DEMO-1001 · CENTRO · $380 · NOTA 2026-11-02 · PAGO — · ENVIADA\n FACTURA_NUEVA · FACTURA F-DEMO-100",
+      "status": "PASS",
+      "evidence": {
+        "preview": "Archivo: PLANTILLA_SS_CONCILIACION_FICTICIA.xlsx\nResumen: factura_nueva: 2\n FACTURA_NUEVA · FACTURA F-DEMO-1001 · CENTRO · $380 · NOTA 2026-11-02 · PAGO — · ENVIADA\n FACTURA_NUEVA · FACTURA F-DEMO-1002 · NORTE · $570 · NOTA 2026-11-05 · PAGO 2026-11-20 · PAGADA\n✅ Confirmar autorizados\nLimpiar\nConflictos/ambiguos no se seleccionan solos. ENVIADA ≠ PAGADA. Repetir el mismo Excel sin cambios ⇒ 0 apli"
+      },
+      "at": "2026-12-05T01:08:31.942Z"
+    },
+    {
+      "id": "T16",
+      "scenario": "E2E sync 5 dispositivos CAS",
+      "expected": "APPLIED confirmado multi-device",
+      "observed": "not run in this pilot (isolated SAFE_TEST, cloud disabled)",
+      "status": "NOT TESTED",
+      "evidence": {
+        "note": "Requires authorized isolated backend env"
+      },
+      "at": "2026-12-05T01:08:31.942Z"
+    }
+  ]
+}

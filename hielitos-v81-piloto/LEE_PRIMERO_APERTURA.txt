@@ -1,0 +1,17 @@
+LEE PRIMERO — APERTURA PILOTO V8.1 SAFE_TEST
+
+OPCIÓN RECOMENDADA (iPhone, si no puedes descargar ZIP):
+1) En este chat, toca el botón Publish / Publicar del piloto
+2) Elige visibilidad PRIVATE (solo tú, con sesión Cursor)
+3) Abre la app publicada desde el pill del chat / Cursor
+4) Confirma banner verde PILOTO y safeTest=1
+5) Ejecuta el CHECKLIST L (texto en el chat o en el ZIP de integración)
+
+OPCIÓN HTML LOCAL (si logras el archivo):
+- Abrir HIELITOS_V81_PILOTO_SAFE_TEST.html → Safari
+- O en computadora PERSONAL (no corporativa)
+
+RESTRICCIONES
+Sin producción · sin datos reales · sin migración
+E2E piloto↔backend: obligatorio antes de liberar a producción;
+no impide empezar checklist L ahora.

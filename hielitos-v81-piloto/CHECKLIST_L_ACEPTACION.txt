@@ -1,0 +1,70 @@
+CHECKLIST L — ACEPTACIÓN OPERATIVA PILOTO V8.1 SAFE_TEST
+================================================================================
+Entorno: HTML local SAFE_TEST · datos ficticios · SIN Supabase producción
+Backend CAS [B]: ya validado en lab (16/16 SQLite, 19/19 PostgreSQL) — no requerido
+para abrir el piloto local. E2E piloto↔backend = OBLIGATORIO antes de liberar a
+producción; NO impide iniciar esta validación [L].
+
+CÓMO ABRIR EL PILOTO (iPhone)
+1. Descarga DESCARGAR_HIELITOS_V81_PILOTO.zip
+2. Descomprime en Archivos → En mi iPhone
+3. Abre HIELITOS_V81_PILOTO_SAFE_TEST.html
+4. Compartir → Abrir en Safari
+5. Confirma banner verde PILOTO y que la URL/barra tiene safeTest=1
+6. Si Safari no persiste datos: misma HTML en computadora PERSONAL (no corporativa)
+7. Sin túneles públicos · sin datos reales · sin producción
+
+ALTERNATIVA PC PERSONAL
+- Abrir HIELITOS_V81_PILOTO_SAFE_TEST.html en Chrome/Safari local
+- Mismo checklist [L]
+
+================================================================================
+CHECKLIST [L] — MARCAR AL PROBAR
+================================================================================
+VENTAS
+[ ] Registrar venta de contado en Efectivo → Pagado, baja stock 1 vez
+[ ] Registrar venta de contado en Transferencia → método Transferencia (no Efectivo)
+[ ] Registrar venta a crédito → status Debe, debt > 0
+
+COBRANZA
+[ ] Cobrar venta pendiente (total) → debt=0, Pagado
+[ ] Registrar cobro parcial → paid sube, debt baja, sin sobrecobro
+[ ] Seleccionar Efectivo correctamente en un cobro
+[ ] Seleccionar Transferencia correctamente en un cobro
+[ ] Cobrar venta Súper Sánchez → Transferencia (nunca Efectivo automático)
+
+GASTOS
+[ ] Registrar un gasto → aparece en historial
+[ ] Editar un gasto → cambio visible y persistente
+
+PRODUCCIÓN / INVENTARIO
+[ ] Registrar producción → stock +1 (KPI producción)
+[ ] Registrar merma → stock −1
+[ ] Visualizar ajuste de inventario físico (movimiento independiente)
+
+PERSISTENCIA / RESPALDO
+[ ] Cerrar y volver a abrir la app → registros no se pierden
+[ ] Exportar un respaldo (JSON/Excel/CSV según UI)
+[ ] Recuperar / importar datos de respaldo de prueba
+
+CONSULTAS
+[ ] Consultar dashboard
+[ ] Consultar deudores
+[ ] Consultar reportes
+
+OFFLINE LOCAL (en este HTML)
+[ ] Seguir registrando con red apagada / modo avión (si el dispositivo lo permite)
+[ ] Reabrir y ver que la cola/local no perdió lo registrado
+   Nota: sync contra backend CAS = E2E [obligatorio pre-prod], fuera de este HTML puro
+
+CRITERIOS DE ÉXITO [L]
+- Banner PILOTO visible y safeTest=1
+- Ninguna escritura a Supabase
+- Checklist [L] completa a satisfacción del propietario
+- Producción no tocada
+
+NO HACER EN ESTE PILOTO
+- Importar r4 / datos reales
+- Conectar Supabase producción
+- Aplicar ajustes de inventario reales
+- Ejecutar migración / dual-write

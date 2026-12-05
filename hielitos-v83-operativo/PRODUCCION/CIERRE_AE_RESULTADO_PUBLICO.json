@@ -1,0 +1,21 @@
+{
+  "version": "v8.3-operativo-r2-prod",
+  "paquete": "A-E",
+  "published": true,
+  "link": "https://mafecac8-gif.github.io/hielitos-app/hielitos.html",
+  "supabase_row_active": 3,
+  "legacy_sink_row": 4,
+  "tests_isolated": { "passed": 23, "failed": 0 },
+  "after": {
+    "cxc_total": 13945,
+    "cxc_ss": 13015,
+    "cxc_reg": 930,
+    "excluidos": 537,
+    "stock": { "Cubo": 86, "Cilindro": 317 },
+    "bankCut_total": 61949.46,
+    "torrey": "Apartado Klar $2500",
+    "f890_f891": "Debe"
+  },
+  "residual_cxc_gap": 457,
+  "go": "GO operación familiar"
+}

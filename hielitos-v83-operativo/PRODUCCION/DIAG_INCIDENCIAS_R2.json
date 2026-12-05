@@ -1,0 +1,76 @@
+{
+  "diagnosed_at": "2026-12-05T05:30:00Z",
+  "mode": "read_only",
+  "supabase_writes": false,
+  "production_deploy": false,
+  "sources": {
+    "json_migracion_go": "/opt/cursor/artifacts/V8_3_PRODUCCION/MIGRACION_FINAL/JSON_MIGRACION_GO.json",
+    "migration_result": "/opt/cursor/artifacts/V8_3_PRODUCCION/MIGRACION_FINAL/MIGRATION_RESULT.json",
+    "live_supabase_row": "hielitos_data id=3"
+  },
+  "cxc": {
+    "migration_verified": 13945,
+    "live_app": 13318,
+    "delta": -627,
+    "cause": "cobros legítimos posteriores a la migración (2026-12-05)",
+    "items": [
+      {
+        "folio": 890,
+        "client": "SS Nacajuca 1",
+        "sale_date": "2026-12-01",
+        "amount": 380,
+        "method": "Transferencia",
+        "paid_at": "2026-12-05",
+        "ts": 1796159003331
+      },
+      {
+        "folio": 891,
+        "client": "SS Nacajuca 3",
+        "sale_date": "2026-12-01",
+        "amount": 247,
+        "method": "Transferencia",
+        "paid_at": "2026-12-05",
+        "ts": 1796159111266
+      }
+    ],
+    "recommendation": "NO forzar saldo a 13945. Mantener 13318. Evitar que sync revierta estos cobros.",
+    "reg_unchanged": 930,
+    "ss_live": 12388
+  },
+  "inventory": {
+    "migration_stock": { "Cubo": -57, "Cilindro": -373, "total": -430 },
+    "live_stock": { "Cubo": -45, "Cilindro": -385, "total": -430 },
+    "physical_cut": { "Cubo": 86, "Cilindro": 317, "total": 403 },
+    "product_shift_12": {
+      "cause": "venta Ernesto El Ñero 2026-07-08 qty 12 cambió de tipo Cubo → Cilindro",
+      "ts": 1783559905798,
+      "effect": "Cubo +12 y Cilindro −12 en stock teórico; total sin cambio (−430)",
+      "movements_unchanged": true,
+      "recommendation": "No revertir automáticamente el tipo; el ajuste físico usa el stock live actual."
+    },
+    "proposed_physical_adjust": {
+      "kind": "Ajuste de conciliación (único)",
+      "Cubo": 131,
+      "Cilindro": 702,
+      "resulting_stock": { "Cubo": 86, "Cilindro": 317, "total": 403 },
+      "applied": false,
+      "note": "Pendiente de autorización. No genera producción/compras/gastos/ingresos."
+    }
+  },
+  "ui_fixes_prepared": {
+    "client_selector": "picker iOS-friendly bajo #saleClient (Safari no despliega datalist)",
+    "version_labels": "elimina banner V8.2/candidato/R1; fuerza v8.3-operativo-r2-prod",
+    "header_overflow": "ellipsis + minWidth 0 en brand/toprow",
+    "deployed": false
+  },
+  "data_protection": {
+    "historical_conciliation_intact": true,
+    "expenses_equal": true,
+    "activos_equal": true,
+    "maintenance_equal": true,
+    "checks_equal": true,
+    "no_r4_reimport": true,
+    "live_backupsMeta_count": 3,
+    "note": "Local: Guardado / Nube: Confirmada OK. Lista de respaldos versionados en el iPhone puede estar vacía hasta el primer createVersionedBackup en ese dispositivo (IDB local)."
+  }
+}

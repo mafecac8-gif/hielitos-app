@@ -2,11 +2,11 @@
   "version": "v8.2.1-idb-candidato-r1",
   "parent_v82_sha": "bfb692830625e3d9ec9a5a412659c4d876639d447a75b9020f75740b86c06b78",
   "parent_pq3_sha": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
-  "built_at": "2026-12-05T03:03:32.414822+00:00",
+  "built_at": "2026-12-05T03:07:30.271132+00:00",
   "hashes": {
-    "candidate": "c4dacfe5ec61ad0216ad9e93592fb17c307ef91e773f359577ba79a2132b6e51",
-    "pilot_index": "a92a7944d964f775a02a79e96a8ffe9f8f7dd630d3f6257dafb89dde7b05d08c",
-    "stabilization_js": "0fb3cad9568772390ce86053cf9ceecbfcb378b7aff89922e47df6163a29eb9e"
+    "candidate": "23b3b7c1cf108810d6636e9ade19e96407cc14ee484090e4d8494f4058a9c7ce",
+    "pilot_index": "a84a31e2d29629f2f98d9ce869cd320b1e9d158515c4ec226e663760199647c1",
+    "stabilization_js": "568495e0c4e747c9bf3a11953916b87e6fe7741881f837a4cf474e0557092cab"
   },
   "root_cause_v82_001_002": "V8.2 mountV82UI replaced .seg innerHTML and wiped choice() onclick bindings; bottom nav also overlapped pay controls on mobile.",
   "production_unchanged": true,

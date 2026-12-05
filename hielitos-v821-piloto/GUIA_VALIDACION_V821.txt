@@ -1,36 +1,7 @@
-HIELITOS AHH!! V8.2.1 — Guía breve de validación
-================================================
-
-Versión: v8.2.1-idb-candidato-r1
-Modo: SAFE_TEST · datos ficticios · sin nube productiva
-
-1) Navegación
-   Inicio · Stock · Ventas · Gastos · Más
-   Verificar que la barra inferior no tapa el botón Guardar.
-
-2) Stock (V82-001)
-   Seleccionar: Producción, Compra de hielo, Merma, Donación, Ajuste.
-   Completar y guardar cada una. Recargar la página y confirmar persistencia.
-
-3) Ventas (V82-002)
-   Cliente regular: Efectivo, Transferencia, Debe, Parcial.
-   Cliente Súper Sánchez: precio 19 y Debe (crédito).
-
-4) Confirmación
-   Tras guardar: toast compacto (no pantalla verde oscura).
-   "Ver detalle" opcional. Se puede seguir registrando sin cerrar modal.
-
-5) Gastos
-   Editar un gasto en línea (Cancelar restaura; Guardar actualiza).
-
-6) Donación
-   Descuenta stock; ingreso $0; sin CxC ficticia.
-
-7) Compra de hielo
-   Genera movimiento + gasto vinculado.
-   Empaques propios vs proveedor según selección.
-
-8) Más
-   Acceso a Mantenimiento, Checklist, Activos, Clientes, Datos.
-
-No usar este piloto con datos reales ni contra producción.
+GUÍA BREVE V8.2.1
+1) Ventas: tocar Transferencia / Debe / Parcial (clientes regulares) — deben activarse
+2) Súper Sánchez: precio 19, Debe; Efectivo deshabilitado visualmente
+3) Stock: tocar Compra de hielo / Merma / Donación / Ajuste — campos dinámicos
+4) Editar un gasto: formulario debajo, Cancelar/Guardar
+5) Tras guardar: confirmación compacta (no panel verde oscuro)
+6) Más: checklist, activos, clientes, datos

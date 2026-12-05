@@ -20,7 +20,7 @@
           "Transferencia"
         ]
       },
-      "at": "2026-12-05T03:03:36.505Z"
+      "at": "2026-12-05T03:07:34.309Z"
     },
     {
       "id": "V82-002b",
@@ -35,7 +35,7 @@
           "Debe"
         ]
       },
-      "at": "2026-12-05T03:03:36.569Z"
+      "at": "2026-12-05T03:07:34.372Z"
     },
     {
       "id": "V82-002c",
@@ -50,7 +50,7 @@
           "Parcial"
         ]
       },
-      "at": "2026-12-05T03:03:36.649Z"
+      "at": "2026-12-05T03:07:34.439Z"
     },
     {
       "id": "V82-001-Compra",
@@ -69,7 +69,7 @@
         ],
         "panel": "block"
       },
-      "at": "2026-12-05T03:03:37.272Z"
+      "at": "2026-12-05T03:07:35.062Z"
     },
     {
       "id": "V82-001-Merma",
@@ -88,7 +88,7 @@
         ],
         "panel": "n/a"
       },
-      "at": "2026-12-05T03:03:37.485Z"
+      "at": "2026-12-05T03:07:35.275Z"
     },
     {
       "id": "V82-001-Donaci",
@@ -107,7 +107,7 @@
         ],
         "panel": "block"
       },
-      "at": "2026-12-05T03:03:37.703Z"
+      "at": "2026-12-05T03:07:35.477Z"
     },
     {
       "id": "V82-001-Ajuste",
@@ -126,7 +126,7 @@
         ],
         "panel": "block"
       },
-      "at": "2026-12-05T03:03:37.924Z"
+      "at": "2026-12-05T03:07:35.697Z"
     },
     {
       "id": "V82-003",
@@ -134,7 +134,7 @@
       "expected": "sale paid=60, toast visible",
       "observed": {
         "sale": {
-          "id": "sale_mx9tvxro_iqe2mx",
+          "id": "sale_mx9u10zp_y3kgsz",
           "date": "2026-12-05",
           "client": "Cliente Regular Demo",
           "tipo": "Cubo",
@@ -148,15 +148,15 @@
           "comment": "",
           "payments": [
             {
-              "ts": 1796439821748,
+              "ts": 1796440059205,
               "date": "2026-12-05",
               "amount": 60,
               "method": "Transferencia",
               "note": "auto-venta"
             }
           ],
-          "ts": 1796439821748,
-          "opId": "sale_mx9tvxro_iqe2mx",
+          "ts": 1796440059205,
+          "opId": "sale_mx9u10zp_y3kgsz",
           "packOrigin": "own_assumed_unknown",
           "lastPayDate": "2026-12-05",
           "lastPayMethod": "Transferencia",
@@ -170,7 +170,7 @@
       "status": "PASS",
       "evidence": {
         "sale": {
-          "id": "sale_mx9tvxro_iqe2mx",
+          "id": "sale_mx9u10zp_y3kgsz",
           "date": "2026-12-05",
           "client": "Cliente Regular Demo",
           "tipo": "Cubo",
@@ -184,15 +184,15 @@
           "comment": "",
           "payments": [
             {
-              "ts": 1796439821748,
+              "ts": 1796440059205,
               "date": "2026-12-05",
               "amount": 60,
               "method": "Transferencia",
               "note": "auto-venta"
             }
           ],
-          "ts": 1796439821748,
-          "opId": "sale_mx9tvxro_iqe2mx",
+          "ts": 1796440059205,
+          "opId": "sale_mx9u10zp_y3kgsz",
           "packOrigin": "own_assumed_unknown",
           "lastPayDate": "2026-12-05",
           "lastPayMethod": "Transferencia",
@@ -203,7 +203,7 @@
           "title": "Venta registrada"
         }
       },
-      "at": "2026-12-05T03:03:42.162Z"
+      "at": "2026-12-05T03:07:39.620Z"
     },
     {
       "id": "V82-004",
@@ -224,7 +224,7 @@
         ],
         "efectivoPE": "none"
       },
-      "at": "2026-12-05T03:03:43.273Z"
+      "at": "2026-12-05T03:07:40.116Z"
     },
     {
       "id": "V82-005",
@@ -235,7 +235,7 @@
       "evidence": {
         "mas": "block"
       },
-      "at": "2026-12-05T03:03:43.871Z"
+      "at": "2026-12-05T03:07:40.780Z"
     },
     {
       "id": "V82-006",
@@ -252,7 +252,7 @@
         "hasCancel": true,
         "hasSave": true
       },
-      "at": "2026-12-05T03:03:45.232Z"
+      "at": "2026-12-05T03:07:41.343Z"
     },
     {
       "id": "V82-007",
@@ -271,7 +271,7 @@
           "qty": 20
         }
       },
-      "at": "2026-12-05T03:03:46.410Z"
+      "at": "2026-12-05T03:07:42.307Z"
     },
     {
       "id": "V82-008",
@@ -279,15 +279,15 @@
       "expected": "mov+exp 800 own packs",
       "observed": {
         "mov": {
-          "id": "buy_mx9tw1g1_4fqyg2",
-          "opId": "buy_mx9tw1g1_4fqyg2",
+          "id": "buy_mx9u13gi_1580hn",
+          "opId": "buy_mx9u13gi_1580hn",
           "date": "2026-12-05",
           "tipo": "Cubo",
           "mov": "Compra hielo",
           "qty": 50,
           "delta": 50,
           "comment": "",
-          "ts": 1796439826513,
+          "ts": 1796440062402,
           "provider": "Ever",
           "unitCost": 16,
           "totalCost": 800,
@@ -295,14 +295,14 @@
           "ownPacks": 50,
           "provPacks": 0,
           "packCost": 82.5,
-          "linkedExpenseId": "buy_mx9tw1g1_4fqyg2_exp",
+          "linkedExpenseId": "buy_mx9u13gi_1580hn_exp",
           "account": "Efectivo",
           "payMethod": "Efectivo",
           "ref": ""
         },
         "exp": {
-          "id": "buy_mx9tw1g1_4fqyg2_exp",
-          "opId": "buy_mx9tw1g1_4fqyg2",
+          "id": "buy_mx9u13gi_1580hn_exp",
+          "opId": "buy_mx9u13gi_1580hn",
           "date": "2026-12-05",
           "provider": "Ever",
           "amount": 800,
@@ -319,22 +319,22 @@
           "packCost": 82.5,
           "estimatedProductCost": 882.5,
           "comment": "Compra hielo Cubo x50",
-          "ts": 1796439826513,
-          "linkedMovementId": "buy_mx9tw1g1_4fqyg2"
+          "ts": 1796440062402,
+          "linkedMovementId": "buy_mx9u13gi_1580hn"
         }
       },
       "status": "PASS",
       "evidence": {
         "mov": {
-          "id": "buy_mx9tw1g1_4fqyg2",
-          "opId": "buy_mx9tw1g1_4fqyg2",
+          "id": "buy_mx9u13gi_1580hn",
+          "opId": "buy_mx9u13gi_1580hn",
           "date": "2026-12-05",
           "tipo": "Cubo",
           "mov": "Compra hielo",
           "qty": 50,
           "delta": 50,
           "comment": "",
-          "ts": 1796439826513,
+          "ts": 1796440062402,
           "provider": "Ever",
           "unitCost": 16,
           "totalCost": 800,
@@ -342,14 +342,14 @@
           "ownPacks": 50,
           "provPacks": 0,
           "packCost": 82.5,
-          "linkedExpenseId": "buy_mx9tw1g1_4fqyg2_exp",
+          "linkedExpenseId": "buy_mx9u13gi_1580hn_exp",
           "account": "Efectivo",
           "payMethod": "Efectivo",
           "ref": ""
         },
         "exp": {
-          "id": "buy_mx9tw1g1_4fqyg2_exp",
-          "opId": "buy_mx9tw1g1_4fqyg2",
+          "id": "buy_mx9u13gi_1580hn_exp",
+          "opId": "buy_mx9u13gi_1580hn",
           "date": "2026-12-05",
           "provider": "Ever",
           "amount": 800,
@@ -366,11 +366,11 @@
           "packCost": 82.5,
           "estimatedProductCost": 882.5,
           "comment": "Compra hielo Cubo x50",
-          "ts": 1796439826513,
-          "linkedMovementId": "buy_mx9tw1g1_4fqyg2"
+          "ts": 1796440062402,
+          "linkedMovementId": "buy_mx9u13gi_1580hn"
         }
       },
-      "at": "2026-12-05T03:03:46.925Z"
+      "at": "2026-12-05T03:07:42.813Z"
     },
     {
       "id": "V82-009",
@@ -381,7 +381,7 @@
       "evidence": {
         "bad": []
       },
-      "at": "2026-12-05T03:03:47.605Z"
+      "at": "2026-12-05T03:07:43.367Z"
     },
     {
       "id": "V82-010",
@@ -390,7 +390,7 @@
       "observed": "NOT TESTED — requiere hosting/API aislada autorizada",
       "status": "NOT TESTED",
       "evidence": {},
-      "at": "2026-12-05T03:03:47.605Z"
+      "at": "2026-12-05T03:07:43.367Z"
     }
   ]
 }

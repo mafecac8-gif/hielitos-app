@@ -1,0 +1,25 @@
+{
+  "status": "proposed_not_applied",
+  "basis": "live Supabase id=3 stock after tipo flip Ernesto El Ñero",
+  "physical_cut": { "Cubo": 86, "Cilindro": 317, "total": 403 },
+  "current_theoretical": { "Cubo": -45, "Cilindro": -385, "total": -430 },
+  "single_adjustment_moves": [
+    {
+      "mov": "Ajuste",
+      "tipo": "Cubo",
+      "qty": 131,
+      "delta": 131,
+      "comment": "Ajuste conciliación inventario físico (corte 86)"
+    },
+    {
+      "mov": "Ajuste",
+      "tipo": "Cilindro",
+      "qty": 702,
+      "delta": 702,
+      "comment": "Ajuste conciliación inventario físico (corte 317)"
+    }
+  ],
+  "resulting_stock": { "Cubo": 86, "Cilindro": 317, "total": 403 },
+  "forbidden": ["produccion_ficticia", "compra_ficticia", "gasto_ficticio", "ingreso_ficticio", "duplicar_movimientos"],
+  "supabase_write": false
+}

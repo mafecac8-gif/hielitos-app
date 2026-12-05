@@ -1,0 +1,4 @@
+HIELITOS AHH!! v8.3-operativo-r2-prod
+Archivo de producción para GitHub Pages (reemplaza hielitos.html).
+Usa la misma base Supabase existente (publishable key only).
+NO escribe automáticamente: la migración de datos requiere confirmación.

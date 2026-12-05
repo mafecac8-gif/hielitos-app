@@ -1,0 +1,5 @@
+HIELITOS AHH!! v8.3-operativo-estable — PILOTO SAFE_TEST / FASE 1 OPERATIVA
+Historial de ventas restaurado (contraído, no eliminado).
+Conciliación Excel automática = FASE 2 deshabilitada.
+Datos → Cargar histórico r4 (SAFE_TEST) para ver CxC conciliados.
+Sin producción / sin Supabase productivo.

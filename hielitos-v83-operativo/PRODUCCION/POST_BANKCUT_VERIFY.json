@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-05T05:54:26Z",
+  "zone": "Atlantic/Canary",
+  "inventory": { "Cubo": 86, "Cilindro": 317, "total": 403, "adjOpsPresent": true },
+  "cxc": { "ss": 12388, "reg": 930, "total": 13318 },
+  "torreyExpense": { "opId": "exp-mant-torrey-20261203", "present": true },
+  "bankCut": {
+    "asOf": "2026-12-04",
+    "pots": {
+      "sanchez_facturas": 50808.05,
+      "conservadores": 9471,
+      "noviembre": 570.41,
+      "diciembre": 1100,
+      "total": 61949.46
+    },
+    "klarInitialPreserved": 88825.65,
+    "postCutPendingNotBankVerified": 627,
+    "clientHardening": "BANK_CUT_R2 + wrapMergeKeepBankCut + wrapCalcCfoMetrics"
+  },
+  "ssExcel": {
+    "massAutoApply": false,
+    "defaultSelection": 0,
+    "categories": ["excluded_pre_ops", "already_ok", "new_invoices", "new_payments", "real_corrections", "conflicts"]
+  },
+  "publish_url": "https://mafecac8-gif.github.io/hielitos-app/hielitos.html"
+}

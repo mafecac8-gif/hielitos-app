@@ -1,0 +1,18 @@
+{
+  "label": "pre-publish-r2-hotfix",
+  "created_at": "2026-12-05T05:31:11.697894+00:00",
+  "sha256": "82aa60124c72788066b837fd3dda41c7e416c42abfb54dfd0529ce48d807caf8",
+  "bytes": 1106442,
+  "artifact": "RESPALDO_PRE_PUBLISH_R2_HOTFIX.json",
+  "cxc_expected": 13318,
+  "stock_at_backup": {
+    "Cubo": -45,
+    "Cilindro": -385
+  },
+  "inventory_adjust_deferred": {
+    "Cubo": 131,
+    "Cilindro": 702,
+    "applied": false
+  },
+  "note": "Full JSON kept in agent artifacts; not committed to public tree."
+}

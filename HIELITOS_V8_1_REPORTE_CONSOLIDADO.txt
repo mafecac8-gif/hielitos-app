@@ -1,0 +1,4481 @@
+HIELITOS AHH!! — V8.1 REPORTE CONSOLIDADO PARA REVISIÓN (ChatGPT / propietaria)
+================================================================================
+Generado: 2026-12-04 23:27 UTC (Atlantic/Canary = UTC+0 en esta fecha)
+Propósito: transferir íntegramente los resultados de la última ejecución operativa
+           de validación V8.1. NO es una nueva corrección ni modificación.
+Restricciones vigentes respetadas en la ejecución reportada:
+  - no publicar producción
+  - no push/merge de corte
+  - no modificar Supabase real / no SQL en producción
+  - no importar r4
+  - no eliminar respaldos reales
+  - no aplicar ajustes de inventario
+  - no modificar V2
+  - no dual-write V8/V8.1
+  - piloto solo datos de prueba / SAFE_TEST
+
+LEYENDA DE ESTADOS USADA EN ESTE REPORTE
+  IMPLEMENTADO = código/artefacto existe en el entorno de lab
+  PROBADO      = ejecutado con resultado PASS/FAIL registrado
+  SIMULADO     = comportamiento de cliente/cola/política documentada sin prod
+  PENDIENTE    = requiere acción/confirmación/autorización humana o entorno extra
+
+==============================================================================
+1. ESTADO ACTUAL DE V8.1
+==============================================================================
+Fase: validación operativa pre-migración (lab aislado).
+Objetivo del propietario: probar aplicación funcional/estable/segura; autorizar
+implementación definitiva solo cuando se cumplan criterios de aceptación.
+
+Decisiones técnicas YA APROBADAS (solo desarrollo/pruebas aisladas — NO publicación):
+  * IndexedDB como almacenamiento principal de V8.1
+  * CAS/RPC por entidad con op_id persistente obligatorio
+  * Mantener payload_hash, expected_version, tombstones, trazabilidad
+  * Eliminar de cola local solo tras APPLIED o REPLAY_APPLIED válido
+  * Política obligatoria de no-dual-write V8 ↔ V8.1 en migración futura
+  * Conservar intacto baseline funcional pq3 y su evidencia
+
+Candidato funcional congelado: v8.1-idb-candidato-pq3
+Copia preoperacional: hielitos_V8_1_IDB_CANDIDATO_pq3_preop_r1.html (mismo SHA)
+Piloto iPhone SAFE_TEST: DESCARGAR_PILOTO_V8_1_SAFE_TEST_IPHONE.html
+  (inyecta banner + fuerza ?safeTest=1; storage independiente; bloquea Supabase)
+
+Producción hielitos.html: NO modificada en esta fase.
+Ventana de migración: NO autorizada.
+
+--- Contenido ENTREGA_OPERATIVA_A_G ---
+ENTREGA OPERATIVA V8.1 — RESULTADOS A–G
+2026-12-04 23:04 UTC
+Restricciones respetadas: no publicar prod · no push/merge de corte · no Supabase write · no import r4 · no ajustar inventario · no modificar V2
+
+========================================
+A. ACCESO FUNCIONAL PILOTO iPhone
+========================================
+IMPLEMENTADO (descargable desde este chat / artefactos Cursor):
+  • DESCARGAR_PILOTO_V8_1_SAFE_TEST_IPHONE.html
+  • DESCARGAR_KIT_PILOTO_V81_IPHONE.zip
+  • User store: /cursor/stores/user/hielitos-piloto-preop-kit/
+El HTML fuerza ?safeTest=1, banner PILOTO, datos ficticios, bloqueo Supabase.
+PENDIENTE tu acción: descargar → Archivos → Safari (ver A_GUIA_IPHONE / DESCARGAR_GUIA_IPHONE_PILOTO_V81.txt).
+NO es evidencia una ruta interna de servidor: los archivos están en artefactos DESCARGAR_* del chat.
+
+========================================
+B. CHECKLIST ACEPTACIÓN
+========================================
+Archivo: DESCARGAR_CHECKLIST_ACEPTACION_V81.txt
+[L] locales en piloto HTML | [B] backend aislado (lab) | [P] sync offline completo pendiente de backend piloto
+
+========================================
+C. POSTGRESQL AISLADO
+========================================
+IMPLEMENTADO + PROBADO: PostgreSQL 16 efímero local + RPC SECURITY DEFINER
+Resultado: 19/19 PASS
+Archivo: DESCARGAR_CAS_RPC_POSTGRES_ISOLATED_TESTS.json
+Cubre: atomicidad, locks/concurrencia, op_id, VERSION_MISMATCH retry, response loss,
+overpay, cola, unauthorized, bloqueo V8 legacy, bypass INSERT directo bloqueado.
+Auth doc: DESCARGAR_AUTH_PERMISOS_V81.txt (Bearer+device+version; NO API key sola).
+SIMULADO: política RLS en Supabase prod (solo documentada, NO aplicada).
+Producción: NO tocada.
+
+========================================
+D. CONCILIACIÓN KLAR NOVIEMBRE
+========================================
+IMPLEMENTADO (análisis): tabla mov-a-mov desde PDF 2026-11_8511.pdf
+16 depósitos CORPORACION SANCHEZ = $30,248.00
+Archivos: DESCARGAR_CONCILIACION_KLAR_NOVIEMBRE.txt/.json
+$1,786 banco 30-nov: depósito SS separado; NO = 5 cobros históricos.
+Trazabilidad 5 cobros: DESCARGAR_DIFERENCIAL_1786_TRAZABILIDAD.txt
+
+========================================
+E. EFECTIVO MAYO–OCTUBRE
+========================================
+Físico 31-oct CONFIRMADO: $35,638.00
+Teórico ini0: $78,913.74 | Diferencia abierta: $43,275.74 (sin inventar asientos)
+Nov/Dic: teóricos sin conteo físico — no bloquean V8.1
+Archivo: DESCARGAR_CONCILIACION_EFECTIVO_MAY_OCT.txt
+
+========================================
+F. PENDIENTES SOLO TU CONFIRMACIÓN
+========================================
+Archivo: DESCARGAR_PENDIENTES_CONFIRMACION.txt
+Incluye: Mendoza/Controlab, genéricos Klar, Marcial/Román, conteos nov/dic.
+NO incluyen autorizaciones técnicas ya dadas para lab aislado.
+
+========================================
+G. BASELINE CONGELADO
+========================================
+pq3 SHA256: bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9
+preop_r1: idéntico SHA · INTACTO
+Controles: CxC SS 13015 | reg 930 | total 13945 | efectivo 35638 | Klar pots 61949.46 | inv 317/86 | klarInitial intacto
+Marcial/Román: pendientes confirmación (no alterados)
+
+========================================
+ESTADOS (claro)
+========================================
+Implementado: piloto SAFE_TEST descargable, checklist, PG CAS 19/19, docs auth, procedimiento migración (no ejecutar)
+Probado: PG aislado 19/19; UI baseline 24/24×3 (previo); SQLite 16/16 (previo)
+Simulado: cola cliente en tests; RLS prod solo documentada
+Pendiente: tu prueba iPhone; confirmaciones financieras F; autorización migración/publicación
+
+Migración: PREPARADA en DESCARGAR_MIGRACION_5_DISPOSITIVOS.txt — ventana NO autorizada.
+
+==============================================================================
+2. VERSIONES, REVISIONES Y SHA256
+==============================================================================
+BASELINE_PQ3_FREEZE.json:
+{
+  "baseline_version": "v8.1-idb-candidato-pq3",
+  "baseline_file": "/opt/cursor/artifacts/V8_1_FUNCIONAL/hielitos_V8_1_IDB_CANDIDATO_pq3.html",
+  "baseline_sha256": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "ui_runs": [
+    "PRUEBAS_FUNCIONALES_UI_final1.json",
+    "PRUEBAS_FUNCIONALES_UI_final2.json",
+    "PRUEBAS_FUNCIONALES_UI_final3.json"
+  ],
+  "inventory_integral": "INVENTARIO_INTEGRAL_SAFE_TEST.json",
+  "pending_recovery": "D_STORAGE_SYNC_CHECKS.json"
+}
+SHA256.txt (baseline pq3):
+bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9
+
+G_BASELINE_INTEGRITY.json:
+{
+  "baseline_version": "v8.1-idb-candidato-pq3",
+  "baseline_sha256": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "preop_r1_sha256": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "baseline_intact": true,
+  "verified_at_utc": "2026-12-04T23:03:30.375348Z",
+  "production_touched": false,
+  "supabase_modified": false
+}
+SHA256 confirmados (última verificación):
+  hielitos_V8_1_IDB_CANDIDATO_pq3.html
+    bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9
+  hielitos_V8_1_IDB_CANDIDATO_pq3_preop_r1.html
+    bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9  (idéntico)
+  baseline_intact: true
+  production_touched: false
+  supabase_modified: false
+
+Datos de control financiero (congelados / no aplicar en prod):
+  CxC Súper Sánchez r4: $13,015
+  CxC regulares r4: $930
+  CxC total r4: $13,945
+  Efectivo físico acumulado 31-oct: $35,638
+  Cuatro apartados Klar al 4-dic: $61,949.46
+  Inventario físico confirmado: 317 cilindros y 86 cubos
+  klarInitial: intacto (88825.65 en lecturas previas de solo lectura)
+  r4 SIMULACION 2026-12-04 SHA256: 0a349d9e07887ec5cd86c99fb301a46df71ae59a94b7f86614631e5090e12438
+
+==============================================================================
+3. RESULTADOS DE PRUEBAS FUNCIONALES (UI)
+==============================================================================
+
+--- PRUEBAS_FUNCIONALES_UI_final1.json ---
+Summary keys: ['generatedAt', 'pass', 'fail', 'total', 'results']
+Summary/totals: {}
+Total cases in list: 24
+Passed (heuristic): 24 / 24
+Detalle compacto por prueba:
+  [True] BOOT 
+  [True] A 
+  [True] B 
+  [True] C 
+  [True] D 
+  [True] E 
+  [True] F 
+  [True] G 
+  [True] H 
+  [True] I 
+  [True] J 
+  [True] K 
+  [True] L 
+  [True] M 
+  [True] N 
+  [True] N2 
+  [True] O 
+  [True] P 
+  [True] Q 
+  [True] R 
+  [True] S 
+  [True] T 
+  [True] PERS 
+  [True] CXC 
+
+--- PRUEBAS_FUNCIONALES_UI_final2.json ---
+Summary keys: ['generatedAt', 'pass', 'fail', 'total', 'results']
+Summary/totals: {}
+Total cases in list: 24
+Passed (heuristic): 24 / 24
+Detalle compacto por prueba:
+  [True] BOOT 
+  [True] A 
+  [True] B 
+  [True] C 
+  [True] D 
+  [True] E 
+  [True] F 
+  [True] G 
+  [True] H 
+  [True] I 
+  [True] J 
+  [True] K 
+  [True] L 
+  [True] M 
+  [True] N 
+  [True] N2 
+  [True] O 
+  [True] P 
+  [True] Q 
+  [True] R 
+  [True] S 
+  [True] T 
+  [True] PERS 
+  [True] CXC 
+
+--- PRUEBAS_FUNCIONALES_UI_final3.json ---
+Summary keys: ['generatedAt', 'pass', 'fail', 'total', 'results']
+Summary/totals: {}
+Total cases in list: 24
+Passed (heuristic): 24 / 24
+Detalle compacto por prueba:
+  [True] BOOT 
+  [True] A 
+  [True] B 
+  [True] C 
+  [True] D 
+  [True] E 
+  [True] F 
+  [True] G 
+  [True] H 
+  [True] I 
+  [True] J 
+  [True] K 
+  [True] L 
+  [True] M 
+  [True] N 
+  [True] N2 
+  [True] O 
+  [True] P 
+  [True] Q 
+  [True] R 
+  [True] S 
+  [True] T 
+  [True] PERS 
+  [True] CXC 
+
+--- INVENTARIO_INTEGRAL_SAFE_TEST.json (extracto estructural + resultado) ---
+{
+  "generatedAt": "2026-12-04T22:34:20.841Z",
+  "steps": [
+    {
+      "step": "Inicial 317/86",
+      "stock": {
+        "Cubo": 86,
+        "Cilindro": 317
+      },
+      "sales": 0,
+      "expenses": 0,
+      "movements": 2,
+      "lastSale": null,
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Ajuste inventario",
+        "qty": 86,
+        "delta": 86,
+        "comment": "INIT 86",
+        "ts": 1796423651533
+      },
+      "toast": ""
+    },
+    {
+      "step": "Venta 10 cilindros",
+      "stock": {
+        "Cubo": 86,
+        "Cilindro": 307
+      },
+      "sales": 1,
+      "expenses": 0,
+      "movements": 2,
+      "lastSale": {
+        "date": "2026-12-04",
+        "client": "INV Venta Cil",
+        "tipo": "Cilindro",
+        "qty": 10,
+        "price": 30,
+        "total": 300,
+        "pay": "Efectivo",
+        "paid": 300,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796423651924,
+            "date": "2026-12-04",
+            "amount": 300,
+            "method": "Efectivo",
+            "note": ""
+          }
+        ],
+        "ts": 1796423651924,
+        "lastPayDate": "2026-12-04",
+        "lastPayMethod": "Efectivo"
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Ajuste inventario",
+        "qty": 86,
+        "delta": 86,
+        "comment": "INIT 86",
+        "ts": 1796423651533
+      },
+      "toast": ""
+    },
+    {
+      "step": "Venta 5 cubos",
+      "stock": {
+        "Cubo": 81,
+        "Cilindro": 307
+      },
+      "sales": 2,
+      "expenses": 0,
+      "movements": 2,
+      "lastSale": {
+        "date": "2026-12-04",
+        "client": "INV Venta Cub",
+        "tipo": "Cubo",
+        "qty": 5,
+        "price": 30,
+        "total": 150,
+        "pay": "Efectivo",
+        "paid": 150,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796423653505,
+            "date": "2026-12-04",
+            "amount": 150,
+            "method": "Efectivo",
+            "note": ""
+          }
+        ],
+        "ts": 1796423653505,
+        "lastPayDate": "2026-12-04",
+        "lastPayMethod": "Efectivo"
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Ajuste inventario",
+        "qty": 86,
+        "delta": 86,
+        "comment": "INIT 86",
+        "ts": 1796423651533
+      },
+      "toast": ""
+    },
+    {
+      "step": "Producción 50 cilindros",
+      "stock": {
+        "Cubo": 81,
+        "Cilindro": 357
+      },
+      "sales": 2,
+      "expenses": 0,
+      "movements": 3,
+      "lastSale": {
+        "date": "2026-12-04",
+        "client": "INV Venta Cub",
+        "tipo": "Cubo",
+        "qty": 5,
+        "price": 30,
+        "total": 150,
+        "pay": "Efectivo",
+        "paid": 150,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796423653505,
+            "date": "2026-12-04",
+            "amount": 150,
+            "method": "Efectivo",
+            "note": ""
+          }
+        ],
+        "ts": 1796423653505,
+        "lastPayDate": "2026-12-04",
+        "lastPayMethod": "Efectivo"
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cilindro",
+        "mov": "Producción",
+        "qty": 50,
+        "delta": 50,
+        "comment": "INV producción",
+        "ts": 1796423655054
+      },
+      "toast": ""
+    },
+    {
+      "step": "Merma 2 cilindros",
+      "stock": {
+        "Cubo": 81,
+        "Cilindro": 355
+      },
+      "sales": 2,
+      "expenses": 0,
+      "movements": 4,
+      "lastSale": {
+        "date": "2026-12-04",
+        "client": "INV Venta Cub",
+        "tipo": "Cubo",
+        "qty": 5,
+        "price": 30,
+        "total": 150,
+        "pay": "Efectivo",
+        "paid": 150,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796423653505,
+            "date": "2026-12-04",
+            "amount": 150,
+            "method": "Efectivo",
+            "note": ""
+          }
+        ],
+        "ts": 1796423653505,
+        "lastPayDate": "2026-12-04",
+        "lastPayMethod": "Efectivo"
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cilindro",
+        "mov": "Merma/Donación",
+        "qty": 2,
+        "delta": -2,
+        "comment": "INV merma",
+        "ts": 1796423656606
+      },
+      "toast": ""
+    },
+    {
+      "step": "Compra externa 20 cubos",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 355
+      },
+      "sales": 2,
+      "expenses": 0,
+      "movements": 5,
+      "lastSale": {
+        "date": "2026-12-04",
+        "client": "INV Venta Cub",
+        "tipo": "Cubo",
+        "qty": 5,
+        "price": 30,
+        "total": 150,
+        "pay": "Efectivo",
+        "paid": 150,
+        "debt": 0,
+        "status": "Pagado",
+        "comment": "",
+        "payments": [
+          {
+            "ts": 1796423653505,
+            "date": "2026-12-04",
+            "amount": 150,
+            "method": "Efectivo",
+            "note": ""
+          }
+        ],
+        "ts": 1796423653505,
+        "lastPayDate": "2026-12-04",
+        "lastPayMethod": "Efectivo"
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Compra hielo",
+        "qty": 20,
+        "delta": 20,
+        "comment": "INV compra externa",
+        "ts": 1796423658138
+      },
+      "toast": ""
+    },
+    {
+      "step": "Donación 5 cilindros",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 350
+      },
+      "sales": 3,
+      "expenses": 0,
+      "movements": 5,
+      "lastSale": {
+        "ts": 1796423658413,
+        "date": "2026-12-04",
+        "client": "INV Donación",
+        "tipo": "Cilindro",
+        "qty": 5,
+        "price": 30,
+        "total": 0,
+        "pay": "Donación",
+        "paid": 0,
+        "debt": 0,
+        "status": "Donación",
+        "isDonation": true,
+        "comment": "INV donacion",
+        "payments": [],
+        "commercialRef": 150,
+        "bagReposicionNeed": 8.25,
+        "lastPayMethod": "",
+        "lastPayDate": ""
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Compra hielo",
+        "qty": 20,
+        "delta": 20,
+        "comment": "INV compra externa",
+        "ts": 1796423658138
+      },
+      "toast": ""
+    },
+    {
+      "step": "Cerrar y reabrir",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 350
+      },
+      "sales": 3,
+      "expenses": 0,
+      "movements": 5,
+      "lastSale": {
+        "ts": 1796423658413,
+        "date": "2026-12-04",
+        "client": "INV Donación",
+        "tipo": "Cilindro",
+        "qty": 5,
+        "price": 30,
+        "total": 0,
+        "pay": "Donación",
+        "paid": 0,
+        "debt": 0,
+        "status": "Donación",
+        "isDonation": true,
+        "comment": "INV donacion",
+        "payments": [],
+        "commercialRef": 150,
+        "bagReposicionNeed": 8.25,
+        "lastPayMethod": "",
+        "lastPayDate": ""
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Compra hielo",
+        "qty": 20,
+        "delta": 20,
+        "comment": "INV compra externa",
+        "ts": 1796423658138
+      },
+      "toast": ""
+    },
+    {
+      "step": "Sincronizar y reintentar",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 350
+      },
+      "sales": 3,
+      "expenses": 0,
+      "movements": 5,
+      "lastSale": {
+        "ts": 1796423658413,
+        "date": "2026-12-04",
+        "client": "INV Donación",
+        "tipo": "Cilindro",
+        "qty": 5,
+        "price": 30,
+        "total": 0,
+        "pay": "Donación",
+        "paid": 0,
+        "debt": 0,
+        "status": "Donación",
+        "isDonation": true,
+        "comment": "INV donacion",
+        "payments": [],
+        "commercialRef": 150,
+        "bagReposicionNeed": 8.25,
+        "lastPayMethod": "",
+        "lastPayDate": ""
+      },
+      "lastMov": {
+        "date": "2026-12-04",
+        "tipo": "Cubo",
+        "mov": "Compra hielo",
+        "qty": 20,
+        "delta": 20,
+        "comment": "INV compra externa",
+        "ts": 1796423658138
+      },
+      "toast": ""
+    }
+  ],
+  "checks": [
+    {
+      "step": "Inicial 317/86",
+      "stock": {
+        "Cubo": 86,
+        "Cilindro": 317
+      },
+      "expected": {
+        "Cilindro": 317,
+        "Cubo": 86
+      },
+      "pass": true,
+      "sales": 0,
+      "movements": 2,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Venta 10 cilindros",
+      "stock": {
+        "Cubo": 86,
+        "Cilindro": 307
+      },
+      "expected": {
+        "Cilindro": 307,
+        "Cubo": 86
+      },
+      "pass": true,
+      "sales": 1,
+      "movements": 2,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Venta 5 cubos",
+      "stock": {
+        "Cubo": 81,
+        "Cilindro": 307
+      },
+      "expected": {
+        "Cilindro": 307,
+        "Cubo": 81
+      },
+      "pass": true,
+      "sales": 2,
+      "movements": 2,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Producción 50 cilindros",
+      "stock": {
+        "Cubo": 81,
+        "Cilindro": 357
+      },
+      "expected": {
+        "Cilindro": 357,
+        "Cubo": 81
+      },
+      "pass": true,
+      "sales": 2,
+      "movements": 3,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Merma 2 cilindros",
+      "stock": {
+        "Cubo": 81,
+        "Cilindro": 355
+      },
+      "expected": {
+        "Cilindro": 355,
+        "Cubo": 81
+      },
+      "pass": true,
+      "sales": 2,
+      "movements": 4,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Compra externa 20 cubos",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 355
+      },
+      "expected": {
+        "Cilindro": 355,
+        "Cubo": 101
+      },
+      "pass": true,
+      "sales": 2,
+      "movements": 5,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Donación 5 cilindros",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 350
+      },
+      "expected": {
+        "Cilindro": 350,
+        "Cubo": 101
+      },
+      "pass": true,
+      "sales": 3,
+      "movements": 5,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Cerrar y reabrir",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 350
+      },
+      "expected": {
+        "Cilindro": 350,
+        "Cubo": 101
+      },
+      "pass": true,
+      "sales": 3,
+      "movements": 5,
+      "expenses": 0,
+      "toast": ""
+    },
+    {
+      "step": "Sincronizar y reintentar",
+      "stock": {
+        "Cubo": 101,
+        "Cilindro": 350
+      },
+      "expected": {
+        "Cilindro": 350,
+        "Cubo": 101
+      },
+      "pass": true,
+      "sales": 3,
+      "movements": 5,
+      "expenses": 0,
+      "toast": ""
+    }
+  ],
+  "allPass": true
+}
+
+==============================================================================
+4. RESULTADOS CAS/RPC — SQLITE AISLADO + POSTGRESQL AISLADO
+==============================================================================
+Estado:
+  IMPLEMENTADO: harness HTTP local + apply CAS
+  PROBADO: SQLite aislado 16/16 PASS (previo) ; PostgreSQL 16 efímero 19/19 PASS
+  SIMULADO: cola cliente persistente en archivo; drop de respuesta
+  PENDIENTE: despliegue en Supabase/PostgreSQL de producción (NO autorizado)
+
+--- CAS_RPC_BACKEND_TESTS.json (SQLite) ---
+backend: {"type": "isolated-local-http+sqlite", "host": "http://127.0.0.1:8787", "db": "/tmp/hielitos_cas_isolated.db"}
+summary: {"total": 16, "passed": 16, "failed": 0}
+results count: 16
+  [PASS] T0 | Seed sale | mode=real-backend
+    expected: APPLIED
+    obtained: {"ok": true, "code": "APPLIED", "op_id": "seed-sale-v1", "new_version": 1}
+  [PASS] T1 | 2 dispositivos operaciones distintas | mode=real-backend
+    expected: S2 y S3 aplicadas
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "c1-sale2-v1", "new_version": 2}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 2}, {"ok": true, "code": "APPLIED", "op_id": "c-retry-S3", "new_version": 3}], "sales": ["S3", "S1", "S2"]}
+  [PASS] T2 | 2 dispositivos cobran misma venta | mode=real-backend
+    expected: paid=200 debt=50
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "p-s4-1", "new_version": 5}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 5}, {"ok": true, "code": "APPLIED", "op_id": "p-s4-2-r", "new_version": 6}], "sale": {"sale_id": "S4", "client": "C4", "total": 250.0, "paid": 200.0, "debt": 50.0, "status": "Debe", "deleted": 0}}
+  [PASS] T3 | Cobros parciales concurrentes válidos | mode=real-backend
+    expected: paid=150 debt=150
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "p-s5-1", "new_version": 8}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 8}, {"ok": true, "code": "APPLIED", "op_id": "p-s5-2-r", "new_version": 9}], "sale": {"sale_id": "S5", "client": "C5", "total": 300.0, "paid": 150.0, "debt": 150.0, "status": "Debe", "deleted": 0}}
+  [PASS] T4 | Concurrente excede saldo | mode=real-backend
+    expected: al menos un OVERPAY_CONFLICT; sin recorte silencioso
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "p-s6-1", "new_version": 11}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 11}, {"ok": false, "code": "OVERPAY_CONFLICT", "paid": 80.0, "amount": 40.0, "total": 100.0}], "sale": {"sale_id": "S6", "client": "C6", "total": 100.0, "paid": 80.0, "debt": 20.0, "status": "Debe", "deleted": 0}}
+  [PASS] T5 | VERSION_MISMATCH + reintento mismo op_id | mode=real-backend
+    expected: primero mismatch, luego APPLIED
+    obtained: {"first": {"ok": false, "code": "VERSION_MISMATCH", "current_version": 11}, "second": {"ok": true, "code": "APPLIED", "op_id": "same-op-retry-v", "new_version": 12}}
+  [PASS] T6 | Respuesta perdida tras apply | mode=real-backend
+    expected: retry => REPLAY_APPLIED
+    obtained: {"lost": {"ok": false, "code": "RESPONSE_LOST_SIMULATED", "applied": true, "new_version": 13}, "replay": {"ok": true, "code": "REPLAY_APPLIED", "op_id": "lost-op-1", "applied_version": 13}}
+  [PASS] T7 | Reintento simultáneo mismo op_id | mode=real-backend
+    expected: APPLIED + REPLAY_APPLIED (o 2x replay si carrera tardía)
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "simul-retry-op", "new_version": 14}, {"ok": true, "code": "REPLAY_APPLIED", "op_id": "simul-retry-op", "applied_version": 14}], "codes": ["APPLIED", "REPLAY_APPLIED"]}
+  [PASS] T8 | Mismo op_id payload diferente | mode=real-backend
+    expected: OP_ID_PAYLOAD_MISMATCH
+    obtained: {"first": {"ok": true, "code": "APPLIED", "op_id": "diff-opid", "new_version": 15}, "second": {"ok": false, "code": "OP_ID_PAYLOAD_MISMATCH"}}
+  [PASS] T9 | Dispositivo desactualizado reconecta | mode=real-backend
+    expected: mismatch luego applied mismo op_id
+    obtained: {"stale": {"ok": false, "code": "VERSION_MISMATCH", "current_version": 15}, "retry": {"ok": true, "code": "APPLIED", "op_id": "stale-dev-op", "new_version": 16}}
+  [PASS] T10 | Eliminación no resucita por sync | mode=real-backend
+    expected: SALE_DELETED y tombstone presente
+    obtained: {"del": {"ok": true, "code": "APPLIED", "op_id": "del-s12", "new_version": 18}, "pay_after": {"ok": false, "code": "SALE_DELETED"}, "sale": {"sale_id": "S12", "client": "C12", "total": 50.0, "paid": 0.0, "debt": 50.0, "status": "Eliminada", "deleted": 1}, "tomb": [{"tombstone_id": "tomb-s12", "entity_kind": "sale", "entity_id": "S12"}]}
+  [PASS] T11 | Cierre inesperado durante persistencia | mode=real-backend
+    expected: retry => REPLAY_APPLIED
+    obtained: {"first": {"ok": false, "code": "RESPONSE_LOST_SIMULATED", "applied": true, "new_version": 19}, "retry": {"ok": true, "code": "REPLAY_APPLIED", "op_id": "close-mid-op", "applied_version": 19}}
+  [PASS] T12 | Recuperación cola persistente | mode=simulated-client+real-backend
+    expected: cola vacía solo tras APPLIED/REPLAY_APPLIED
+    obtained: {"apply": {"ok": true, "code": "APPLIED", "op_id": "q-op-1", "new_version": 20}, "queue_after": []}
+  [PASS] T13 | Cinco clientes concurrentes | mode=real-backend
+    expected: paid=500 debt=500
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "c5-p-0", "new_version": 22}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-1-r", "new_version": 23}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-4-r", "new_version": 24}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-3-r", "new_version": 25}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-2-r", "new_version": 26}], "sale": {"sale_id": "S15", "client": "C15", "total": 1000.0, "paid": 500.0, "debt": 500.0, "status": "Debe", "deleted": 0}}
+  [PASS] T14 | Offline y reconexión | mode=simulated-client+real-backend
+    expected: cola offline aplica sin perder identidad
+    obtained: {"r1": {"ok": true, "code": "APPLIED", "op_id": "off-1", "new_version": 27}, "r2": {"ok": true, "code": "APPLIED", "op_id": "off-2", "new_version": 28}, "sale": {"sale_id": "S16", "client": "C16", "total": 160.0, "paid": 60.0, "debt": 100.0, "status": "Debe", "deleted": 0}}
+  [PASS] T15 | Rechazo escrituras no autorizadas | mode=real-backend
+    expected: 401/UNAUTHORIZED
+    obtained: {"ok": false, "http": 401, "code": "UNAUTHORIZED"}
+final_snapshot (compact):
+  version=28 sales=16 payments=11 ops=38 tombstones=1
+
+--- CAS_RPC_POSTGRES_ISOLATED_TESTS.json ---
+backend: {"type": "isolated-local-http+postgresql16", "host": "http://127.0.0.1:8788", "postgres": "testing.postgresql ephemeral (destroyed after run)", "production_supabase": false}
+summary: {"total": 19, "passed": 19, "failed": 0}
+auth_and_permissions_doc:
+{
+  "note": "Documentación de permisos — NO modificar producción",
+  "not_api_key_only": true,
+  "required": [
+    "Authorization: Bearer <JWT o token de sesión por dispositivo/usuario>",
+    "X-Device-Id allowlist o claim device_id firmado en JWT",
+    "X-Client-Version >= 8.1.0 tras corte (bloquea V8)"
+  ],
+  "postgres_policies_proposed": [
+    "REVOKE INSERT/UPDATE/DELETE ON sales,payments,tombstones,op_log,state_version FROM PUBLIC y roles de cliente",
+    "GRANT EXECUTE ON FUNCTION apply_entity_op(...) TO hielitos_app_rw únicamente",
+    "RLS: SELECT propio dispositivo/tenant; ninguna política de UPDATE/INSERT en tablas de entidad para rol cliente",
+    "op_id PRIMARY KEY + payload_hash obligatorio; dequeue cliente solo con APPLIED/REPLAY_APPLIED",
+    "Service role / SECURITY DEFINER solo en RPC; sin dual-write V8"
+  ],
+  "supabase_prod": "NO TOCado — este harness usa PostgreSQL 16 efímero local"
+}
+results count: 19
+  [PASS] T0 | Seed sale (atomic apply) | mode=postgres-isolated
+    expected: APPLIED
+    obtained: {"ok": true, "code": "APPLIED", "op_id": "seed-sale-v1", "new_version": 1}
+  [PASS] T1 | Concurrencia real: 2 ops distintas | mode=postgres-isolated
+    expected: S2 y S3 aplicadas
+    obtained: {"a": {"ok": true, "code": "APPLIED", "op_id": "c1-sale2-v1", "new_version": 3}, "b": {"ok": true, "code": "APPLIED", "op_id": "c2-sale3-v1", "new_version": 2}, "attempts_a": [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 2}, {"ok": true, "code": "APPLIED", "op_id": "c1-sale2-v1", "new_version": 3}], "attempts_b": [{"ok": true, "code": "APPLIED", "op_id": "c2-sale3-v1", "new_version": 2}], "sales": ["S1", "S2", "S3"]}
+  [PASS] T2 | Bloqueo/CAS cobros concurrentes misma venta | mode=postgres-isolated
+    expected: paid=200 debt=50
+    obtained: {"a": {"ok": true, "code": "APPLIED", "op_id": "p-s4-1", "new_version": 6}, "b": {"ok": true, "code": "APPLIED", "op_id": "p-s4-2", "new_version": 5}, "attempts_a": [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 5}, {"ok": true, "code": "APPLIED", "op_id": "p-s4-1", "new_version": 6}], "attempts_b": [{"ok": true, "code": "APPLIED", "op_id": "p-s4-2", "new_version": 5}], "sale": {"sale_id": "S4", "client": "C4", "total": 250.0, "paid": 200.0, "debt": 50.0, "status": "Debe", "deleted": false}}
+  [PASS] T3 | Cobros parciales concurrentes | mode=postgres-isolated
+    expected: paid=150 debt=150
+    obtained: {"a": {"ok": true, "code": "APPLIED", "op_id": "p-s5-1", "new_version": 8}, "b": {"ok": true, "code": "APPLIED", "op_id": "p-s5-2", "new_version": 9}, "attempts_a": [{"ok": true, "code": "APPLIED", "op_id": "p-s5-1", "new_version": 8}], "attempts_b": [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 8}, {"ok": true, "code": "APPLIED", "op_id": "p-s5-2", "new_version": 9}], "sale": {"sale_id": "S5", "client": "C5", "total": 300.0, "paid": 150.0, "debt": 150.0, "status": "Debe", "deleted": false}}
+  [PASS] T4 | Prevención sobrecobros | mode=postgres-isolated
+    expected: OVERPAY_CONFLICT; paid<=total
+    obtained: {"a": {"ok": false, "code": "OVERPAY_CONFLICT", "paid": 40.0, "total": 100.0, "amount": 80}, "b": {"ok": true, "code": "APPLIED", "op_id": "p-s6-2", "new_version": 11}, "attempts_a": [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 11}, {"ok": false, "code": "OVERPAY_CONFLICT", "paid": 40.0, "total": 100.0, "amount": 80}], "attempts_b": [{"ok": true, "code": "APPLIED", "op_id": "p-s6-2", "new_version": 11}], "sale": {"sale_id": "S6", "client": "C6", "total": 100.0, "paid": 40.0, "debt": 60.0, "status": "Debe", "deleted": false}}
+  [PASS] T5 | Reintento tras VERSION_MISMATCH (mismo op_id) | mode=postgres-isolated
+    expected: mismatch luego APPLIED
+    obtained: {"first": {"ok": false, "code": "VERSION_MISMATCH", "current_version": 11}, "second": {"ok": true, "code": "APPLIED", "op_id": "same-op-retry-v", "new_version": 12}}
+  [PASS] T6 | Pérdida de respuesta tras apply | mode=postgres-isolated
+    expected: retry => REPLAY_APPLIED
+    obtained: {"lost": {"ok": false, "code": "RESPONSE_LOST_SIMULATED", "applied": true, "new_version": 13}, "replay": {"ok": true, "code": "REPLAY_APPLIED", "op_id": "lost-op-1", "applied_version": 13}}
+  [PASS] T7 | Unicidad op_id bajo carrera | mode=postgres-isolated
+    expected: APPLIED + REPLAY_APPLIED
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "simul-retry-op", "new_version": 14}, {"ok": true, "code": "REPLAY_APPLIED", "op_id": "simul-retry-op", "applied_version": 14}], "codes": ["APPLIED", "REPLAY_APPLIED"]}
+  [PASS] T8 | Unicidad op_id + payload_hash | mode=postgres-isolated
+    expected: OP_ID_PAYLOAD_MISMATCH
+    obtained: {"first": {"ok": true, "code": "APPLIED", "op_id": "diff-opid", "new_version": 15}, "second": {"ok": false, "code": "OP_ID_PAYLOAD_MISMATCH"}}
+  [PASS] T9 | Dispositivo desactualizado | mode=postgres-isolated
+    expected: mismatch luego APPLIED
+    obtained: {"stale": {"ok": false, "code": "VERSION_MISMATCH", "current_version": 15}, "retry": {"ok": true, "code": "APPLIED", "op_id": "stale-dev-op", "new_version": 16}}
+  [PASS] T10 | Tombstone / no resurrección | mode=postgres-isolated
+    expected: SALE_DELETED
+    obtained: {"del": {"ok": true, "code": "APPLIED", "op_id": "del-s12", "new_version": 18}, "pay_after": {"ok": false, "code": "SALE_DELETED"}, "sale": {"sale_id": "S12", "client": "C12", "total": 50.0, "paid": 0.0, "debt": 50.0, "status": "Eliminada", "deleted": true}, "tomb": [{"tombstone_id": "tomb-s12", "entity_kind": "sale", "entity_id": "S12"}]}
+  [PASS] T11 | Cierre inesperado durante persistencia | mode=postgres-isolated
+    expected: REPLAY_APPLIED
+    obtained: {"first": {"ok": false, "code": "RESPONSE_LOST_SIMULATED", "applied": true, "new_version": 19}, "retry": {"ok": true, "code": "REPLAY_APPLIED", "op_id": "close-mid-op", "applied_version": 19}}
+  [PASS] T12 | Persistencia cola tras cierre (dequeue solo APPLIED/REPLAY) | mode=simulated-client+postgres
+    expected: cola vacía tras ack válido
+    obtained: {"apply": {"ok": true, "code": "APPLIED", "op_id": "q-op-1", "new_version": 20}, "queue_after": []}
+  [PASS] T13 | 5 dispositivos concurrentes | mode=postgres-isolated
+    expected: paid=500 debt=500
+    obtained: {"ops": [{"ok": true, "code": "APPLIED", "op_id": "c5-p-0", "new_version": 23}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-1", "new_version": 26}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-2", "new_version": 24}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-3", "new_version": 22}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-4", "new_version": 25}], "attempts": [[{"ok": false, "code": "VERSION_MISMATCH", "current_version": 22}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-0", "new_version": 23}], [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 22}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 23}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 24}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 25}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-1", "new_version": 26}], [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 22}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 23}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-2", "new_version": 24}], [{"ok": true, "code": "APPLIED", "op_id": "c5-p-3", "new_version": 22}], [{"ok": false, "code": "VERSION_MISMATCH", "current_version": 22}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 23}, {"ok": false, "code": "VERSION_MISMATCH", "current_version": 24}, {"ok": true, "code": "APPLIED", "op_id": "c5-p-4", "new_version": 25}]], "sale": {"sale_id": "S15", "client": "C15", "total": 1000.0, "paid": 500.0, "debt": 500.0, "stat
+  [PASS] T14 | Offline y reconexión | mode=simulated-client+postgres
+    expected: aplica sin perder identidad
+    obtained: {"r1": {"ok": true, "code": "APPLIED", "op_id": "off-1", "new_version": 27}, "r2": {"ok": true, "code": "APPLIED", "op_id": "off-2", "new_version": 28}, "sale": {"sale_id": "S16", "client": "C16", "total": 160.0, "paid": 60.0, "debt": 100.0, "status": "Debe", "deleted": false}}
+  [PASS] T15 | Rechazo cliente no autorizado (sin Bearer) | mode=postgres-isolated
+    expected: 401/UNAUTHORIZED
+    obtained: {"ok": false, "http": 401, "code": "UNAUTHORIZED", "reason": "missing_or_bad_bearer"}
+  [PASS] T16 | Bloqueo efectivo clientes V8 antiguos post-corte | mode=postgres-isolated
+    expected: CLIENT_VERSION_BLOCKED
+    obtained: {"ok": false, "http": 401, "code": "CLIENT_VERSION_BLOCKED", "reason": "v8_legacy_blocked_after_cutover", "min_version": "8.1.0"}
+  [PASS] T17 | Imposibilidad de evadir CAS vía INSERT directo (rol RO) | mode=postgres-isolated
+    expected: insufficient_privilege / 0 rows BYPASS
+    obtained: {"bypass_rows": 0, "role_ro_insert": "insufficient_privilege (blocked)"}
+  [PASS] T18 | Atomicidad entidad + op_log + version | mode=postgres-isolated
+    expected: versión +1, op applied, entidad presente
+    obtained: {"before": 28, "apply": {"ok": true, "code": "APPLIED", "op_id": "atomic-1", "new_version": 29}, "after_version": 29, "op_row": {"op_id": "atomic-1", "status": "applied", "last_error": null, "applied_version": 29}}
+final_snapshot (compact):
+  version=29 sales=17 payments=11 ops=31 tombstones=1
+
+--- AUTH / PERMISOS DOC ---
+AUTH / PERMISOS / POLÍTICAS (documentación — NO modificar producción)
+
+NO usar API key pública como único mecanismo.
+
+Requerido en RPC apply:
+1) Authorization: Bearer <JWT/sesión por usuario-dispositivo>
+2) X-Device-Id en allowlist o claim firmado device_id
+3) X-Client-Version >= 8.1.0 tras corte (bloquea V8 legacy)
+
+PostgreSQL / Supabase (propuesta, no ejecutada en prod):
+- REVOKE INSERT/UPDATE/DELETE en tablas de entidad al rol cliente
+- GRANT EXECUTE solo sobre apply_entity_op SECURITY DEFINER
+- RLS: SELECT por tenant/dispositivo; sin políticas de escritura en tablas
+- op_id PK + payload_hash; tombstones; expected_version CAS
+- Cliente: dequeue solo tras APPLIED o REPLAY_APPLIED
+- Política no-dual-write V8/V8.1 en migración futura
+
+Resultado lab PG aislado: 19/19 PASS
+Producción Supabase: NO tocada
+--- J_PROPUESTA_CAS_RPC.md (histórico de propuesta) ---
+# Propuesta CAS/RPC (NO ejecutada)
+
+## Imprescindible
+1. `version` monotónica por fila (`hielitos_data.version`).
+2. RPC `apply_hielitos_patch_cas` con `expected_version`.
+3. Respuesta de conflicto (`VERSION_MISMATCH`) para rebase cliente.
+
+## Opcional recomendado
+1. Tabla `hielitos_ops` para idempotencia por `op_id`.
+2. `device_id` y `op_id` en cada operación de cola.
+3. Tombstones con `deleted_at` para dedupe de eliminaciones.
+
+## Riesgos
+- Conflictos frecuentes si patchs son grandes (fila única JSON).
+- Necesario split por agregado si se busca granularidad fina.
+
+## Pruebas sugeridas
+- 5 clientes aplicando cobros concurrentes misma venta.
+- Replay mismo `op_id` (debe no duplicar).
+- Conflicto intencional de `expected_version`.
+
+## Reversión
+- Mantener endpoint legacy de snapshot completo durante transición.
+- Feature flag cliente para volver a modo previo.
+- No eliminar columnas/tablas nuevas hasta estabilidad validada.
+
+--- J_PROPUESTA_CAS_RPC.sql (NO EJECUTAR EN PROD) ---
+-- PROPUESTA (NO EJECUTAR) — CAS + idempotencia de operaciones
+-- 1) Columna de versionado por agregado (ventas/stock/gastos)
+-- alter table hielitos_data add column if not exists version bigint default 0 not null;
+-- alter table hielitos_data add column if not exists updated_at timestamptz default now() not null;
+-- create index if not exists idx_hielitos_data_updated_at on hielitos_data(updated_at);
+
+-- 2) Tabla opcional de operaciones idempotentes por dispositivo
+-- create table if not exists hielitos_ops (
+--   op_id text primary key,
+--   device_id text not null,
+--   kind text not null,
+--   payload jsonb not null,
+--   created_at timestamptz default now() not null
+-- );
+
+-- 3) RPC CAS (imprescindible)
+-- create or replace function apply_hielitos_patch_cas(
+--   p_row_id bigint,
+--   p_expected_version bigint,
+--   p_patch jsonb,
+--   p_op_id text default null
+-- ) returns jsonb language plpgsql as $$
+-- declare v_current bigint;
+-- begin
+--   select version into v_current from hielitos_data where id=p_row_id for update;
+--   if v_current is null then
+--     return jsonb_build_object('ok',false,'code','NOT_FOUND');
+--   end if;
+--   if v_current <> p_expected_version then
+--     return jsonb_build_object('ok',false,'code','VERSION_MISMATCH','current_version',v_current);
+--   end if;
+--   if p_op_id is not null then
+--     insert into hielitos_ops(op_id,device_id,kind,payload)
+--     values(p_op_id, coalesce((p_patch->>'deviceId'),'unknown'), coalesce((p_patch->>'kind'),'unknown'), p_patch)
+--     on conflict (op_id) do nothing;
+--     if not found then
+--       return jsonb_build_object('ok',true,'code','IDEMPOTENT_REPLAY','version',v_current);
+--     end if;
+--   end if;
+--   update hielitos_data
+--      set data = jsonb_merge_patch(data, p_patch),
+--          version = version + 1,
+--          updated_at = now()
+--    where id=p_row_id;
+--   return jsonb_build_object('ok',true,'code','APPLIED','version',v_current+1);
+-- end $$;
+
+==============================================================================
+5. ACCESO AL PILOTO DESDE iPHONE
+==============================================================================
+Estado: IMPLEMENTADO el paquete descargable; PENDIENTE la prueba personal del propietario en iPhone.
+
+Archivos del kit (nombres para descarga en interfaz Cursor):
+  DESCARGAR_PILOTO_V8_1_SAFE_TEST_IPHONE.html
+  DESCARGAR_KIT_PILOTO_V81_IPHONE.zip
+  DESCARGAR_GUIA_IPHONE_PILOTO_V81.txt
+  DESCARGAR_CHECKLIST_ACEPTACION_V81.txt
+También en user store (misma interfaz de archivos del agente cuando esté disponible):
+  hielitos-piloto-preop-kit / hielitos-piloto-preop-kit.zip
+
+Características del piloto:
+  - Fuerza ?safeTest=1
+  - Banner visible PILOTO V8.1 SAFE_TEST
+  - IndexedDB/localStorage con claves *_SAFE_TEST (independiente de prod)
+  - Escritura a Supabase bloqueada
+  - Semilla demo ficticia si vacío
+  - Sin túneles públicos; sin laptop corporativa requerida para la alternativa PC personal
+
+--- GUÍA IPHONE ---
+GUÍA IPHONE — PILOTO V8.1 (SIN TÚNELES / SIN PRODUCCIÓN)
+
+A. Descarga desde Cursor (este chat)
+   Archivos prioritarios en artefactos del agente:
+   • DESCARGAR_PILOTO_V8_1_SAFE_TEST_IPHONE.html
+   • DESCARGAR_KIT_PILOTO_V81_IPHONE.zip
+   También en tu user store:
+   /cursor/stores/user/hielitos-piloto-preop-kit/
+
+B. Abrir en iPhone
+   1. Descarga el HTML o descomprime el ZIP.
+   2. Guárdalo en Archivos → En mi iPhone (carpeta fácil de encontrar).
+   3. Toca el HTML → icono Compartir → Abrir en Safari.
+   4. Debe aparecer banner verde "PILOTO V8.1 SAFE_TEST" y ?safeTest=1.
+   5. Ejecuta B_CHECKLIST_ACEPTACION (sección [L]).
+
+C. Si Safari no persiste bien IndexedDB/localStorage
+   Alternativa segura: abrir el mismo HTML en computadora PERSONAL
+   (Chrome recomendado). No uses laptop corporativa ni túneles públicos.
+   Publicación privada Cursor: pendiente de tu autorización explícita.
+
+D. Qué NO hace este piloto
+   - No conecta a Supabase de producción
+   - No usa datos reales importados
+   - No publica ni modifica V2
+
+--- CHECKLIST ACEPTACIÓN ---
+CHECKLIST DE ACEPTACIÓN OPERATIVA — PILOTO V8.1 SAFE_TEST
+Fecha: 2026-12-04 | Datos: FICTICIOS | Sin Supabase producción
+
+CÓMO ABRIR (iPhone / Cursor)
+1) En este chat, descarga: DESCARGAR_PILOTO_V8_1_SAFE_TEST_IPHONE.html
+   (también en el ZIP DESCARGAR_KIT_PILOTO_V81_IPHONE.zip)
+2) Guardar en Archivos → En mi iPhone.
+3) Abrir el archivo → Compartir → Abrir en Safari.
+4) Confirmar que la URL/barra muestra safeTest=1 y el banner verde PILOTO.
+5) Si Safari bloquea almacenamiento local: usar la Alternativa B abajo.
+
+Alternativa B (si Safari local falla):
+- Abrir el mismo HTML en una computadora PERSONAL (no corporativa) con Chrome/Safari.
+- O pedir publicación privada Cursor (solo tu cuenta) — NO autorizada aún; no usar túneles públicos.
+
+LEYENDA DE ENTORNO
+[L] = solo piloto local (IndexedDB SAFE_TEST)
+[B] = requiere backend aislado PostgreSQL/CAS (NO producción)
+[P] = pendiente de entorno piloto con sync (no disponible en HTML offline puro)
+
+PRUEBAS LOCALES [L]
+[ ] Registrar venta de contado (Efectivo) — stock −1, status Pagado
+[ ] Registrar venta de contado (Transferencia) — método Transferencia, no Efectivo
+[ ] Registrar venta a crédito — Debe > 0
+[ ] Cobrar venta pendiente (total) — debt=0 Pagado
+[ ] Cobros parciales — paid sube / debt baja sin sobrecobro
+[ ] Seleccionar Efectivo o Transferencia correctamente en cobro
+[ ] Cobrar venta Súper Sánchez — Transferencia (nunca Efectivo automático)
+[ ] Registrar gasto
+[ ] Editar gasto
+[ ] Registrar producción — stock +1 (KPI producción)
+[ ] Registrar merma — stock −1
+[ ] Visualizar ajuste de inventario físico (movimiento independiente)
+[ ] Cerrar y reabrir app — registros persisten (SAFE_TEST mirror)
+[ ] Exportar respaldo (JSON/Excel/CSV según UI)
+[ ] Recuperar/importar datos de respaldo de prueba
+[ ] Consultar dashboard
+[ ] Consultar deudores
+[ ] Consultar reportes
+
+PRUEBAS QUE REQUIEREN BACKEND AISLADO [B] (ya validadas en lab 19/19 PG; no en iPhone HTML)
+[ ] Atomicidad entidad+op_log+versión
+[ ] Concurrencia/CAS real
+[ ] Unicidad op_id + payload_hash
+[ ] Reintento VERSION_MISMATCH
+[ ] Pérdida de respuesta → REPLAY_APPLIED
+[ ] Prevención sobrecobros OVERPAY_CONFLICT
+[ ] Cola persiste; dequeue solo tras APPLIED/REPLAY_APPLIED
+[ ] Rechazo no autorizado (Bearer+device)
+[ ] Bloqueo clientes V8 < 8.1.0
+[ ] Escritura directa a tabla bloqueada (rol RO)
+
+OFFLINE / RECONEXIÓN [P]
+[ ] Offline local: seguir registrando en cola IndexedDB
+[ ] Reconexión a backend aislado: sin pérdida ni duplicado
+  (HTML piloto actual = [L] completo; sync [P] cuando se autorice backend aislado)
+
+CRITERIOS DE ÉXITO PILOTO
+- Banner PILOTO visible; safeTest=1 activo
+- Ninguna escritura a Supabase (SAFE_TEST bloquea)
+- Datos demo/ficticios o los que tú captures en el piloto
+- Checklist [L] completa a tu satisfacción
+
+==============================================================================
+6. CONCILIACIÓN HISTÓRICA DE CUENTAS POR COBRAR
+==============================================================================
+
+--- C_CXC_HISTORICA_VALIDACION.json ---
+[
+  {
+    "month": "2026-05",
+    "asOf": "2026-05-31",
+    "cxc": 19209.0,
+    "control": 19209,
+    "delta": 0.0,
+    "match": true
+  },
+  {
+    "month": "2026-06",
+    "asOf": "2026-06-30",
+    "cxc": 15683.0,
+    "control": 15683,
+    "delta": 0.0,
+    "match": true
+  },
+  {
+    "month": "2026-07",
+    "asOf": "2026-07-31",
+    "cxc": 22744.0,
+    "control": 22744,
+    "delta": 0.0,
+    "match": true
+  },
+  {
+    "month": "2026-08",
+    "asOf": "2026-08-31",
+    "cxc": 30507.0,
+    "control": 32293,
+    "delta": -1786.0,
+    "match": false
+  },
+  {
+    "month": "2026-09",
+    "asOf": "2026-09-30",
+    "cxc": 22531.0,
+    "control": 24317,
+    "delta": -1786.0,
+    "match": false
+  },
+  {
+    "month": "2026-10",
+    "asOf": "2026-10-31",
+    "cxc": 15226.0,
+    "control": 17012,
+    "delta": -1786.0,
+    "match": false
+  },
+  {
+    "month": "2026-11",
+    "asOf": "2026-11-30",
+    "cxc": 13970.0,
+    "control": 13970,
+    "delta": 0.0,
+    "match": true
+  },
+  {
+    "month": "2026-12",
+    "asOf": "2026-12-04",
+    "cxc": 13945.0,
+    "control": 13945,
+    "delta": 0.0,
+    "match": true
+  }
+]
+--- INVESTIGACION_CXC_1786_SS.json ---
+{
+  "r4_path": "/opt/cursor/artifacts/05_hielitos_ahh_conciliado_SIMULACION_2026-12-04.json",
+  "r4_sha256": "0a349d9e07887ec5cd86c99fb301a46df71ae59a94b7f86614631e5090e12438",
+  "selected_payments_2026_08_11_for_1786": [
+    {
+      "sale_index": 635,
+      "payment_index": 0,
+      "sale_ts": 1785169812050,
+      "client": "SS Nacajuca 1",
+      "sale_date": "2026-07-27",
+      "amount": 190.0,
+      "note": "conciliación Excel SS",
+      "orig_date": "2026-08-11"
+    },
+    {
+      "sale_index": 636,
+      "payment_index": 0,
+      "sale_ts": 1785247882333,
+      "client": "SS10 JALPA",
+      "sale_date": "2026-07-27",
+      "amount": 589.0,
+      "note": "conciliación Excel SS",
+      "orig_date": "2026-08-11"
+    },
+    {
+      "sale_index": 637,
+      "payment_index": 0,
+      "sale_ts": 1785247934676,
+      "client": "SS Jalpa 5 Amatitán",
+      "sale_date": "2026-07-27",
+      "amount": 190.0,
+      "note": "conciliación Excel SS",
+      "orig_date": "2026-08-11"
+    },
+    {
+      "sale_index": 638,
+      "payment_index": 0,
+      "sale_ts": 1785247971411,
+      "client": "SS Jalpa 4 Banamex",
+      "sale_date": "2026-07-27",
+      "amount": 304.0,
+      "note": "conciliación Excel SS",
+      "orig_date": "2026-08-11"
+    },
+    {
+      "sale_index": 639,
+      "payment_index": 0,
+      "sale_ts": 1785248013099,
+      "client": "SS AYAPA",
+      "sale_date": "2026-07-27",
+      "amount": 513.0,
+      "note": "conciliación Excel SS",
+      "orig_date": "2026-08-11"
+    }
+  ],
+  "sum_selected": 1786.0,
+  "baseline_cxc": {
+    "2026-05": 19209.0,
+    "2026-06": 15683.0,
+    "2026-07": 22744.0,
+    "2026-08": 30507.0,
+    "2026-09": 22531.0,
+    "2026-10": 15226.0,
+    "2026-11": 13970.0,
+    "2026-12": 13945.0
+  },
+  "simulated_2036_cxc": {
+    "2026-05": 19209.0,
+    "2026-06": 15683.0,
+    "2026-07": 22744.0,
+    "2026-08": 32293.0,
+    "2026-09": 24317.0,
+    "2026-10": 17012.0,
+    "2026-11": 15756.0,
+    "2026-12": 15731.0
+  },
+  "delta_sim_minus_base": {
+    "2026-05": 0.0,
+    "2026-06": 0.0,
+    "2026-07": 0.0,
+    "2026-08": 1786.0,
+    "2026-09": 1786.0,
+    "2026-10": 1786.0,
+    "2026-11": 1786.0,
+    "2026-12": 1786.0
+  },
+  "delta_vs_controls_base": {
+    "2026-05": 0.0,
+    "2026-06": 0.0,
+    "2026-07": 0.0,
+    "2026-08": -1786.0,
+    "2026-09": -1786.0,
+    "2026-10": -1786.0,
+    "2026-11": 0.0,
+    "2026-12": 0.0
+  },
+  "delta_vs_controls_sim": {
+    "2026-05": 0.0,
+    "2026-06": 0.0,
+    "2026-07": 0.0,
+    "2026-08": 0.0,
+    "2026-09": 0.0,
+    "2026-10": 0.0,
+    "2026-11": 1786.0,
+    "2026-12": 1786.0
+  }
+}
+--- DIFERENCIAL 1786 TRAZABILIDAD (texto) ---
+TRAZABILIDAD 5 COBROS HISTÓRICOS = $1,786 (NO = banco 30-nov)
+Folio Excel | Folio fiscal | Tienda | Importe | Fecha venta | Fecha pago app | Fecha pago Excel | Evidencia
+
+497 | CE6210C3-7A84-4888-AC24-8EF0E86C9A83 | SS Nacajuca 1 | 190.0 | 2026-07-27 | 2026-08-11 | 2036-08-11 | Tipografía año 2036 (no 2026) en Excel — evidencia del diferencial
+498 | 55EE39B6-1EE1-4C0B-B2DB-A8A0F74D27D7 | SS10 JALPA | 589.0 | 2026-07-27 | 2026-08-11 | None | Sin FECHA DE PAGO en Excel; nota 2026-07-27
+500 | 4B98BFAF-3D0E-4F11-AF87-5374FB5EE254 | SS Jalpa 5 Amatitán | 190.0 | 2026-07-27 | 2026-08-11 | None | Sin FECHA DE PAGO en Excel; nota 2026-07-27
+499 | 8391ED33-82D1-49AB-8F58-CE1F35F1C5A9 | SS Jalpa 4 Banamex | 304.0 | 2026-07-27 | 2026-08-11 | None | Sin FECHA DE PAGO en Excel; nota 2026-07-27
+501 | 1C4C444A-EC69-41A3-A9D3-617B9FD1DDB8 | SS AYAPA | 513.0 | 2026-07-27 | 2026-08-11 | None | Sin FECHA DE PAGO en Excel; nota 2026-07-27
+
+Suma: 1786.00
+
+TABLA CxC HISTÓRICA DEFINITIVA (misma versión r4, mismo criterio de corte):
+Mes | asOf | CxC
+
+2026-05 | 2026-05-31 | 19209.0
+2026-06 | 2026-06-30 | 15683.0
+2026-07 | 2026-07-31 | 22744.0
+2026-08 | 2026-08-31 | 30507.0
+2026-09 | 2026-09-30 | 22531.0
+2026-10 | 2026-10-31 | 15226.0
+2026-11 | 2026-11-30 | 13970.0
+2026-12 | 2026-12-04 | 13945.0
+
+CxC control r4: SS 13015 + regulares 930 = 13945
+
+BANCO $1786 30-NOV: depósito CORPORACION SANCHEZ → apartado Sánchez. Análisis separado; no compensar con los 5 cobros.
+--- DIFERENCIAL 1786 TRAZABILIDAD (JSON completo) ---
+{
+  "sum": 1786.0,
+  "five_historical_cobros": [
+    {
+      "folio_excel_no_factura": 497,
+      "folio_fiscal": "CE6210C3-7A84-4888-AC24-8EF0E86C9A83",
+      "tienda_excel": "Súper Nacajuca 1",
+      "tienda_app": "SS Nacajuca 1",
+      "importe": 190.0,
+      "fecha_venta_app": "2026-07-27",
+      "fecha_pago_tipificada_app": "2026-08-11",
+      "fecha_pago_excel": "2036-08-11",
+      "nota_fecha_excel": "Tipografía año 2036 (no 2026) en Excel — evidencia del diferencial",
+      "sale_index_r4": 635,
+      "sale_ts": 1785169812050,
+      "method_app": "Transferencia",
+      "note_app": "conciliación Excel SS",
+      "folio_pago_excel": "C8F0330C-03A2-4EBB-9178-7A6D9C44592A"
+    },
+    {
+      "folio_excel_no_factura": 498,
+      "folio_fiscal": "55EE39B6-1EE1-4C0B-B2DB-A8A0F74D27D7",
+      "tienda_excel": "Súper Jalpa 10",
+      "tienda_app": "SS10 JALPA",
+      "importe": 589.0,
+      "fecha_venta_app": "2026-07-27",
+      "fecha_pago_tipificada_app": "2026-08-11",
+      "fecha_pago_excel": null,
+      "nota_fecha_excel": "Sin FECHA DE PAGO en Excel; nota 2026-07-27",
+      "sale_index_r4": 636,
+      "sale_ts": 1785247882333,
+      "method_app": "Transferencia",
+      "note_app": "conciliación Excel SS",
+      "folio_pago_excel": null
+    },
+    {
+      "folio_excel_no_factura": 500,
+      "folio_fiscal": "4B98BFAF-3D0E-4F11-AF87-5374FB5EE254",
+      "tienda_excel": "Súper Jalpa 5",
+      "tienda_app": "SS Jalpa 5 Amatitán",
+      "importe": 190.0,
+      "fecha_venta_app": "2026-07-27",
+      "fecha_pago_tipificada_app": "2026-08-11",
+      "fecha_pago_excel": null,
+      "nota_fecha_excel": "Sin FECHA DE PAGO en Excel; nota 2026-07-27",
+      "sale_index_r4": 637,
+      "sale_ts": 1785247934676,
+      "method_app": "Transferencia",
+      "note_app": "conciliación Excel SS",
+      "folio_pago_excel": null
+    },
+    {
+      "folio_excel_no_factura": 499,
+      "folio_fiscal": "8391ED33-82D1-49AB-8F58-CE1F35F1C5A9",
+      "tienda_excel": "Súper Jalpa 4",
+      "tienda_app": "SS Jalpa 4 Banamex",
+      "importe": 304.0,
+      "fecha_venta_app": "2026-07-27",
+      "fecha_pago_tipificada_app": "2026-08-11",
+      "fecha_pago_excel": null,
+      "nota_fecha_excel": "Sin FECHA DE PAGO en Excel; nota 2026-07-27",
+      "sale_index_r4": 638,
+      "sale_ts": 1785247971411,
+      "method_app": "Transferencia",
+      "note_app": "conciliación Excel SS",
+      "folio_pago_excel": null
+    },
+    {
+      "folio_excel_no_factura": 501,
+      "folio_fiscal": "1C4C444A-EC69-41A3-A9D3-617B9FD1DDB8",
+      "tienda_excel": "Súper Ayapa",
+      "tienda_app": "SS AYAPA",
+      "importe": 513.0,
+      "fecha_venta_app": "2026-07-27",
+      "fecha_pago_tipificada_app": "2026-08-11",
+      "fecha_pago_excel": null,
+      "nota_fecha_excel": "Sin FECHA DE PAGO en Excel; nota 2026-07-27",
+      "sale_index_r4": 639,
+      "sale_ts": 1785248013099,
+      "method_app": "Transferencia",
+      "note_app": "conciliación Excel SS",
+      "folio_pago_excel": null
+    }
+  ],
+  "bank_movement_30nov_1786": {
+    "fecha": "2026-11-30",
+    "concepto": "CORPORACION SANCHEZ SA DE CV",
+    "abono": 1786.0,
+    "seguida_de_traspaso_apartado_sanchez": 1786.0,
+    "clasificacion": "Cobro de cliente (depósito SS noviembre)",
+    "vinculo_5_cobros_historicos": "NO — sola coincidencia de importe no establece identidad. Históricos = ventas 2026-07-27 / tipificación pago Excel 2026-08-11 (Nacajuca1 con tipografía 2036-08-11)."
+  },
+  "linkage": "NO vinculados entre sí únicamente por importe",
+  "cxc_historica_definitiva_mayo_diciembre": [
+    {
+      "month": "2026-05",
+      "asOf": "2026-05-31",
+      "cxc_r4_mismo_criterio": 19209.0,
+      "fuente": "r4 SIMULACION 2026-12-04 SHA 0a349d9e…"
+    },
+    {
+      "month": "2026-06",
+      "asOf": "2026-06-30",
+      "cxc_r4_mismo_criterio": 15683.0,
+      "fuente": "r4"
+    },
+    {
+      "month": "2026-07",
+      "asOf": "2026-07-31",
+      "cxc_r4_mismo_criterio": 22744.0,
+      "fuente": "r4"
+    },
+    {
+      "month": "2026-08",
+      "asOf": "2026-08-31",
+      "cxc_r4_mismo_criterio": 30507.0,
+      "fuente": "r4 — incluye efecto de tipificación pago 5 cobros=$1786"
+    },
+    {
+      "month": "2026-09",
+      "asOf": "2026-09-30",
+      "cxc_r4_mismo_criterio": 22531.0,
+      "fuente": "r4"
+    },
+    {
+      "month": "2026-10",
+      "asOf": "2026-10-31",
+      "cxc_r4_mismo_criterio": 15226.0,
+      "fuente": "r4"
+    },
+    {
+      "month": "2026-11",
+      "asOf": "2026-11-30",
+      "cxc_r4_mismo_criterio": 13970.0,
+      "fuente": "r4"
+    },
+    {
+      "month": "2026-12",
+      "asOf": "2026-12-04",
+      "cxc_r4_mismo_criterio": 13945.0,
+      "fuente": "r4 corte 4-dic = control CxC total"
+    }
+  ],
+  "controls_r4": {
+    "ss": 13015,
+    "regulares": 930,
+    "total": 13945
+  },
+  "data_version": "05_hielitos_ahh_conciliado_SIMULACION_2026-12-04.json",
+  "excel_version": "00_excel_ss_oficial_protegido.xlsx"
+}
+==============================================================================
+7. CONCILIACIÓN BANCARIA KLAR — MOVIMIENTO POR MOVIMIENTO
+==============================================================================
+Fuente PDF: 2026-11_8511.pdf (noviembre 2026).
+Estado: IMPLEMENTADO en modo análisis (tablas). NO se inventaron ingresos/gastos/compensaciones.
+Método de pago, cuenta bancaria, apartado de origen y naturaleza financiera se mantienen separados.
+
+--- TABLA TEXTO COMPLETA ---
+CONCILIACIÓN KLAR NOVIEMBRE 2026 — movimiento por movimiento
+Fuente: PDF 2026-11_8511.pdf | Sin inventar asientos | Método / cuenta / apartado / naturaleza separados
+
+Fecha | Concepto | Cargo | Abono | Clasificación | Método | Cuenta | Apartado | Naturaleza | Nota | Estado
+2026-11-01 | MERCADO*PAGO |  | 125.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | Cruce pendiente con cobros app | Identificado parcial
+2026-11-03 | CORPORACION SANCHEZ SA DE CV |  | 2337.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #1 | Identificado
+2026-11-03 | Monto adicional invertido - Sánchez facturas | 2337.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso a apartado | Espejo depósito SS | Identificado
+2026-11-03 | hielos |  | 110.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | Cobro 'hielos' | Identificado parcial
+2026-11-04 | CORPORACION SANCHEZ SA DE CV |  | 1140.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #2 | Identificado
+2026-11-04 | Monto adicional invertido - Sánchez facturas | 1140.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso a apartado | Espejo SS | Identificado
+2026-11-05 | MERCADO*PAGO |  | 125.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | MERCADO*PAGO | Identificado parcial
+2026-11-06 | hielos |  | 60.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | hielos | Identificado parcial
+2026-11-06 | CORPORACION SANCHEZ SA DE CV |  | 893.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #3 | Identificado
+2026-11-06 | Transferencia |  | 180.00 | Movimiento pendiente de identificar | Transferencia | Klar Principal |  | Pendiente | Concepto genérico $180 | Pendiente confirmación
+2026-11-09 | Gasolinera Nacajuca | 600.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | V8 Gasolina $600 TRF ~07-nov | Conciliado alta confianza
+2026-11-09 | CORPORACION SANCHEZ SA DE CV |  | 2508.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #4 | Identificado
+2026-11-09 | Monto adicional invertido - Sánchez facturas | 893.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-09 | Monto adicional invertido - Sánchez facturas | 2508.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-10 | CORPORACION SANCHEZ SA DE CV |  | 836.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #5 | Identificado
+2026-11-10 | pago nandi alimento ganado |  | 430.00 | Devolución de retiro temporal | Transferencia | Klar Principal |  | Devolución | Confirmado: devolución $430 | Identificado
+2026-11-10 | Retiro anticipado - Septiembre 2026 |  | 200.00 | Transferencia interna | Apartado Klar | Klar Principal | Septiembre 2026 | TRF interna | Confirmado $200 TRF interna | Identificado
+2026-11-10 | Monto adicional invertido - Sánchez facturas | 200.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Reinyección | Identificado
+2026-11-10 | Monto adicional invertido - Sánchez facturas | 430.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Reinyección devolución | Identificado
+2026-11-10 | Hielo |  | 100.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | Hielo $100 | Identificado parcial
+2026-11-11 | Monto adicional invertido - Sánchez facturas | 836.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS 10-nov | Identificado
+2026-11-11 | Monto adicional invertido - Noviembre 2026 | 585.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso a apartado mes | Traspaso a Noviembre | Identificado
+2026-11-11 | Retiro anticipado - Noviembre 2026 |  | 585.00 | Retiro temporal | Apartado Klar | Klar Principal | Noviembre 2026 | Retiro desde apartado | Ver PDF | Identificado
+2026-11-11 | Contador septiembre 2026 | 500.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | Sin gasto V8 idéntico tipificado | Pendiente cruce V8
+2026-11-11 | Contador octubre 2026 | 500.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | Sin gasto V8 idéntico tipificado | Pendiente cruce V8
+2026-11-11 | Retiro anticipado - Sánchez facturas |  | 3013.69 | Retiro temporal | Apartado Klar | Klar Principal | Sánchez facturas | Retiro apartado | Ver PDF | Identificado
+2026-11-11 | Retiro anticipado - Sánchez facturas |  | 200.00 | Retiro temporal | Apartado Klar | Klar Principal | Sánchez facturas | Retiro apartado | Ver PDF | Identificado
+2026-11-11 | BYD noviembre 2026 | 5775.00 |  | Pago de activo o financiamiento | Transferencia | Klar Principal |  | Financiamiento/activo | Pago BYD | Identificado
+2026-11-12 | CORPORACION SANCHEZ SA DE CV |  | 3154.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #6 | Identificado
+2026-11-12 | Monto adicional invertido - Sánchez facturas | 3154.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-13 | bolsas hielito ahhh |  | 8100.00 | Transferencia interna | Transferencia | Klar Principal |  | Reserva previa | Confirmado $8100 = reserva previa | Identificado
+2026-11-13 | Monto adicional invertido - Sánchez facturas | 8100.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo 8100 | Identificado
+2026-11-13 | CORPORACION SANCHEZ SA DE CV |  | 836.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #7 | Identificado
+2026-11-13 | Monto adicional invertido - Sánchez facturas | 836.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-14 | Transferencia interbancaria |  | 60.00 | Movimiento pendiente de identificar | Transferencia | Klar Principal |  | Pendiente | $60 interbancaria | Pendiente confirmación
+2026-11-15 | Hielo |  | 525.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | Hielo $525 | Identificado parcial
+2026-11-15 | Monto adicional invertido - Noviembre 2026 | 585.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-16 | MERCADO*PAGO |  | 300.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | MERCADO*PAGO $300 | Identificado parcial
+2026-11-17 | CORPORACION SANCHEZ SA DE CV |  | 5510.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #8 | Identificado
+2026-11-17 | Monto adicional invertido - Sánchez facturas | 5510.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-17 | Monto adicional invertido - Noviembre 2026 | 300.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-18 | CORPORACION SANCHEZ SA DE CV |  | 456.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #9 | Identificado
+2026-11-18 | Monto adicional invertido - Sánchez facturas | 456.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-19 | CORPORACION SANCHEZ SA DE CV |  | 1767.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #10 | Identificado
+2026-11-19 | MERCADO*PAGO |  | 100.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | MERCADO*PAGO $100 | Identificado parcial
+2026-11-19 | Monto adicional invertido - Sánchez facturas | 1767.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-19 | Monto adicional invertido - Noviembre 2026 | 100.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-20 | Retiro anticipado - Sánchez facturas |  | 1633.00 | Retiro temporal | Apartado Klar | Klar Principal | Sánchez facturas | Retiro apartado | Ver PDF | Identificado
+2026-11-20 | Retiro anticipado - Noviembre 2026 |  | 372.00 | Retiro temporal | Apartado Klar | Klar Principal | Noviembre 2026 | Retiro para Stihl | V8 Stihl válvula $372 Apartado Klar 20-nov | Conciliado
+2026-11-20 | Retiro anticipado - Noviembre 2026 |  | 465.00 | Retiro temporal | Apartado Klar | Klar Principal | Noviembre 2026 | Retiro para pala | V8 Pala $465 TRF 20-nov | Conciliado
+2026-11-20 | Retiro anticipado - Sánchez facturas |  | 666.00 | Retiro temporal | Apartado Klar | Klar Principal | Sánchez facturas | Retiro apartado | Ver PDF | Identificado
+2026-11-20 | CORPORACION SANCHEZ SA DE CV |  | 1995.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #11 | Identificado
+2026-11-20 | hielo |  | 118.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | hielo $118 | Identificado parcial
+2026-11-21 | aceite stihl nandi |  | 666.00 | Devolución de retiro temporal | Transferencia | Klar Principal |  | Devolución | Confirmado $666 = devolución | Identificado
+2026-11-21 | Monto adicional invertido - Sánchez facturas | 1995.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-21 | Monto adicional invertido - Sánchez facturas | 666.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Reinyección 666 | Identificado
+2026-11-21 | Monto adicional invertido - Noviembre 2026 | 118.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-21 | Retiro anticipado - Sánchez facturas |  | 1728.00 | Retiro temporal | Apartado Klar | Klar Principal | Sánchez facturas | Retiro apartado | Ver PDF | Identificado
+2026-11-21 | pago |  | 120.00 | Movimiento pendiente de identificar | Transferencia | Klar Principal |  | Pendiente | Concepto genérico 'pago' $120 | Pendiente confirmación
+2026-11-22 | Josedelca | 465.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | V8 Pala $465 | Conciliado
+2026-11-22 | Serv Ferretero | 666.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | $666 ferretera — no asumir = devolución aceite | Pendiente confirmación vínculo
+2026-11-22 | Serv Ferretero | 372.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | V8 Stihl válvula $372 | Conciliado alta confianza
+2026-11-23 | CFE | 261.00 |  | Gasto operativo | Apartado Klar | Klar Principal |  | Gasto luz | V8 Luz Ney $261 Apartado Klar | Conciliado
+2026-11-23 | CFE | 1372.00 |  | Gasto operativo | Apartado Klar | Klar Principal |  | Gasto luz | V8 Luz Alejo Torres $1372 | Conciliado
+2026-11-23 | Barradas Refrigeracion | 1728.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto/activo operativo | Cargo $1728 tras retiro Sánchez | Pendiente tipificar exacto
+2026-11-23 | CORPORACION SANCHEZ SA DE CV |  | 3021.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #12 | Identificado
+2026-11-23 | Monto adicional invertido - Noviembre 2026 | 120.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-23 | Monto adicional invertido - Sánchez facturas | 3021.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo SS | Identificado
+2026-11-24 | CORPORACION SANCHEZ SA DE CV |  | 2033.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #13 | Identificado
+2026-11-26 | CORPORACION SANCHEZ SA DE CV |  | 418.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #14 | Identificado
+2026-11-27 | CORPORACION SANCHEZ SA DE CV |  | 1558.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #15 | Identificado
+2026-11-27 | anticipo de hielos |  | 300.00 | Cobro de cliente | Transferencia | Klar Principal |  | Anticipo cliente | anticipo hielos $300 | Identificado parcial
+2026-11-27 | Monto adicional invertido - Sánchez facturas | 2033.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo | Identificado
+2026-11-27 | Monto adicional invertido - Sánchez facturas | 418.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo | Identificado
+2026-11-27 | Monto adicional invertido - Sánchez facturas | 1558.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo | Identificado
+2026-11-27 | Monto adicional invertido - Noviembre 2026 | 300.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-28 | hielo |  | 450.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | hielo $450 | Identificado parcial
+2026-11-28 | Monto adicional invertido - Noviembre 2026 | 450.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-28 | Retiro anticipado - Noviembre 2026 |  | 445.59 | Retiro temporal | Apartado Klar | Klar Principal | Noviembre 2026 | Retiro grapas | V8 Grapas $445.59 TRF 30-nov | Conciliado
+2026-11-30 | Retiro anticipado - Noviembre 2026 |  | 20.00 | Movimiento pendiente de identificar | Apartado Klar | Klar Principal | Noviembre 2026 | Retiro $20 | Sin match V8 claro | Pendiente confirmación
+2026-11-30 | Retiro anticipado - Noviembre 2026 |  | 200.00 | Retiro temporal | Apartado Klar | Klar Principal | Noviembre 2026 | Retiro Telcel | V8 Saldo celular $200 | Conciliado
+2026-11-30 | Telcel Amigo Sin Límite | 200.00 |  | Gasto operativo | Transferencia | Klar Principal |  | Gasto | V8 Saldo celular $200 | Conciliado
+2026-11-30 | MERCADO*PAGO |  | 100.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso operativo | MERCADO*PAGO $100 | Identificado parcial
+2026-11-30 | Retiro anticipado - Sánchez facturas |  | 1080.00 | Retiro temporal | Apartado Klar | Klar Principal | Sánchez facturas | Retiro Controlab/Mendoza | V8 Controlab $1080 | Conciliado alta confianza
+2026-11-30 | Roberto Mendoza | 1080.00 |  | Gasto operativo | Apartado Klar | Klar Principal | Sánchez facturas | Pago laboratorio | V8 Controlab $1080 | Pendiente confirmación Mendoza=Controlab
+2026-11-30 | CORPORACION SANCHEZ SA DE CV |  | 1786.00 | Cobro de cliente | Transferencia | Klar Principal |  | Ingreso CxC SS | Depósito SS #16 $1786 del 30-nov — SEPARADO del  | Identificado como depósito SS nov
+2026-11-30 | Monto adicional invertido - Sánchez facturas | 1786.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Sánchez facturas | Traspaso | Espejo depósito 1786 | Identificado
+2026-11-30 | Monto adicional invertido - Noviembre 2026 | 100.00 |  | Transferencia interna | Apartado Klar | Klar Principal | Noviembre 2026 | Traspaso | Ver PDF | Identificado
+2026-11-02 | Pago semanal intereses - Conservadores |  | 14.56 | Rendimiento | N/A | Apartados | Conservadores | Rendimiento | PDF rendimientos | Identificado
+2026-11-02 | Pago semanal intereses - Sánchez facturas |  | 29.35 | Rendimiento | N/A | Apartados | Sánchez facturas | Rendimiento | PDF rendimientos | Identificado
+2026-11-03 | Pago semanal intereses - Cuenta |  | 3.76 | Rendimiento | N/A | Apartados | Cuenta | Rendimiento | PDF rendimientos | Identificado
+2026-11-06 | Pago semanal intereses - Septiembre 2026 |  | 0.28 | Rendimiento | N/A | Apartados | Septiembre 2026 | Rendimiento | PDF rendimientos | Identificado
+2026-11-07 | Pago semanal intereses - Fondo Rendimientos |  | 3.95 | Rendimiento | N/A | Apartados | Fondo de Rendimientos | Rendimiento | PDF rendimientos | Identificado
+2026-11-09 | Pago semanal intereses - Conservadores |  | 14.56 | Rendimiento | N/A | Apartados | Conservadores | Rendimiento | PDF rendimientos | Identificado
+2026-11-09 | Pago semanal intereses - Sánchez facturas |  | 36.29 | Rendimiento | N/A | Apartados | Sánchez facturas | Rendimiento | PDF rendimientos | Identificado
+2026-11-10 | Pago semanal intereses - Cuenta |  | 4.07 | Rendimiento | N/A | Apartados | Cuenta | Rendimiento | PDF rendimientos | Identificado
+2026-11-13 | Pago semanal intereses - Noviembre 2026 |  | 0.16 | Rendimiento | N/A | Apartados | Noviembre 2026 | Rendimiento | PDF rendimientos | Identificado
+2026-11-14 | Pago semanal intereses - Fondo Rendimientos |  | 4.14 | Rendimiento | N/A | Apartados | Fondo de Rendimientos | Rendimiento | PDF rendimientos | Identificado
+2026-11-16 | Pago semanal intereses - Conservadores |  | 14.56 | Rendimiento | N/A | Apartados | Conservadores | Rendimiento | PDF rendimientos | Identificado
+2026-11-16 | Pago semanal intereses - Sánchez facturas |  | 49.37 | Rendimiento | N/A | Apartados | Sánchez facturas | Rendimiento | PDF rendimientos | Identificado
+2026-11-17 | Pago semanal intereses - Cuenta |  | 1.08 | Rendimiento | N/A | Apartados | Cuenta | Rendimiento | PDF rendimientos | Identificado
+2026-11-20 | Pago semanal intereses - Noviembre 2026 |  | 0.86 | Rendimiento | N/A | Apartados | Noviembre 2026 | Rendimiento | PDF rendimientos | Identificado
+2026-11-21 | Pago semanal intereses - Fondo Rendimientos |  | 4.35 | Rendimiento | N/A | Apartados | Fondo de Rendimientos | Rendimiento | PDF rendimientos | Identificado
+2026-11-23 | Pago semanal intereses - Conservadores |  | 14.56 | Rendimiento | N/A | Apartados | Conservadores | Rendimiento | PDF rendimientos | Identificado
+2026-11-23 | Pago semanal intereses - Sánchez facturas |  | 66.56 | Rendimiento | N/A | Apartados | Sánchez facturas | Rendimiento | PDF rendimientos | Identificado
+2026-11-24 | Pago semanal intereses - Cuenta |  | 1.92 | Rendimiento | N/A | Apartados | Cuenta | Rendimiento | PDF rendimientos | Identificado
+2026-11-27 | Pago semanal intereses - Noviembre 2026 |  | 0.47 | Rendimiento | N/A | Apartados | Noviembre 2026 | Rendimiento | PDF rendimientos | Identificado
+2026-11-28 | Pago semanal intereses - Fondo Rendimientos |  | 4.56 | Rendimiento | N/A | Apartados | Fondo de Rendimientos | Rendimiento | PDF rendimientos | Identificado
+2026-11-30 | Pago semanal intereses - Conservadores |  | 14.56 | Rendimiento | N/A | Apartados | Conservadores | Rendimiento | PDF rendimientos | Identificado
+2026-11-30 | Pago semanal intereses - Sánchez facturas |  | 75.44 | Rendimiento | N/A | Apartados | Sánchez facturas | Rendimiento | PDF rendimientos | Identificado
+
+Movimientos: 110
+Depósitos SS (16): $30248.00
+Saldo final principal PDF: $465.59
+Apartados PDF 30-nov: Fondo 1706.18 | Cons 9471 | Nov 570.41 | Sánchez 52151.05 | Dic 0
+Control pots 4-dic intactos: $61,949.46 (corte distinto)
+
+=== $1,786 BANCO 30-NOV (análisis separado) ===
+Depósito SS 30-nov $1,786 → apartado Sánchez. NO vincular por coincidencia al diferencial histórico ago.
+--- JSON COMPLETO (incluye movements[]) ---
+{
+  "source_pdf": "2026-11_8511.pdf",
+  "period": "2026-11-01..2026-11-30",
+  "account_clabe": "661610008980476831",
+  "summary_pdf": {
+    "principal_saldo_inicial": 3461.31,
+    "principal_abonos": 52825.28,
+    "principal_retiros": -55821.0,
+    "principal_saldo_final": 465.59,
+    "apartados_saldo_final_pdf_30nov": {
+      "Fondo_Rendimientos": 1706.18,
+      "Conservadores": 9471.0,
+      "Noviembre_2026": 570.41,
+      "Sanchez_facturas": 52151.05,
+      "Diciembre": 0.0
+    },
+    "control_pots_4dic_intactos": {
+      "Sanchez": 50808.05,
+      "Cons": 9471.0,
+      "Nov_PG": 570.41,
+      "Dic_PG": 1100.0,
+      "total": 61949.46,
+      "nota": "Corte distinto al PDF 30-nov; NO forzar igualdad ni modificar klarInitial"
+    }
+  },
+  "movements": [
+    {
+      "fecha": "2026-11-01",
+      "concepto_banco": "MERCADO*PAGO",
+      "cargo": null,
+      "abono": 125.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "Cruce pendiente con cobros app",
+      "evidencia": "PDF Klar",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-03",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 2337.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #1",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-03",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 2337.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso a apartado",
+      "registro_v8_o_nota": "Espejo depósito SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-03",
+      "concepto_banco": "hielos",
+      "cargo": null,
+      "abono": 110.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "Cobro 'hielos'",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-04",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 1140.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #2",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-04",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 1140.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso a apartado",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-05",
+      "concepto_banco": "MERCADO*PAGO",
+      "cargo": null,
+      "abono": 125.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "MERCADO*PAGO",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-06",
+      "concepto_banco": "hielos",
+      "cargo": null,
+      "abono": 60.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "hielos",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-06",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 893.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #3",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-06",
+      "concepto_banco": "Transferencia",
+      "cargo": null,
+      "abono": 180.0,
+      "clasificacion": "Movimiento pendiente de identificar",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Pendiente",
+      "registro_v8_o_nota": "Concepto genérico $180",
+      "evidencia": "PDF",
+      "estado": "Pendiente confirmación"
+    },
+    {
+      "fecha": "2026-11-09",
+      "concepto_banco": "Gasolinera Nacajuca",
+      "cargo": 600.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "V8 Gasolina $600 TRF ~07-nov",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado alta confianza"
+    },
+    {
+      "fecha": "2026-11-09",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 2508.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #4",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-09",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 893.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-09",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 2508.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 836.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #5",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "pago nandi alimento ganado",
+      "cargo": null,
+      "abono": 430.0,
+      "clasificacion": "Devolución de retiro temporal",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Devolución",
+      "registro_v8_o_nota": "Confirmado: devolución $430",
+      "evidencia": "PDF+confirmación",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "Retiro anticipado - Septiembre 2026",
+      "cargo": null,
+      "abono": 200.0,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Septiembre 2026",
+      "naturaleza_financiera": "TRF interna",
+      "registro_v8_o_nota": "Confirmado $200 TRF interna",
+      "evidencia": "PDF+confirmación",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 200.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Reinyección",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 430.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Reinyección devolución",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "Hielo",
+      "cargo": null,
+      "abono": 100.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "Hielo $100",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 836.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS 10-nov",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 585.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso a apartado mes",
+      "registro_v8_o_nota": "Traspaso a Noviembre",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Retiro anticipado - Noviembre 2026",
+      "cargo": null,
+      "abono": 585.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Retiro desde apartado",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Contador septiembre 2026",
+      "cargo": 500.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "Sin gasto V8 idéntico tipificado",
+      "evidencia": "PDF",
+      "estado": "Pendiente cruce V8"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Contador octubre 2026",
+      "cargo": 500.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "Sin gasto V8 idéntico tipificado",
+      "evidencia": "PDF",
+      "estado": "Pendiente cruce V8"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Retiro anticipado - Sánchez facturas",
+      "cargo": null,
+      "abono": 3013.69,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Retiro apartado",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "Retiro anticipado - Sánchez facturas",
+      "cargo": null,
+      "abono": 200.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Retiro apartado",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-11",
+      "concepto_banco": "BYD noviembre 2026",
+      "cargo": 5775.0,
+      "abono": null,
+      "clasificacion": "Pago de activo o financiamiento",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Financiamiento/activo",
+      "registro_v8_o_nota": "Pago BYD",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-12",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 3154.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #6",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-12",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 3154.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-13",
+      "concepto_banco": "bolsas hielito ahhh",
+      "cargo": null,
+      "abono": 8100.0,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Reserva previa",
+      "registro_v8_o_nota": "Confirmado $8100 = reserva previa",
+      "evidencia": "PDF+confirmación",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-13",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 8100.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo 8100",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-13",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 836.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #7",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-13",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 836.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-14",
+      "concepto_banco": "Transferencia interbancaria",
+      "cargo": null,
+      "abono": 60.0,
+      "clasificacion": "Movimiento pendiente de identificar",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Pendiente",
+      "registro_v8_o_nota": "$60 interbancaria",
+      "evidencia": "PDF",
+      "estado": "Pendiente confirmación"
+    },
+    {
+      "fecha": "2026-11-15",
+      "concepto_banco": "Hielo",
+      "cargo": null,
+      "abono": 525.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "Hielo $525",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-15",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 585.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-16",
+      "concepto_banco": "MERCADO*PAGO",
+      "cargo": null,
+      "abono": 300.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "MERCADO*PAGO $300",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-17",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 5510.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #8",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-17",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 5510.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-17",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 300.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-18",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 456.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #9",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-18",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 456.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-19",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 1767.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #10",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-19",
+      "concepto_banco": "MERCADO*PAGO",
+      "cargo": null,
+      "abono": 100.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "MERCADO*PAGO $100",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-19",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 1767.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-19",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 100.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "Retiro anticipado - Sánchez facturas",
+      "cargo": null,
+      "abono": 1633.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Retiro apartado",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "Retiro anticipado - Noviembre 2026",
+      "cargo": null,
+      "abono": 372.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Retiro para Stihl",
+      "registro_v8_o_nota": "V8 Stihl válvula $372 Apartado Klar 20-nov",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "Retiro anticipado - Noviembre 2026",
+      "cargo": null,
+      "abono": 465.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Retiro para pala",
+      "registro_v8_o_nota": "V8 Pala $465 TRF 20-nov",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "Retiro anticipado - Sánchez facturas",
+      "cargo": null,
+      "abono": 666.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Retiro apartado",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 1995.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #11",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "hielo",
+      "cargo": null,
+      "abono": 118.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "hielo $118",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "aceite stihl nandi",
+      "cargo": null,
+      "abono": 666.0,
+      "clasificacion": "Devolución de retiro temporal",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Devolución",
+      "registro_v8_o_nota": "Confirmado $666 = devolución",
+      "evidencia": "PDF+confirmación",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 1995.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 666.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Reinyección 666",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 118.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "Retiro anticipado - Sánchez facturas",
+      "cargo": null,
+      "abono": 1728.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Retiro apartado",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "pago",
+      "cargo": null,
+      "abono": 120.0,
+      "clasificacion": "Movimiento pendiente de identificar",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Pendiente",
+      "registro_v8_o_nota": "Concepto genérico 'pago' $120",
+      "evidencia": "PDF",
+      "estado": "Pendiente confirmación"
+    },
+    {
+      "fecha": "2026-11-22",
+      "concepto_banco": "Josedelca",
+      "cargo": 465.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "V8 Pala $465",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-22",
+      "concepto_banco": "Serv Ferretero",
+      "cargo": 666.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "$666 ferretera — no asumir = devolución aceite",
+      "evidencia": "PDF",
+      "estado": "Pendiente confirmación vínculo"
+    },
+    {
+      "fecha": "2026-11-22",
+      "concepto_banco": "Serv Ferretero",
+      "cargo": 372.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "V8 Stihl válvula $372",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado alta confianza"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "CFE",
+      "cargo": 261.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto luz",
+      "registro_v8_o_nota": "V8 Luz Ney $261 Apartado Klar",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "CFE",
+      "cargo": 1372.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto luz",
+      "registro_v8_o_nota": "V8 Luz Alejo Torres $1372",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "Barradas Refrigeracion",
+      "cargo": 1728.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto/activo operativo",
+      "registro_v8_o_nota": "Cargo $1728 tras retiro Sánchez",
+      "evidencia": "PDF",
+      "estado": "Pendiente tipificar exacto"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 3021.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #12",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 120.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 3021.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo SS",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-24",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 2033.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #13",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-26",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 418.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #14",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 1558.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #15",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "anticipo de hielos",
+      "cargo": null,
+      "abono": 300.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Anticipo cliente",
+      "registro_v8_o_nota": "anticipo hielos $300",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 2033.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 418.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 1558.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 300.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-28",
+      "concepto_banco": "hielo",
+      "cargo": null,
+      "abono": 450.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "hielo $450",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-28",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 450.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-28",
+      "concepto_banco": "Retiro anticipado - Noviembre 2026",
+      "cargo": null,
+      "abono": 445.59,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Retiro grapas",
+      "registro_v8_o_nota": "V8 Grapas $445.59 TRF 30-nov",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Retiro anticipado - Noviembre 2026",
+      "cargo": null,
+      "abono": 20.0,
+      "clasificacion": "Movimiento pendiente de identificar",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Retiro $20",
+      "registro_v8_o_nota": "Sin match V8 claro",
+      "evidencia": "PDF",
+      "estado": "Pendiente confirmación"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Retiro anticipado - Noviembre 2026",
+      "cargo": null,
+      "abono": 200.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Retiro Telcel",
+      "registro_v8_o_nota": "V8 Saldo celular $200",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Telcel Amigo Sin Límite",
+      "cargo": 200.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Gasto",
+      "registro_v8_o_nota": "V8 Saldo celular $200",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "MERCADO*PAGO",
+      "cargo": null,
+      "abono": 100.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso operativo",
+      "registro_v8_o_nota": "MERCADO*PAGO $100",
+      "evidencia": "PDF",
+      "estado": "Identificado parcial"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Retiro anticipado - Sánchez facturas",
+      "cargo": null,
+      "abono": 1080.0,
+      "clasificacion": "Retiro temporal",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Retiro Controlab/Mendoza",
+      "registro_v8_o_nota": "V8 Controlab $1080",
+      "evidencia": "PDF+V8",
+      "estado": "Conciliado alta confianza"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Roberto Mendoza",
+      "cargo": 1080.0,
+      "abono": null,
+      "clasificacion": "Gasto operativo",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Pago laboratorio",
+      "registro_v8_o_nota": "V8 Controlab $1080",
+      "evidencia": "PDF+V8",
+      "estado": "Pendiente confirmación Mendoza=Controlab"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "CORPORACION SANCHEZ SA DE CV",
+      "cargo": null,
+      "abono": 1786.0,
+      "clasificacion": "Cobro de cliente",
+      "metodo_pago": "Transferencia",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": null,
+      "naturaleza_financiera": "Ingreso CxC SS",
+      "registro_v8_o_nota": "Depósito SS #16 $1786 del 30-nov — SEPARADO del diferencial histórico ago",
+      "evidencia": "PDF",
+      "estado": "Identificado como depósito SS nov"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Monto adicional invertido - Sánchez facturas",
+      "cargo": 1786.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Espejo depósito 1786",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Monto adicional invertido - Noviembre 2026",
+      "cargo": 100.0,
+      "abono": null,
+      "clasificacion": "Transferencia interna",
+      "metodo_pago": "Apartado Klar",
+      "cuenta_bancaria": "Klar Principal",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Traspaso",
+      "registro_v8_o_nota": "Ver PDF",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-02",
+      "concepto_banco": "Pago semanal intereses - Conservadores",
+      "cargo": null,
+      "abono": 14.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Conservadores",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-02",
+      "concepto_banco": "Pago semanal intereses - Sánchez facturas",
+      "cargo": null,
+      "abono": 29.35,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-03",
+      "concepto_banco": "Pago semanal intereses - Cuenta",
+      "cargo": null,
+      "abono": 3.76,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Cuenta",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-06",
+      "concepto_banco": "Pago semanal intereses - Septiembre 2026",
+      "cargo": null,
+      "abono": 0.28,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Septiembre 2026",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-07",
+      "concepto_banco": "Pago semanal intereses - Fondo Rendimientos",
+      "cargo": null,
+      "abono": 3.95,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Fondo de Rendimientos",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-09",
+      "concepto_banco": "Pago semanal intereses - Conservadores",
+      "cargo": null,
+      "abono": 14.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Conservadores",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-09",
+      "concepto_banco": "Pago semanal intereses - Sánchez facturas",
+      "cargo": null,
+      "abono": 36.29,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-10",
+      "concepto_banco": "Pago semanal intereses - Cuenta",
+      "cargo": null,
+      "abono": 4.07,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Cuenta",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-13",
+      "concepto_banco": "Pago semanal intereses - Noviembre 2026",
+      "cargo": null,
+      "abono": 0.16,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-14",
+      "concepto_banco": "Pago semanal intereses - Fondo Rendimientos",
+      "cargo": null,
+      "abono": 4.14,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Fondo de Rendimientos",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-16",
+      "concepto_banco": "Pago semanal intereses - Conservadores",
+      "cargo": null,
+      "abono": 14.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Conservadores",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-16",
+      "concepto_banco": "Pago semanal intereses - Sánchez facturas",
+      "cargo": null,
+      "abono": 49.37,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-17",
+      "concepto_banco": "Pago semanal intereses - Cuenta",
+      "cargo": null,
+      "abono": 1.08,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Cuenta",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-20",
+      "concepto_banco": "Pago semanal intereses - Noviembre 2026",
+      "cargo": null,
+      "abono": 0.86,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-21",
+      "concepto_banco": "Pago semanal intereses - Fondo Rendimientos",
+      "cargo": null,
+      "abono": 4.35,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Fondo de Rendimientos",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "Pago semanal intereses - Conservadores",
+      "cargo": null,
+      "abono": 14.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Conservadores",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-23",
+      "concepto_banco": "Pago semanal intereses - Sánchez facturas",
+      "cargo": null,
+      "abono": 66.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-24",
+      "concepto_banco": "Pago semanal intereses - Cuenta",
+      "cargo": null,
+      "abono": 1.92,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Cuenta",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-27",
+      "concepto_banco": "Pago semanal intereses - Noviembre 2026",
+      "cargo": null,
+      "abono": 0.47,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Noviembre 2026",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-28",
+      "concepto_banco": "Pago semanal intereses - Fondo Rendimientos",
+      "cargo": null,
+      "abono": 4.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Fondo de Rendimientos",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Pago semanal intereses - Conservadores",
+      "cargo": null,
+      "abono": 14.56,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Conservadores",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    },
+    {
+      "fecha": "2026-11-30",
+      "concepto_banco": "Pago semanal intereses - Sánchez facturas",
+      "cargo": null,
+      "abono": 75.44,
+      "clasificacion": "Rendimiento",
+      "metodo_pago": "N/A",
+      "cuenta_bancaria": "Apartados",
+      "apartado_origen": "Sánchez facturas",
+      "naturaleza_financiera": "Rendimiento",
+      "registro_v8_o_nota": "PDF rendimientos",
+      "evidencia": "PDF",
+      "estado": "Identificado"
+    }
+  ],
+  "counts_by_class": {
+    "Cobro de cliente": 28,
+    "Transferencia interna": 31,
+    "Movimiento pendiente de identificar": 4,
+    "Gasto operativo": 11,
+    "Devolución de retiro temporal": 2,
+    "Retiro temporal": 11,
+    "Pago de activo o financiamiento": 1,
+    "Rendimiento": 22
+  },
+  "ss_deposit_count": 16,
+  "ss_deposit_sum": 30248.0,
+  "no_invented_entries": true,
+  "bank_1786_30nov_separate": {
+    "fecha": "2026-11-30",
+    "concepto": "CORPORACION SANCHEZ SA DE CV",
+    "abono": 1786.0,
+    "seguida_de_traspaso_apartado_sanchez": 1786.0,
+    "clasificacion": "Cobro de cliente (depósito SS noviembre)",
+    "vinculo_5_cobros_historicos": "NO — sola coincidencia de importe no establece identidad. Históricos = ventas 2026-07-27 / tipificación pago Excel 2026-08-11 (Nacajuca1 con tipografía 2036-08-11)."
+  }
+}
+==============================================================================
+8. CONCILIACIÓN DE EFECTIVO MAYO–OCTUBRE
+==============================================================================
+CONCILIACIÓN EFECTIVO MAYO–OCTUBRE (histórico) + nov/dic teóricos
+Físico confirmado 31-oct: $35,638.00
+
+Mes | Cobros EF | Gastos EF | Neto | Acum si ini=0 | Físico | Estado
+2026-05 | 59628.74 | 23004.0 | 36624.74 | 36624.74 | None | HISTORICA
+2026-06 | 19925.0 | 9011.0 | 10914.0 | 47538.74 | None | HISTORICA
+2026-07 | 22700.0 | 15906.0 | 6794.0 | 54332.74 | None | HISTORICA
+2026-08 | 16862.0 | 8393.0 | 8469.0 | 62801.74 | None | HISTORICA
+2026-09 | 15555.0 | 4988.0 | 10567.0 | 73368.74 | None | HISTORICA
+2026-10 | 10175.0 | 4630.0 | 5545.0 | 78913.74 | 35638.0 | HISTORICA_CON_FISICO
+
+Teórico 31-oct (ini 0): $78,913.74
+Físico 31-oct: $35,638.00
+Diferencia ABIERTA: $43,275.74 (no se inventan compensaciones)
+
+Nov teórico neto: $5,795.00 — sin conteo físico
+Dic teórico parcial: $560.00 — sin conteo físico
+Falta de conteo nov/dic NO bloquea desarrollo/validación V8.1
+
+Controles intactos: CxC SS 13015 | reg 930 | total 13945 | Klar pots 61949.46 | Inv 317/86 | klarInitial intacto
+--- JSON ---
+{
+  "fisico_confirmado_31_oct": 35638.0,
+  "periodo_historico": "2026-05..2026-10",
+  "nov_dic": "saldo teórico pendiente de conteo físico — no bloquea V8.1",
+  "mensual": [
+    {
+      "mes": "2026-05",
+      "cobros_efectivo": 59628.74,
+      "gastos_efectivo": 23004.0,
+      "pagos_activos_efectivo_periodo": 0.0,
+      "neto": 36624.74,
+      "acum_si_ini0": 36624.74,
+      "fisico": null,
+      "estado": "HISTORICA"
+    },
+    {
+      "mes": "2026-06",
+      "cobros_efectivo": 19925.0,
+      "gastos_efectivo": 9011.0,
+      "pagos_activos_efectivo_periodo": 0.0,
+      "neto": 10914.0,
+      "acum_si_ini0": 47538.74,
+      "fisico": null,
+      "estado": "HISTORICA"
+    },
+    {
+      "mes": "2026-07",
+      "cobros_efectivo": 22700.0,
+      "gastos_efectivo": 15906.0,
+      "pagos_activos_efectivo_periodo": 0.0,
+      "neto": 6794.0,
+      "acum_si_ini0": 54332.74,
+      "fisico": null,
+      "estado": "HISTORICA"
+    },
+    {
+      "mes": "2026-08",
+      "cobros_efectivo": 16862.0,
+      "gastos_efectivo": 8393.0,
+      "pagos_activos_efectivo_periodo": 0.0,
+      "neto": 8469.0,
+      "acum_si_ini0": 62801.74,
+      "fisico": null,
+      "estado": "HISTORICA"
+    },
+    {
+      "mes": "2026-09",
+      "cobros_efectivo": 15555.0,
+      "gastos_efectivo": 4988.0,
+      "pagos_activos_efectivo_periodo": 0.0,
+      "neto": 10567.0,
+      "acum_si_ini0": 73368.74,
+      "fisico": null,
+      "estado": "HISTORICA"
+    },
+    {
+      "mes": "2026-10",
+      "cobros_efectivo": 10175.0,
+      "gastos_efectivo": 4630.0,
+      "pagos_activos_efectivo_periodo": 0.0,
+      "neto": 5545.0,
+      "acum_si_ini0": 78913.74,
+      "fisico": 35638.0,
+      "estado": "HISTORICA_CON_FISICO"
+    }
+  ],
+  "totales_may_oct": {
+    "cobros": 144845.74,
+    "gastos": 65932.0,
+    "neto_si_ini0": 78913.74,
+    "fisico": 35638.0,
+    "diferencia_abierta": 43275.74
+  },
+  "nov_teorico_neto": 5795.0,
+  "dic_teorico_neto_parcial": 560.0,
+  "proyeccion_si_parte_de_fisico_31oct": {
+    "fin_nov_teorico": 41433.0,
+    "fin_dic_parcial": 41993.0,
+    "fisico_nov_dic": "PENDIENTE"
+  },
+  "no_se_inventan_asientos": true,
+  "salidas_no_tipificadas_hipotesis_no_comprobadas": [
+    "H1 depósitos caja→Klar",
+    "H2 retiros propietario",
+    "H3 traspasos/reservas",
+    "H4 errores método cobro",
+    "H5 gastos capturados con otro método"
+  ]
+}
+--- Reporte extendido previo DESCARGAR_CONCILIACION_EFECTIVO_31OCT.txt ---
+HIELITOS AHH!! V8
+21. CONCILIACION EFECTIVO + CONTINUACION
+2026-12-04 21:08 UTC
+
+NO PUBLICAR · NO WRITE SUPABASE · NO IMPORT r4
+klarInitial INTACTO · ajuste invent. NO aplicado
+Nov/Dic cortes fisicos: PENDIENTES (no bloquean)
+
+========================================
+21.1 PERIODOS
+========================================
+May-Oct: conciliacion historica efectivo
+Nov: concluido, sin corte fisico aun
+Dic: en curso
+Efectivo fisico 31-oct CONFIRMADO: $35,638.00
+(acumulado hasta oct; NO solo ventas oct;
+ NO incluye nov/dic)
+
+========================================
+21.2-21.4 FLUJO MAY→31-OCT (r4/app)
+========================================
+Inicio operaciones registradas app: 2026-05-01
+Saldo inicial caja: SIN EVIDENCIA en JSON/settings
+NO se asume cero como verdad contable.
+
+Cobros efectivo (fecha real payment): $144,845.74
+Gastos efectivo: $65,932.00
+Pagos activos efectivo en periodo app: $0.00
+  (los $132,993.94 en pagosActivos Efectivo
+   tienen fechas 2023-2025 → PRE-APP, excluidos)
+Otras entradas tipificadas V8: no identificadas
+Otras salidas tipificadas V8: no identificadas
+  (depositos caja→Klar / retiros dueno /
+   aportaciones no existen como tipos)
+
+Flujo neto may-oct: $78,913.74
+Saldo teorico 31-oct SI inicial=0: $78,913.74
+Saldo fisico confirmado 31-oct: $35,638.00
+Diferencia (teorico0 − fisico): $43,275.74
+
+Interpretacion:
+El teorico con inicial 0 EXCEDE el fisico.
+Hacen falta salidas de caja no tipificadas
+por ~$43,275.74 (hipotesis), O bien hay
+sobreconteo de cobros / subconteo de gastos.
+Saldo inicial implicito para cuadrar:
+  35638 − 78913.74 = −$43,275.74
+(residual negativo → NO es aportacion;
+ indica faltante de salidas o exceso de entradas)
+
+NO se crean ingresos/gastos ficticios.
+NO se registran $35,638 como venta/cobro/aportacion.
+NO se modifica saldo inicial para forzar.
+
+Causas posibles (HIPOTESIS, no comprobadas):
+H1 Depositos de efectivo a Klar/banco
+   no registrados como salida de caja
+H2 Retiros de propietarios
+H3 Traspasos / reservas fisicas no tipificados
+H4 Errores de clasificacion metodo cobro
+H5 Efectivo usado en gastos capturados con
+   otro metodo (Transferencia/Apartado Klar)
+
+Comprobadas:
+- Cobros/gastos efectivo segun payments[] y expenses
+- Donaciones sin cobro (respetado)
+- Credito no entra hasta cobro Efectivo
+- Sin doble conteo gasto↔pagoActivo en periodo
+
+========================================
+TABLA MENSUAL (teorico app)
+========================================
+mes|cobros|gastos|pagosAct|neto|acum_si_ini0|fisico|estado
+2026-05|in 59628.74|gastos 23004.0|activos 0|neto 36624.74|acum0 36624.74|fis None|HISTORICA
+2026-06|in 19925.0|gastos 9011.0|activos 0|neto 10914.0|acum0 47538.74|fis None|HISTORICA
+2026-07|in 22700.0|gastos 15906.0|activos 0|neto 6794.0|acum0 54332.74|fis None|HISTORICA
+2026-08|in 16862.0|gastos 8393.0|activos 0|neto 8469.0|acum0 62801.74|fis None|HISTORICA
+2026-09|in 15555.0|gastos 4988.0|activos 0|neto 10567.0|acum0 73368.74|fis None|HISTORICA
+2026-10|in 10175.0|gastos 4630.0|activos 0|neto 5545.0|acum0 78913.74|fis 35638.0|HISTORICA
+2026-11|in 10005.0|gastos 4210.0|activos 0|neto 5795.0|acum0 None|fis None|MES_CONCLUIDO_SIN_CORTE_FISICO
+2026-12|in 560.0|gastos 0|activos 0|neto 560.0|acum0 None|fis None|MES_EN_CURSO
+
+Nov teorico neto: $5,795.00 (sin fisico)
+Dic teorico neto parcial: $560.00 (sin fisico;
+  gastos dic $0 confirmado)
+
+Si se partiera del fisico 31-oct $35,638
+(solo proyeccion operativa, NO balance cerrado):
+  fin nov teorico: $41,433.00
+  fin dic parcial: $41,993.00
+Fisico nov/dic: PENDIENTE — no interpretar como 0.
+
+========================================
+21.6 REPORTE FINANCIERO — CORTES
+========================================
+Efectivo fisico confirmado 31-oct-2026: $35,638.00
+Efectivo teorico 31-oct (ini 0): $78,913.74
+Diferencia abierta: $43,275.74
+Saldos bancarios Klar (pots capturados previos):
+  Sanchez $50,808.05 | Cons $9,471
+  Nov PG $570.41 | Dic PG $1,100
+  Total 4 pots $61,949.46
+  (corte distinto al de caja; NO sumar como
+   un solo balance actual definitivo)
+Reservas / CxC / Inventario / Activos /
+Financiamientos / Utilidad: ver r4 y reportes
+previos; no mezclar fechas de corte.
+
+========================================
+SUPABASE LECTURA (AUTORIZADA, SOLO GET)
+========================================
+HTTP 200 · wrote=false
+row id=3 · created_at=2026-05-22
+__updatedAt remoto > JSON 4-dic
+  (20:50 UTC vs 13:05 UTC aprox)
+Counts identicos a JSON 4-dic:
+  sales 1478 · expenses 241 · movements 291
+Diff por ts sales/expenses/movements:
+  only_remote 0 · only_4dic 0 · changed 0
+klarInitial remoto: 88825.65
+SHA256 respuesta:
+cfd82e45ea5426374f7996852b8eefeea9b36f86378bc5ac3ed7a81038d58873
+Archivo: EFECTIVO_Y_CONTINUACION/
+  supabase_readonly_2026-12-04.json
+NO se escribio nada.
+
+========================================
+V8.1 / IDB / COLA / 5 DEVICES
+========================================
+Cola persistente candidata:
+  hielitos_V8_1_IDB_PENDINGQUEUE_CANDIDATO.html
+  SHA256 bf5200cae13f3b0b8a0f9f652ee9ea68bd5ea52383d1eba5b14c71d50a3aea4e
+  Guarda pending ops en IndexedDB
+  (PENDING_OPS_IDB_KEY); no depende de LS lleno.
+  Export emergencia sigue siendo red de seguridad.
+  Si IDB falla: no afirmar persistencia.
+
+5 dispositivos (simulacion merge):
+  5 gastos distintos: PASS (sobrevive replay stale)
+  5 edits mismo gasto: LWW → gana D5 PASS
+  Sin CAS: riesgo residual documentado
+
+Inventario S3 / r4 / Klar / Mendoza:
+  controles previos vigentes; sin aplicar ajuste.
+
+========================================
+LIMITACIONES EXPLICITAS
+========================================
+1) Sin PDF Klar → banco nov mov-a-mov incompleto
+2) Sin saldo inicial caja documentado
+3) Sin tipos V8 para deposito caja→banco
+4) Sin cortes fisicos nov/dic
+5) Diff efectivo $43,275.74 ABIERTA
+
+========================================
+NO SE VUELVE A PEDIR
+========================================
+$35,638 al 31-oct (ya confirmado)
+Dic gastos $0 / Stihl $372 / JSON 4-dic iPhone
+Devoluciones 430/666 / 8100 / 200 interna
+Conteo 317/86
+
+SIGUIENTE UTIL
+- Clasificar salidas de caja faltantes
+  con estados de cuenta / bitacora interna
+  (cuando existan), sin inventar asientos
+- PDF Klar para cerrar nov bancario
+- Continuar V8.1 aislado
+
+Archivos:
+EFECTIVO_Y_CONTINUACION/CONCILIACION_EFECTIVO_MAY_OCT.json
+EFECTIVO_Y_CONTINUACION/COMPARACION_SUPABASE_VS_RESPALDOS.json
+EFECTIVO_Y_CONTINUACION/PRUEBAS_5_DISPOSITIVOS.json
+DESCARGAR_CONCILIACION_EFECTIVO_31OCT.txt
+
+FIN
+
+==============================================================================
+9. INVENTARIO FÍSICO
+==============================================================================
+Controles confirmados (NO aplicados ajustes en producción):
+  Inventario físico confirmado: 317 cilindros y 86 cubos
+  Propuesta de ajuste (+690 / +143 u otras): NO autorizada / NO aplicada
+  Casos Marcial y Román: pendientes de confirmación (no alterados arbitrariamente)
+
+Estado:
+  IMPLEMENTADO: evidencia de validación SAFE_TEST de movimientos de inventario en UI
+  PROBADO: INVENTARIO_INTEGRAL_SAFE_TEST (ver sección 3)
+  PENDIENTE: autorización para aplicar cualquier ajuste físico/histórico en producción
+
+--- PROPUESTA AJUSTE (solo referencia; NO aplicada) extracto ---
+PROPUESTA — AJUSTE POR CONTEO FÍSICO DE INVENTARIO
+Hielitos AHH!! V8 — SOLO SIMULACIÓN
+Fecha propuesta: 4 dic 2026 (Atlantic/Canary)
+Base: simulación r4 (v8-sim-2026-12-04-r4)
+Estado: PROPUESTA — NO es JSON definitivo de importación
+klarInitial: SIN CAMBIOS ($88,825.65)
+Producción / GitHub / HTML / Supabase: NO modificados
+
+========================================
+1. MISMO CORTE — TEÓRICO vs FÍSICO
+========================================
+Corte del conteo físico (propietaria): 2026-12-04
+Corte del respaldo / simulación r4:
+  Última venta en datos: 2026-12-03
+  Último movimiento stock: 2026-12-03
+  Ventas posteriores a 2026-12-04 en sim: 0
+  Movimientos posteriores a 2026-12-04 en sim: 0
+
+Conclusión:
+  El teórico r4 y el conteo físico corresponden al mismo corte operativo
+  del 4-dic (no hay operaciones posteriores dentro del JSON actual).
+
+Si en el dispositivo canónico de producción existieran ventas o
+producciones capturadas DESPUÉS del respaldo del 4-dic y antes de
+aplicar el ajuste, esas operaciones deben sincronizarse / incorporarse
+ANTES del ajuste; de lo contrario el teórico local no coincidiría con
+el teórico r4 y el delta del ajuste cambiaría.
+
+Inventario teórico r4 (recalcStock V8 = movements.delta − sales.qty):
+  Cilindro: -373
+  Cubo: -57
+  Total: -430
+
+Inventario físico confirmado 4-dic:
+  Cilindro: 317
+  Cubo: 86
+  Total: 403
+
+Diferencia (físico − teórico) = ajuste requerido:
+  Cilindro: +690
+  Cubo: +143
+  Total: +833
+
+Esta diferencia PRE-ajuste se conserva documentada (no se borra historia).
+
+========================================
+2. MECANISMO PROPUESTO (funciones EXISTENTES V8)
+========================================
+V8 solo expone en UI dos tipos de movimiento de stock:
+  • Producción  → delta positivo
+  • Merma/Donación → delta negativo
+
+El motor de stock (recalcStockFor) suma `delta` de movements[] y resta
+`qty` de sales[]. No crea ingresos, gastos ni bancos.
+
+Propuesta (sin cambiar HTML):
+  Insertar DOS registros en movements[] vía el JSON de conciliación
+  (misma vía que el resto de la corrección histórica):
+
+  A) Cilindro
+     date: 2026-12-04
+     tipo: Cilindro
+     mov: "Ajuste inventario"   ← etiqueta distinta de Producción
+     qty: 690
+     delta: +690
+     ts FIJO: 1800000000001
+     comment: CONCILIACIÓN INVENTARIO FÍSICO 2026-12-04 | …
+     flags: _ajusteInventarioFisico=true
+            _conciliationKind=inventario_fisico
+            _idempotencyKey=inv-fisico-2026-12-04-cilindro-v1
+
+  B) Cubo
+     date: 2026-12-04
+     tipo: Cubo
+     mov: "Ajuste inventario"
+     qty: 143
+     delta: +143
+     ts FIJO: 1800000000002
+     comment: CONCILIACIÓN INVENTARIO FÍSICO 2026-12-04 | …
+     flags análogos (_idempotencyKey=...-cubo-v1)
+
+Por qué NO usar "Producción":
+  - El resumen avanzado cuenta bolsasProd = mov==="Producción".
+  - Usar Producción inflaría producción histórica.
+  - El placeholder de UI ya contempla "ajuste de inventario" en comentarios,
+    pero el selector no tiene tercer botón; el JSON puede llevar mov propio.
+  - normalize() conserva delta si ya viene informado.
+  - La lista de Stock muestra el texto de mov tal cual.
+
+Por qué NO crear gasto/compra de hielo:
+  - Las compras Ever/Leonela ya existen como expenses y NO entraron a stock.
+  - Un gasto nuevo generaría egreso bancario/Klar ficticio (prohibido).
+  - El ajuste es de CONTEO, no de compra.
+
+Por qué NO crear venta:
+  - No hubo entrega comercial; no debe mover CxC ni cobros.
+
+Advertencia UI:
+  Si alguien edita el movimiento con editMove(), V8 fuerza
+  Producción|Merma/Donación. No editar estos dos registros a mano;
+  corregir solo reimportando el JSON con los mismos ts fijos.
+
+========================================
+3. IDENTIFICACIÓN = CONCILIACIÓN FÍSICA
+========================================
+- mov = "Ajuste inventario" (no "Producción", no "Merma/Donación")
+- comment inicia con "CONCILIACIÓN INVENTARIO FÍSICO 2026-12-04"
+- flags _ajusteInventarioFisico / _conciliationKind
+- Documentado en settings._inventarioFisicoConciliacion (propuesta)
+- Cero sales[], cero expenses[], cero pagosActivos[], cero cambios Klar
+
+========================================
+4. HISTORIAL CONSERVADO
+========================================
+- Los 291 movements históricos quedan intactos.
+- Las ventas históricas quedan intactas.
+- La diferencia teórica previa (−373 / −57) queda en:
+    comment de cada ajuste
+    _theoBefore / _physCount
+    settings._inventarioFisicoConciliacion.theoretical_before
+    este documento
+
+========================================
+5. POST-CONTEO Y ANTI-DUPLICADO EN SYNC
+========================================
+Conservación posterior:
+  Una venta o producción con fecha/ts > 2026-12-04 se suma encima del
+  stock ya conciliado (mergeKeepHistory por ts).
+  Demo de simulación:
+    + venta 5 Cilindro el 5-dic → stock Cilindro 312
+    + producción 10 Cubo el 5-dic → stock Cubo 96
+
+Anti-duplicado:
+  1) ts FIJOS (1800000000001 / 1800000000002) → itemSig=String(ts)
+     mergeKeepHistory no crea segunda copia.
+  2) Reimportar el mismo JSON es idempotente por ts.
+  3) deduplicateMovementsIn: misma date|tipo|mov|qty|delta con ts
+     <60s se colapsa; los ts fijos además son idénticos en reimport.
+  4) NO generar estos ajustes con Date.now() en cada dispositivo
+     (eso sí duplicaría si >60s de diferencia).
+  5) Aplicar el JSON solo desde el dispositivo canónico, luego sync.
+
+========================================
+6. LO QUE VERÍA LA APP V8 DESPUÉS DEL AJUSTE
+========================================
+Pantalla Stock / KPIs de inventario (recalcStockFor):
+  Cubo: 86
+  Cilindro: 317
+  Total: 403
+
+Historial de movimientos (arriba del listado):
+  🧊 Ajuste inventario Cilindro · 2026-12-04 · 690 bolsas
+  🧊 Ajuste inventario Cubo · 2026-12-04 · 143 bolsas
+  (seguidos del historial previo de Producción / Merma)
+
+CxC / Klar / caja / gastos: SIN cambio por este ajuste.
+klarInitial: $88,825.65 (intacta)
+Klar calculado r4: $60,800.94 (sin cambio por inventario)
+
+Archivo ilustrativo (NO definitivo):
+  DESCARGAR_JSON_PROPUESTA_con_ajuste_inventario.json
+  (= 05b_SIM_PROPUESTA_con_ajuste_inventario_fisico.json)
+
+El candidato de importación r4 SIN ajuste de inventario permanece:
+  DESCARGAR_JSON_conciliado_SIMULACION_actualizado.json
+
+========================================
+7. KLAR / APARTADOS — REVISIÓN DE LÓGICA (sin tocar saldos)
+========================================
+Fórmula V8 vigente:
+  klarSaldo = klarInitial
+            + cobros SS (paid)
+            − gastos method Apartado Klar / Apartado Klar Sánchez
+            − pagosActivos con KLAR Sánchez
+
+Lo que SÍ descuenta Klar:
+  - 65 gastos "Apartado Klar" = $269,239.71 (incluye ~45 compras hielo Ever
+    por ~$133,405 y otros egresos reales).
+
+Lo que NO descuenta Klar (aunque el texto diga que salió de apartados/rendimientos):
+  - Gastos method "Transferencia" con leyendas de rendimientos/apartado, p.ej.:
+      2026-07-31 COMPLEMENTO LUZ… DE RENDIMIENTOS $2,601
+      2026-07-31 LUZ REMEDIOS… RENDIMIENTOS $330
+      2026-09-07 … se tomo del apartado de agosto $1,800
+    Estos reducen el bucket Transferencia / afectan Klar Activos vía lógica
+    de transferencias, NO gKlar.
+
+Riesgos de doble descuento / omisión (para cuando lleguen saldos reales):
+  A) Si un mismo egreso se capturó dos veces (Apartado Klar + Transferencia),
+     Klar y/o transferencia quedarían sobredescontados.
+  B) Si el dinero salió de Klar pero se registró solo como Transferencia
+     (casos de rendimientos arriba), el klarSaldo calculado queda ALTOrespecto
+     al banco Klar real.
+  C) V8 NO tiene catálogo de: transferencia interna, rendimiento, retiro,
+     aporte. Todo es Efectivo | Transferencia | Apartado Klar.
+  D) Compras de hielo como gasto NO crean entrada de inventario; el ajuste
+     físico propuesto NO debe registrarse otra vez como compra.
+
+Acción ahora: documentar. NO modificar klarInitial ni forzar saldo.
+Esperar saldos reales de: Klar, apartados, efectivo físico.
+
+========================================
+8. PENDIENTES VIGENTES (sin cerrar)
+========================================
+- Marcial 2026-10-22 ts 1792767346825: payments $120 vs paid $60 (flagueado)
+- Román 23-nov ts 1795484669818: cobro $500 con verificación pendiente
+- Autorización importación a producción
+- Saldos financieros reales (Klar / apartados / efectivo)
+
+========================================
+9. QUÉ SE NECESITA PARA EL JSON DEFINITIVO
+========================================
+1) Confirmación de esta propuesta de ajuste +690 / +143
+2) Saldos reales Klar, apartados y efectivo físico
+3) Resolución Marcial y Román 23-nov (o instrucción de diferirlos)
+4) Autorización explícita de importación
+
+Hasta entonces:
+  - r4 sigue siendo la base conciliada SIN ajuste de inventario
+  - este archivo es PROPUESTA
+  - 05b_* es solo ilustración de stock post-ajuste
+
+========================================
+10. RESUMEN NUMÉRICO
+========================================
+Teórico r4:     Cil -373 | Cub -57 | Tot -430
+Físico 4-dic:   Cil  317 | Cub  86 | Tot  403
+Ajuste:         Cil +690 | Cub +143| Tot +833
+Post-ajuste V8: Cil  317 | Cub  86 | Tot  403
+
+FIN PROPUESTA AJUSTE INVENTARIO FÍSICO
+
+--- VALIDACION AJUSTE (referencia) extracto ---
+VALIDACIÓN DE PROPUESTA — AJUSTE INVENTARIO FÍSICO V8
+Solo simulación | No JSON definitivo | No producción / GitHub / HTML / Supabase
+Base r4: v8-sim-2026-12-04-r4
+klarInitial: $88,825.65 INTACTO
+Conteo físico aceptado: Cil 317 | Cub 86 | Tot 403
+Ajuste conceptual: Cil +690 | Cub +143
+
+========================================
+1. COMPATIBILIDAD CON FUNCIONES REALES V8
+========================================
+Prueba con movements mov="Ajuste inventario" + delta explícito positivo.
+
+recalcStockFor
+  USA solo m.delta (no exige mov===Producción).
+  Resultado: Cubo 86 / Cilindro 317.
+  VEREDICTO: COMPATIBLE (si delta viene informado).
+
+normalize() (carga/import)
+  Línea: m.delta = +m.delta || (mov==="Producción" ? qty : -qty)
+  Con delta=690/143 (truthy): se conserva.
+  Riesgo: si delta se pierde o vale 0, caería a -qty (Merma).
+  VEREDICTO: COMPATIBLE con delta explícito obligatorio.
+
+Dashboard / stock mostrado
+  db.stock recalculado → 86 / 317.
+  VEREDICTO: COMPATIBLE.
+
+Historial de movimientos (stockList)
+  Renderiza `🧊 ${mov} ${tipo}` → muestra "Ajuste inventario".
+  Botones Editar/Eliminar presentes (ver punto 4).
+  VEREDICTO: COMPATIBLE en visualización.
+
+Reportes operativos (renderOperationalKPIs)
+  producidas = mov === "Producción" (igualdad exacta).
+  "Ajuste inventario" NO suma a bolsas producidas.
+  VEREDICTO: COMPATIBLE (no infla producción).
+
+Resumen avanzado (advSummaryRows)
+  bolsasProd = mov === "Producción".
+  VEREDICTO: COMPATIBLE (no infla).
+
+Excel avanzado de stock
+  Filas: exporta m.mov / m.qty / m.delta tal cual.
+  Color de fila: mov==="Producción" ? verde : rojo
+  → el ajuste saldría con fondo rojo aunque delta > 0.
+  El número de delta sí se colorea por signo (positivo=verde).
+  VEREDICTO: COMPATIBLE con matiz cosmético.
+
+Panel/client detail (aprox. L3095)
+  produced = /prod/i.test(mov)
+  merma    = !/prod/i.test(mov)  ← usa qty, no delta
+  → "Ajuste inventario" cae en cubeta "Merma / Donación"
+    y sumaría 690+143 en ese indicador de UI.
+  VEREDICTO: COMPATIBLE técnicamente, INCORRECTO semánticamente (UX).
+
+CSV (downloadCSV)
+  Exporta Stock | fecha | mov | tipo | qty | Delta…
+  VEREDICTO: COMPATIBLE.
+
+Reserva de bolsas
+  Operativa: vendidas × 1.5 (solo sales) → no cambia.
+  Donaciones: bagReposicionNeed $155.10 → no cambia.
+  VEREDICTO: COMPATIBLE / sin efecto.
+
+Import / export JSON
+  validateBackupData exige arrays; no valida enum de mov.
+  buildBackupSnapshot incluye movements completos.
+  VEREDICTO: COMPATIBLE.
+
+mergeKeepHistory / sync
+  itemSig(movement) = String(ts) si hay ts.
+  Con ts fijos únicos: no duplica; dispositivo stale no crea segundo.
+  deduplicateMovementsIn: misma date|tipo|mov|qty|delta + ts<60s colapsa.
+  VEREDICTO: COMPATIBLE con ts deterministas.
+
+========================================
+2. NO INCREMENTA PRODUCCIÓN / FINANCIERO
+========================================
+Con mov="Ajuste inventario":
+  Producción (KPI exacta): +0 (20504 → 20504)
+  Ventas / paid / debt: sin cambio
+  Gastos / expenses: sin cambio
+  klarInitial: sin cambio
+  klarSaldo calculado: sin cambio
+  Caja / bancos / pagosActivos: sin cambio
+  Compras: sin registros nuevos
+
+Único efecto: stock teórico → físico 403.
+
+========================================
+3. TIMESTAMPS — CORRECCIÓN
+========================================
+Rechazados:
+  1800000000001 → 2027-01-15T08:00:00.001Z (FUTURO)
+  1800000000002 → 2027-01-15T08:00:00.002Z (FUTURO)
+
+Nuevos ts deterministas (corte real 4-dic, posteriores al max datos):
+  Cilindro: 1796428790000 = 2026-12-04T23:59:50.000Z
+  Cubo:     1796428791000 = 2026-12-04T23:59:51.000Z
+
+Max ts actual en sim: 1796313563710 = 2026-12-03T15:59:23.710Z
+→ los nuevos quedan DESPUÉS del último movimiento real y EN la fecha del conteo.
+
+Idempotencia:
+  _idempotencyKey v2:
+    inv-fisico-2026-12-04-cilindro-v2
+    inv-fisico-2026-12-04-cubo-v2
+  Reimport / merge por String(ts) no duplica.
+
+========================================
+4. RIESGO editMove() — CRÍTICO
+========================================
+Código real:
+  mov = /prod/i.test(mov) ? "Producción" : "Merma/Donación"
+  delta = mov==="Producción" ? qty : -qty
+
+Si alguien pulsa Editar en "Ajuste inventario":
+  → se convierte en Merma/Donación
+  → delta pasa de +690 a -690
+  → stock Cilindro: 317 → -1,063 (rotura grave)
+
+deleteMove también eliminaría el puente al físico.
+
+Soluciones con V8 EXISTENTE (sin tocar HTML):
+
+S1 — Procedimental (frágil)
+  Prohibir Editar/Eliminar esos dos renglones.
+  Solo canónico importa JSON; sync al resto.
+  Comentario y flags advierten.
+  RIESGO: un toque en UI rompe stock.
+
+S2 — Usar mov="Producción" + identificación en comment/flags
+  editMove conserva delta positivo.
+  Stock seguro ante edición accidental.
+  COSTO: KPI bolsasProd / Excel producción / panel /prod/i
+          suben +833 el 4-dic (aunque el comment diga conciliación).
+  Semántica: deja de ser “no producción” en métricas.
+
+S3 — Cambio HTML (NO ejecutado; requiere autorización)
+  Informar primero, no implementar ahora:
+  a) Tercer tipo UI "Ajuste inventario", o
+  b) Guardas en editMove/deleteMove si _ajusteInventarioFisico, o
+  c) Excluir _ajusteInventarioFisico de bolsasProd y de cubeta merma.
+  Esto haría S1+etiquetado correctos y seguros.
+
+RECOMENDACIÓN DE MECANISMO:
+  Mientras no se autorice HTML → NO aprobar aún mov="Ajuste inventario"
+  como mecanismo definitivo por riesgo editMove.
+  Alternativas a decidir por propietaria:
+    (i) Autorizar mini-guarda HTML (S3) y entonces usar "Ajuste inventario".
+    (ii) Aceptar S2 (Producción etiquetada) solo en simulación/import,
+        documentando +833 en producción del 4-dic como conciliación.
+
+========================================
+5. MOVIMIENTOS ENTRE RESPALDO Y CONTEO
+========================================
+En sim/respaldo actuales:
+  Última venta: 2026-12-03
+  Último movement: 2026-12-03
+  Operaciones con date > 2026-12-04: 0
+
+El ajuste al corte 4-dic es coherente con los datos del archivo.
+Cualquier venta/producción REAL capturada en dispositivos después del
+respaldo y antes/después del conteo:
+  - Debe mergearse por ts (se conserva).
+  - Si es ANTERIOR al ajuste y no está en r4, el teórico canónico
+    cambia y el delta +690/+143 podría no aplicar tal cual.
+  - Procedimiento: sync canónico → reevaluar teórico → fijar delta
+    → importar ajuste con ts del 4-dic → sync.
+  Movimientos POSTARIORES al conteo (date/ts > ajuste) se conservan
+  y se aplican encima del stock ya conciliado.
+
+========================================
+6. MOVIMIENTOS FINANCIEROS PENDIENTES (sin reclasificar)
+========================================
+
+--- Registro 1 ---
+ts: 1785795787371
+date: 2026-07-31
+provider: COMPLEMENTO LUZ ALEJO TORRES TOME DE RENDIMIENTOS
+amount: $2,601.00
+method: Transferencia
+invoice: Sí
+__editedAt: 1785796034971
+comment: (vacío / no hay campo comment en el registro)
+
+Efectos en saldos V8 (estado actual):
+  klarSaldo: SIN efecto (no es Apartado Klar → no entra a gKlar)
+  gTransferencia: +$2,601 (reduce utilidad neta)
+  klarActivosSaldo: SIN efecto directo por este gasto
+    (klarActivos usa cobros Transferencia de ventas − pagos activos)
+  Efectivo / klarInitial: sin cambio
+Pendiente aclaración propietaria: ¿salió de rendimientos Klar?
+
+--- Registro 2 ---
+ts: 1785795808986
+date: 2026-07-31
+provider: LUZ REMEDIOS NEY LO TOMÉ DE RENDIMIENTOS
+amount: $330.00
+method: Transferencia
+invoice: Sí
+__editedAt: 1785796049722
+comment: (vacío)
+
+Efectos:
+  klarSaldo: SIN efecto
+  gTransferencia: +$330
+  klarActivosSaldo: SIN efecto directo
+  Efectivo / klarInitial: sin cambio
+Pendiente: ¿retiro de rendimientos Klar mal tipificado?
+
+--- Registro 3 ---
+ts: 1790289286277
+date: 2026-09-07
+provider: Pago electricista don Jose local remedios Ney se tomo del apartado de agosto
+amount: $1,800.00
+method: Transferencia
+invoice: No
+comment: (vacío)
+
+Efectos:
+  klarSaldo: SIN efecto
+  gTransferencia: +$1,800
+  klarActivosSaldo: SIN efecto directo
+  Efectivo / klarInitial: sin cambio
+Pendiente: ¿debió ser method Apartado Klar?
+
+Suma de los tres en gTransferencia: $4,731.00
+Si en realidad salieron de Klar y no se reclasifican, klarSaldo
+calculado ($60,800.94 r4) quedaría $4,731 más alto que el banco Klar.
+NO se reclasifican todavía.
+
+========================================
+7. klarInitial
+========================================
+Sin modificación: $88,825.65
+
+========================================
+8. ESPERA DE SALDOS REALES
+========================================
+Aún no generar JSON definitivo de importación.
+Pendiente que propietaria entregue:
+  - Saldo real Klar
+  - Apartados
+  - Efectivo físico
+  - Estados de cuenta (si aplica)
+
+========================================
+9. OTROS PENDIENTES VIGENTES
+========================================
+- Marcial ts 1792767346825 (payments $120 vs paid $60)
+- Román 23-nov ts 1795484669818 (cobro $500 verificación)
+- Parte 5 (import/sync/reversión) vigente; sin aplicar a producción
+
+========================================
+10. VEREDICTO DE LA VALIDACIÓN
+========================================
+Concepto del ajuste (+690 / +143 → stock 403): ACEPTADO.
+
+Mecanismo mov="Ajuste inventario":
+  ✔ Stock, import/export, merge/sync, CSV, no-finanzas
+  ✖ editMove puede destruir stock (crítico)
+  ✖ Cubeta UI "Merma" suma el ajuste
+  ~ Excel lo pinta como no-producción (cosmético)
+
+NO se aprueba aún el mecanismo final sin elegir:
+  (i) mini cambio HTML de protección, o
+  (ii) S2 Producción etiquetada asumiendo +833 en KPIs de producción.
+
+JSON definitivo de importación: NO generado.
+Artefactos de propuesta actualizados con ts v2 (4-dic 23:59:50/51Z):
+  DESCARGAR_propuesta_ajuste_inventario_fisico.json
+  DESCARGAR_JSON_PROPUESTA_con_ajuste_inventario.json
+  DESCARGAR_VALIDACION_AJUSTE_INVENTARIO_FISICO.txt
+
+FIN VALIDACIÓN
+
+==============================================================================
+10. PROCEDIMIENTO DE MIGRACIÓN Y REVERSIÓN
+==============================================================================
+Estado: PREPARADO / DOCUMENTADO. Ventana de migración: NO AUTORIZADA.
+PROCEDIMIENTO DEFINITIVO MIGRACIÓN — 3 TELÉFONOS + 2 COMPUTADORAS
+ESTADO: PREPARADO · VENTANA NO AUTORIZADA · NO EJECUTAR
+
+0. Precondiciones
+   - Baseline pq3 SHA bc3205a4… intacto
+   - Backend V8.1 CAS en destino autorizado (no dual-write)
+   - Todos los dispositivos listados y versionados >= 8.1.0
+
+1. Respaldos individuales (por dispositivo)
+   - Export JSON completo + foto de pendientes IndexedDB
+   - Guardar SHA256 de cada respaldo
+
+2. Recuperación de operaciones pendientes
+   - Drenar cola local hasta APPLIED/REPLAY_APPLIED
+   - Si offline: no cortar hasta vaciar o documentar op_ids pendientes
+
+3. Snapshot remoto de solo lectura
+   - GET Supabase/estado remoto; SHA; counts; klarInitial
+   - Comparar con respaldos; wrote=false
+
+4. Conciliación de movimientos posteriores al respaldo
+   - Diff por ts sales/expenses/movements
+   - Resolver solo_remoto / solo_local antes del corte
+
+5. Migración secuencial (un dispositivo a la vez)
+   - Dispositivo N: backup → drain → switch código V8.1 → validate
+   - No avanzar a N+1 si N falla checklist
+
+6. Bloqueo efectivo de versiones antiguas
+   - min_client_version=8.1.0 en RPC; rechazar V8
+   - Retirar URL/atajos V8 en dispositivos migrados
+
+7. Validación por dispositivo
+   - Checklist aceptación [L]+[B] en cada uno
+   - Verificar CxC/stock/klarInitial coherentes
+
+8. Reversión (código y datos) sin perder ops nuevas
+   - Revertir artefacto HTML/código al baseline conocido
+   - Reponer datos desde snapshot+cola de op_ids aplicadas en V8.1
+   - Prohibido: borrar op_log ni pendientes no drenadas
+
+NO-DUAL-WRITE obligatorio durante y después del corte.
+--- PARTE5 importación/sync/reversión (previo) ---
+PARTE 5 — IMPORTACIÓN, SINCRONIZACIÓN Y REVERSIÓN
+Hielitos AHH!! V8 — SIMULACIÓN r4 lista; PRODUCCIÓN NO MODIFICADA
+Versión: v8-sim-2026-12-04-r4
+content_sha256_16: 98b22b4288a1fd81
+SHA256 archivo sim: 0a349d9e07887ec5cd86c99fb301a46df71ae59a94b7f86614631e5090e12438
+
+========================================
+A. PREMISAS DE LA LÓGICA REAL V8
+========================================
+Archivo: hielitos.html (commit f7e6a56 / APP_VERSION v8)
+
+1) Importar respaldo (importBackupJson):
+   - Valida estructura (validateBackupData).
+   - Crea respaldo versionado local label=pre-import.
+   - Sustituye DB local via mergeBackupIntoDb (reemplazo de colecciones del archivo).
+   - persistLocal + queueCloudSync().
+
+2) Sincronizar (syncNow / upload-download):
+   - mergeKeepHistory(local, remote).
+   - Tombstones: __deletedRecords por colección; applyDeletedFilter elimina firmas.
+   - itemSig(sale) = String(ts) si existe.
+   - Ventas: mergeTwoSales según __editedAt; payments se unen.
+   - Otros: gana mayor __editedAt.
+   - Luego recalcStockFor.
+
+3) SAFE_TEST (?safeTest=1):
+   - Clave localStorage distinta: hielitos_ahh_db_v3_SAFE_TEST
+   - Respaldos versionados distintos: ..._versioned_backups_SAFE_TEST
+   - Bloquea escritura a Supabase (syncNow/upload no empujan).
+   - NO es sandbox de red del navegador.
+   - Abrir sin ?safeTest=1 usa la clave de PRODUCCIÓN.
+
+4) klarInitial:
+   - Constante KLAR_INITIAL_BALANCE = 88825.65
+   - settings.klarInitial del JSON debe conservarse (r4 lo deja intacto).
+
+========================================
+B. RESULTADO DE PRUEBAS (lógica V8 emulada sobre JSON r4)
+========================================
+Archivo: 11_pruebas_sync_aisladas_V8.json / DESCARGAR_pruebas_sync_aisladas.json
+all_pass: true
+
+1) tombstone_blocks_duplicate_from_stale_device — PASS
+   Dispositivo desactualizado reenvía folio duplicado anulado (ts 1778316647260):
+   con tombstone en __deletedRecords.sales NO resurge.
+
+2) without_tombstone_duplicate_returns — PASS
+   Sin tombstone, el duplicado SÍ regresa (demuestra riesgo).
+
+3) editedAt_keeps_part2_roman15 — PASS
+   Confirmación Román 15-nov (cobro 23-nov Efectivo) prevalece frente a copia stale del respaldo.
+
+4) preserves_post_cutoff_cloud_sales — PASS
+   Venta nueva post-corte (ts futuro) se conserva al mergear.
+
+5) idempotent_merge_same_db — PASS
+   Doble/triple mergeKeepHistory: mismo n de sales; CxC $13,945 estable.
+
+6) import_then_sync_keeps_post_and_tombs — PASS
+   Tras “importar” simulación y sync con remoto que trae venta post-corte:
+   se conservan venta nueva + tombstone demo Cliente Prueba.
+
+7) control_cxc_13015_930 — PASS
+
+8) klarInitial_unchanged — PASS ($88,825.65)
+
+9) part2_seven_in_json — PASS (7/7)
+
+10) roman23_pending_flag — PASS (cobro conservado + flag verificación)
+
+Tombstones sales en simulación: 73 (incluye 11 duplicados SS + demo + históricos previos del respaldo).
+
+========================================
+C. PROCEDIMIENTO DE IMPORTACIÓN (SOLO CON AUTORIZACIÓN)
+========================================
+ESTADO ACTUAL: NO IMPORTAR A PRODUCCIÓN todavía — esperar autorización explícita.
+
+Cuando se autorice:
+
+PASO 0 — Respaldo previo obligatorio
+  - En el dispositivo canónico (el que tiene la nube al día):
+    Datos → Descargar respaldo JSON.
+  - Guardar fuera del teléfono + verificar contra 00_respaldo_original si aplica.
+  - Conservar también 00_respaldo_original_protegido_2026-12-04.json y su SHA256.
+
+PASO 1 — Prueba aislada (obligatoria antes de producción)
+  - Abrir la app con ?safeTest=1
+  - Datos → Importar DESCARGAR_JSON_conciliado_SIMULACION_actualizado.json
+  - Verificar controles:
+      CxC SS $13,015
+      CxC reg $930
+      Total $13,945
+      Donaciones 94 / repo $155.10
+      Klar calculado $60,800.94
+      klarInitial $88,825.65
+      Folios pendientes SS 862–896 / 685 bolsas
+      Siete métodos Parte 2 correctos
+      Román 23-nov con marca de verificación pendiente
+  - Confirmar que safeTest NO escribió a Supabase.
+
+PASO 2 — Importación real (UN solo dispositivo canónico)
+  - Abrir app SIN safeTest (clave de producción).
+  - Importar el mismo JSON r4.
+  - La app crea automáticamente respaldo local label=pre-import.
+  - Pulsar «Sincronizar ahora» UNA vez.
+  - Esperar estado en línea / sync OK.
+
+PASO 3 — Segundo dispositivo / teléfono desactualizado
+  - Abrir app normal → Sincronizar ahora.
+  - Verificar: duplicados anulados NO reaparecen.
+  - Verificar: ventas hechas DESPUÉS del corte en la nube SIGUEN.
+  - Verificar: métodos Parte 2 no revierten a la versión stale.
+
+PASO 4 — Idempotencia
+  - Volver a sincronizar en canónico y secundario.
+  - Controles deben permanecer iguales (sin duplicar cobros ni tombstones).
+
+NO HACER
+  - No importar desde dos dispositivos a la vez.
+  - No borrar duplicados a mano sin tombstone.
+  - No cambiar klarInitial.
+  - No publicar JSON financiero en GitHub.
+  - No mezclar funciones V2.
+
+========================================
+D. CONSERVACIÓN DE MOVIMIENTOS POSTERIORES AL CORTE
+========================================
+Corte del respaldo base: 2026-12-04.
+mergeKeepHistory une por ts: cualquier sale/expense/movement con ts nuevo
+en el remoto se añade si no está tombstoned.
+Prueba 4 y 6 lo confirman.
+Operaciones capturadas en producción entre el corte y la importación
+NO se pierden al sincronizar después del import (si el canónico sync
+después de importar y el remoto las tenía, o si estaban solo en local
+del canónico al importar… Atención:
+
+  importBackupJson REEMPLAZA las colecciones locales por el archivo.
+  Por eso el dispositivo canónico debe:
+    a) sync ANTES del import (para traer lo último remoto al local), o
+    b) aceptar que el JSON r4 sea la verdad hasta el corte y que lo
+       posterior solo en OTRO dispositivo se recupere vía sync merge
+       DESPUÉS del import (recomendado: sync previo en canónico,
+       re-exportar si hubo altas post-corte, o merge manual).
+
+Recomendación fuerte:
+  1) Canónico: syncNow
+  2) Descargar respaldo fresco
+  3) Si hay altas post 4-dic, reinyectarlas al JSON r4 o confiar en que
+     otro dispositivo las suba y el merge post-import las reincorpore
+  4) Import r4 + syncNow
+
+========================================
+E. PROCEDIMIENTO DE REVERSIÓN
+========================================
+1) Tomar 00_respaldo_original_protegido_2026-12-04.json
+2) Verificar SHA256 en 00_ORIGINALES_SHA256.txt
+3) Preferible primero: ?safeTest=1 → importar original → verificar deuda/Klar pre-conciliación
+4) Producción: en canónico, importar original → syncNow
+5) Segundo dispositivo: syncNow; confirmar que vuelve el estado previo
+6) Alternativa: restaurar el respaldo local automático label=pre-import
+   creado al importar (lista Respaldos en la app)
+7) Si el merge remezcla restos conciliados: repetir import del original
+   desde el canónico y sync de nuevo
+
+La conciliación es reversible mientras existan el JSON original protegido
+y/o el pre-import versionado.
+
+========================================
+F. CHECKLIST FINAL PRE-AUTORIZACIÓN
+========================================
+[x] Parte 2 siete métodos en JSON
+[x] CxC histórica recalculada por pagos hasta as_of
+[x] Hueco $1,726 identificado y tipografías 2036 corregidas
+[x] Inventario −430 documentado; compras hielo como gasto listadas
+[x] klarInitial intacto; periodos SS/Apartado documentados
+[x] Román 23-nov conservado con verificación pendiente
+[x] Reserva bolsas $155.10 sin egreso ficticio
+[x] Artefactos r4 alineados + pruebas sync PASS
+[ ] Autorización explícita de la propietaria para importar a producción
+[ ] Conciliación bancaria del Klar $60,800.94
+[ ] Verificación humana del cobro Román 23-nov $500
+[ ] Revisión Marcial payments $120 vs paid $60
+
+========================================
+G. ARCHIVOS A USAR
+========================================
+Import candidato:
+  /opt/cursor/artifacts/DESCARGAR_JSON_conciliado_SIMULACION_actualizado.json
+  (= 05_hielitos_ahh_conciliado_SIMULACION_2026-12-04.json)
+
+Paquete / auditoría:
+  DESCARGAR_paquete_historico_idempotente_actualizado.json
+  DESCARGAR_Excel_Master_conciliado.xlsx
+  DESCARGAR_comparativo_mensual_mayo_diciembre.json
+  DESCARGAR_pruebas_sync_aisladas.json
+  DESCARGAR_RESUMEN_RESOLUCION_PARTE4.txt
+  DESCARGAR_PARTE5_importacion_sync_reversion.txt
+
+Respaldo original / reversión:
+  00_respaldo_original_protegido_2026-12-04.json
+  00_ORIGINALES_SHA256.txt
+
+FIN PARTE 5
+
+--- K_PROCEDIMIENTO_5_DISPOSITIVOS.md (versión kit) ---
+# Procedimiento concreto actualización 5 dispositivos (controlado)
+1. Congelar captura 5-10 min en todos los dispositivos.
+2. Dispositivo canónico: exportación emergencia + JSON + SHA.
+3. Instalar candidato SAFE_TEST en 1 dispositivo piloto (sin prod).
+4. Validar A-T piloto y CxC histórica.
+5. En cada uno de los 5 dispositivos:
+   - Respaldar JSON local + SHA.
+   - Abrir nueva versión.
+   - Verificar versión y chips Local/Nube/Respaldo.
+   - Ejecutar checklist rápido: venta contado, cobro parcial, gasto, export JSON.
+6. Reabrir todos y comprobar persistencia local.
+7. Sincronización escalonada (1→2→3→4→5), verificando no duplicados.
+8. Cierre del día: comparar tablero vs exportaciones (mismos criterios).
+9. Si falla: rollback al HTML sellado + restaurar JSON del dispositivo afectado.
+
+==============================================================================
+11. ERRORES, LIMITACIONES Y PRUEBAS PENDIENTES
+==============================================================================
+Errores de UI corregidos ANTES de congelar pq3 (contexto, ya cerrados en baseline):
+  - Fallos falsos por waitForFunction arity / setChoice hyphen → 24/24×3 PASS
+  - isoWeek / isoWeeksInYear recursion → corregido en candidato
+  - enqueuePendingOp await sin async → corregido
+  - Persist/reopen race → SAFE_TEST LS mirror
+
+Limitaciones vigentes:
+  1) Piloto HTML iPhone = almacenamiento local SAFE_TEST; sync CAS contra backend
+     aislado PostgreSQL NO está cableado al HTML del teléfono en esta entrega.
+  2) Diferencia abierta de efectivo $43,275.74 (teórico ini0 vs físico 31-oct)
+     sin asientos inventados.
+  3) Conteos físicos nov/dic pendientes (no bloquean lab V8.1).
+  4) RLS/políticas en Supabase producción solo documentadas, no aplicadas.
+  5) Publicación privada Cursor del piloto: no autorizada / no ejecutada.
+  6) Safari iOS puede limitar persistencia de file:// — alternativa PC personal documentada.
+
+Pruebas pendientes (humano / autorización):
+  - Ejecutar checklist [L] personalmente en iPhone con el HTML descargado
+  - Confirmaciones financieras listadas en sección 12
+  - Backend piloto accesible desde iPhone (si se autoriza publicación privada o LAN)
+  - Pruebas [P] offline→reconexión end-to-end con backend aislado expuesto de forma segura
+
+--- PENDIENTES CONFIRMACIÓN ---
+PENDIENTES QUE REQUIEREN EXCLUSIVAMENTE TU CONFIRMACIÓN
+(No bloquean pruebas técnicas V8.1 ni piloto SAFE_TEST)
+
+[ ] Confirmar definitiva Mendoza = Controlab $1,080 (alta confianza ya documentada)
+[ ] Clasificar concepto Klar genérico Transferencia $180 (06-nov)
+[ ] Clasificar Transferencia interbancaria $60 (14-nov)
+[ ] Clasificar 'pago' $120 (21-nov)
+[ ] Confirmar naturaleza exacta Barradas Refrigeración $1,728 (23-nov)
+[ ] Confirmar vínculo (o no) Serv Ferretero $666 (22-nov) vs devolución aceite
+[ ] Retiro Noviembre $20 (30-nov) — identificar destino
+[ ] Cruce Contador sep/oct $500+$500 con registro V8 si existe fuera de expenses tipificados
+[ ] Resolver casos Marcial y Román (pendientes; no arbitrario)
+[ ] Conteo físico efectivo noviembre
+[ ] Conteo físico efectivo diciembre
+[ ] Autorizar (cuando proceda): publicación privada piloto / migración / ajuste inventario — AÚN NO
+
+YA NO SE VUELVE A PEDIR: físico 31-oct $35638 | Dic gastos $0 | Stihl $372 | devoluciones 430/666 | 8100 | 200 TRF | 317/86 | controles CxC/Klar
+
+==============================================================================
+12. DECISIONES QUE REQUIEREN AUTORIZACIÓN DE LA PROPIETARIA
+==============================================================================
+Aún NO autorizadas (no ejecutar):
+  [ ] Publicar / hospedar piloto de forma privada en Cursor (alternativa a Safari local)
+  [ ] Autorizar lectura adicional Supabase si se requiere más allá de GET previos
+  [ ] Autorizar migración IndexedDB / corte a V8.1 en los 5 dispositivos
+  [ ] Autorizar bloqueo efectivo de clientes V8 en producción
+  [ ] Autorizar aplicar ajuste de inventario físico
+  [ ] Autorizar importación r4 / correcciones históricas en producción
+  [ ] Autorizar reclasificar TRF 4731 (o no)
+  [ ] Autorizar poda legacy tras export
+  [ ] Cerrar Klar “definitivo” contable (análisis ya hecho; cierre formal pendiente)
+  [ ] Resolver Marcial / Román con confirmación explícita
+
+Ya autorizadas SOLO para lab aislado (no prod):
+  [x] IndexedDB primario V8.1 (lab)
+  [x] CAS/RPC op_id + payload_hash + expected_version + tombstones (lab)
+  [x] Dequeue solo tras APPLIED/REPLAY_APPLIED (lab)
+  [x] No-dual-write como política de diseño
+  [x] Conservar baseline pq3 intacto
+
+--- Histórico REV_J / V81_I (contexto) ---
+HIELITOS AHH!! V8.1
+J. PENDIENTES CONFIRMACION PROPIETARIA
+2026-12-04 20:59 UTC
+
+[ ] Hora efectiva exacta del conteo fisico
+[ ] PDF Klar noviembre oficial
+[ ] 16 depositos Sanchez individuales
+[ ] Saldos: Fondo Rendimientos, cuenta
+    principal, efectivo fisico
+[ ] Confirmar Mendoza = Controlab $1080
+[ ] Autorizar lectura Supabase
+[ ] Autorizar prueba LAN privada iPhone
+[ ] Autorizar publicar V8.1
+[ ] Autorizar migracion IndexedDB
+[ ] Autorizar poda legacy tras export
+[ ] Autorizar aplicar ajuste +690/+143
+[ ] Autorizar reclasificar TRF 4731 (o no)
+[ ] Resolver Marcial / Roman (no arbitrario)
+[ ] Cerrar Klar cuando base+PDF OK
+
+YA CONFIRMADO
+Dic $0 gastos | Stihl valvula $372
+JSON 4-dic desde iPhone activo
+Devoluciones 430/666 | 8100 reserva
+200 TRF interna | conteo 317/86
+Controles r4 CxC/donaciones/ventas/cobros
+
+HIELITOS AHH!! V8.1
+I. DECISIONES QUE REQUIEREN
+AUTORIZACION DE LA PROPIETARIA
+2026-12-04 20:54 UTC
+
+[ ] 1. Publicar / desplegar HTML V8.1
+[ ] 2. Migrar a IndexedDB (si se aprueba)
+[ ] 3. Lectura Supabase solo-lectura
+[ ] 4. Cualquier cambio schema/RPC Supabase
+[ ] 5. Aplicar ajuste inventario +690/+143
+[ ] 6. Confirmar Mendoza = Controlab $1080
+[ ] 7. Reclasificar TRF $4,731 (si aplica)
+[ ] 8. Liberar/podar autobackup legacy
+      (solo tras exportarlo)
+[ ] 9. Importar cualquier JSON conciliado
+[ ] 10. Resolver Marcial / Roman
+[ ] 11. Cerrar conciliación Klar
+[ ] 12. Proporcionar PDF estado cuenta
+      + saldos fondo/cuenta/efectivo
+
+YA CONFIRMADO (no repreguntar)
+- Dic gastos $0 correcto
+- Stihl valvula $372 Apartado Klar
+- JSON 4-dic desde iPhone activo
+- Devoluciones $430 $666
+- $8100 reserva bolsas
+- $200 TRF interna
+- Conteos fisicos 317/86
+- Controles r4 CxC/donaciones
+
+==============================================================================
+13. CONFIRMACIÓN: PRODUCCIÓN PERMANECE INTACTA
+==============================================================================
+CONFIRMADO en la última ejecución reportada:
+  - No se publicó V8.1 a producción
+  - No se hizo merge/corte de migración
+  - No se modificó Supabase real (ni SQL de escritura)
+  - No se importó r4 a producción
+  - No se eliminaron respaldos reales
+  - No se aplicaron ajustes de inventario en producción
+  - No se modificó V2
+  - No hubo dual-write V8/V8.1
+  - klarInitial no alterado
+  - Controles CxC / efectivo 31-oct / pots Klar 4-dic / inventario 317/86 conservados como controles
+  - Baseline pq3 SHA bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9 intacto
+  - Harness CAS usó SQLite local y PostgreSQL 16 efímero (testing.postgresql), destruido al terminar
+
+==============================================================================
+14. MATRIZ IMPLEMENTADO / PROBADO / SIMULADO / PENDIENTE
+==============================================================================
+
+IMPLEMENTADO
+  - Candidato V8.1 IDB pq3 + preop_r1 (mismo SHA)
+  - Piloto SAFE_TEST HTML + ZIP + guía + checklist
+  - Harness CAS SQLite + PostgreSQL
+  - Documentación auth/permisos (sin aplicar en prod)
+  - Tablas conciliación Klar nov, efectivo may–oct, trazabilidad $1786, CxC histórica
+  - Procedimiento migración/reversión 5 dispositivos (texto)
+
+PROBADO
+  - UI funcionales: 24/24 × 3 corridas (final1/2/3) sobre baseline
+  - Inventario integral SAFE_TEST (ver JSON sección 3)
+  - CAS/RPC SQLite aislado: 16/16 PASS
+  - CAS/RPC PostgreSQL aislado: 19/19 PASS
+      T0 seed, T1-T3 concurrencia, T4 overpay, T5 mismatch retry,
+      T6 response lost, T7 op_id race, T8 payload mismatch, T9 stale,
+      T10 tombstone, T11 close mid-op, T12 cola, T13 5 devices,
+      T14 offline reconnect, T15 unauthorized, T16 V8 blocked,
+      T17 direct write blocked, T18 atomicity
+
+SIMULADO
+  - Cola local persistente (archivo) en tests T12/T14
+  - Pérdida de respuesta post-apply (simulate_drop_response)
+  - Políticas RLS/REVOKE en rol de lab (no en Supabase prod)
+  - Merge 5 dispositivos en evidencia previa de fase funcional
+
+PENDIENTE
+  - Prueba personal iPhone del propietario (checklist [L])
+  - Confirmaciones financieras (Mendoza, genéricos Klar, Marcial/Román, conteos nov/dic)
+  - Autorización migración / publicación / ajuste inventario / import r4
+  - Cableado del piloto iPhone a backend CAS aislado de forma segura (sin túnel público)
+
+==============================================================================
+15. FIN DEL REPORTE CONSOLIDADO
+==============================================================================
+Archivo: HIELITOS_V8_1_REPORTE_CONSOLIDADO.txt (UTF-8)
+Solo consolidación de evidencia existente. Sin nuevas correcciones.

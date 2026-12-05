@@ -1,0 +1,116 @@
+{
+  "version": "v8.3-operativo-estable",
+  "PASS": 12,
+  "FAIL": 0,
+  "rows": [
+    {
+      "id": "HIST-TOGGLE-VISIBLE",
+      "status": "PASS",
+      "layout": {
+        "hasToggle": true,
+        "toggleText": "Historial de ventas ▸ (contraído)",
+        "hasSaleList": true,
+        "bodyCollapsed": true,
+        "barHidden": false,
+        "phase2Banner": true,
+        "order": 4
+      }
+    },
+    {
+      "id": "HIST-COLLAPSED-DEFAULT",
+      "status": "PASS",
+      "layout": {
+        "hasToggle": true,
+        "toggleText": "Historial de ventas ▸ (contraído)",
+        "hasSaleList": true,
+        "bodyCollapsed": true,
+        "barHidden": false,
+        "phase2Banner": true,
+        "order": 4
+      }
+    },
+    {
+      "id": "SS-PHASE2-DISABLED",
+      "status": "PASS",
+      "layout": {
+        "hasToggle": true,
+        "toggleText": "Historial de ventas ▸ (contraído)",
+        "hasSaleList": true,
+        "bodyCollapsed": true,
+        "barHidden": false,
+        "phase2Banner": true,
+        "order": 4
+      }
+    },
+    {
+      "id": "ORDER-FORM-SS-HIST",
+      "status": "PASS",
+      "layout": {
+        "hasToggle": true,
+        "toggleText": "Historial de ventas ▸ (contraído)",
+        "hasSaleList": true,
+        "bodyCollapsed": true,
+        "barHidden": false,
+        "phase2Banner": true,
+        "order": 4
+      }
+    },
+    {
+      "id": "HIST-OPENS",
+      "status": "PASS",
+      "opened": true
+    },
+    {
+      "id": "SALE-IN-HIST",
+      "status": "PASS",
+      "found": {
+        "n": 5,
+        "found": true,
+        "text": "🚚 Cliente Ops Proof📅 2026-12-05 · Cubo · 2 bolsas · Total $60 · Cobrado $60 · Debe $0📝 PagadoEditarEliminar"
+      }
+    },
+    {
+      "id": "SALE-EFECTIVO-PAID",
+      "status": "PASS",
+      "pay": {
+        "debt": 0,
+        "paid": 60,
+        "total": 60,
+        "pay": "Efectivo"
+      }
+    },
+    {
+      "id": "PERSIST-REOPEN",
+      "status": "PASS",
+      "persisted": true
+    },
+    {
+      "id": "HISTORICO-BTN",
+      "status": "PASS",
+      "hasHistBtn": true
+    },
+    {
+      "id": "HISTORICO-CXC",
+      "status": "PASS",
+      "cxc": {
+        "n": 1482,
+        "ss": 13015,
+        "reg": 930,
+        "pg": 0,
+        "total": 13945
+      }
+    },
+    {
+      "id": "HISTORICO-LIST-RENDER",
+      "status": "PASS",
+      "histN": 1482
+    },
+    {
+      "id": "ISO-SAFE",
+      "status": "PASS",
+      "iso": true
+    }
+  ],
+  "device": "playwright-chromium (NO iPhone físico)",
+  "production_unchanged": true
+}

@@ -1,0 +1,54 @@
+{
+  "version": "v8.3-operativo-estable",
+  "phase": 1,
+  "excel_auto": "DISABLED_PHASE2",
+  "PASS": 5,
+  "FAIL": 0,
+  "rows": [
+    {
+      "id": "ISO-CLOUD",
+      "status": "PASS",
+      "iso": {
+        "blocked": true,
+        "fetchBody": {
+          "error": "blocked_by_v83_isolation"
+        },
+        "phase2": true
+      }
+    },
+    {
+      "id": "PHASE2-FLAG-OFF",
+      "status": "PASS",
+      "iso": {
+        "blocked": true,
+        "fetchBody": {
+          "error": "blocked_by_v83_isolation"
+        },
+        "phase2": true
+      }
+    },
+    {
+      "id": "SS-PHASE2-BANNER",
+      "status": "PASS",
+      "card": {
+        "text": "Conciliación Súper SánchezFase 2 — pendienteLa importación automática de Excel está deshabilitada en esta versión operativa para no retrasar el uso diario ni alterar datos reales.La conciliación histórica r4 ya realizada se recupera por separado (Datos → historial / simulación SAFE_TEST).",
+        "hasFile": false
+      }
+    },
+    {
+      "id": "SS-NO-ACTIVE-FILE",
+      "status": "PASS",
+      "card": {
+        "text": "Conciliación Súper SánchezFase 2 — pendienteLa importación automática de Excel está deshabilitada en esta versión operativa para no retrasar el uso diario ni alterar datos reales.La conciliación histórica r4 ya realizada se recupera por separado (Datos → historial / simulación SAFE_TEST).",
+        "hasFile": false
+      }
+    },
+    {
+      "id": "SS-APPLY-BLOCKED",
+      "status": "PASS",
+      "applyBlocked": true
+    }
+  ],
+  "production_unchanged": true,
+  "note": "Importador Excel completo queda para Fase 2; no bloquea operación diaria."
+}

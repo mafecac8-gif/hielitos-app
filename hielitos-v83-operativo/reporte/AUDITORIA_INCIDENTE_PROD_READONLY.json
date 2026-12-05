@@ -1,0 +1,118 @@
+{
+  "mode": "READ_ONLY",
+  "writes": false,
+  "sql_modifying": false,
+  "audited_at": "2026-12-05T04:29:54.250Z",
+  "incident_hypothesis": "V8.3 R1 SAFE_TEST was false / prod keys present → auto-sync wrote candidate changes into live Supabase; later reload merged older cloud state back into local.",
+  "findings": [
+    {
+      "level": "info",
+      "msg": "Credentials present in published HTML",
+      "hasUrl": true,
+      "hasKey": true,
+      "table": "hielitos_data",
+      "keyKind": "publishable"
+    },
+    {
+      "level": "info",
+      "msg": "GET status",
+      "status": 200
+    }
+  ],
+  "collections": {
+    "sales": {
+      "name": "sales",
+      "n": 1478,
+      "withTs": 1478,
+      "editedOrFlagged": 518,
+      "minTs": "2026-05-09T08:47:11.928Z",
+      "maxTs": "2026-12-03T15:59:23.710Z"
+    },
+    "expenses": {
+      "name": "expenses",
+      "n": 241,
+      "withTs": 241,
+      "editedOrFlagged": 28,
+      "minTs": "2026-05-09T08:56:31.501Z",
+      "maxTs": "2026-12-02T01:09:33.502Z"
+    },
+    "movements": {
+      "name": "movements",
+      "n": 291,
+      "withTs": 291,
+      "editedOrFlagged": 22,
+      "minTs": "2026-05-09T08:41:02.512Z",
+      "maxTs": "2026-12-03T15:51:17.116Z"
+    },
+    "maintenance": {
+      "name": "maintenance",
+      "n": 90,
+      "withTs": 90,
+      "editedOrFlagged": 3,
+      "minTs": "2026-05-12T13:15:49.088Z",
+      "maxTs": "2026-12-03T20:33:06.092Z"
+    },
+    "activos": {
+      "name": "activos",
+      "n": 19,
+      "withTs": 0,
+      "editedOrFlagged": 0,
+      "minTs": null,
+      "maxTs": null
+    },
+    "pagosActivos": {
+      "name": "pagosActivos",
+      "n": 17,
+      "withTs": 17,
+      "editedOrFlagged": 0,
+      "minTs": "1970-01-01T00:00:00.001Z",
+      "maxTs": "1970-01-01T00:00:00.003Z"
+    },
+    "stock": {
+      "Cubo": -55,
+      "Cilindro": -229
+    },
+    "deleted": {
+      "sales": 63,
+      "checks": 0,
+      "activos": 0,
+      "expenses": 6,
+      "movements": 10,
+      "maintenance": 4,
+      "pagosActivos": 0
+    },
+    "updatedAt": 1796444783451
+  },
+  "suspicious": [
+    {
+      "type": "test_client",
+      "client": "Cliente Prueba Cobro"
+    }
+  ],
+  "backups_local_refs": [
+    {
+      "path": "/workspace/conciliation_work",
+      "exists": true
+    },
+    {
+      "path": "/opt/cursor/artifacts/V8_1_FUNCIONAL",
+      "exists": true
+    },
+    {
+      "path": "/workspace/hielitos-v83-operativo/reporte",
+      "exists": true
+    }
+  ],
+  "recommendation": "Do not restore or delete automatically. Confirm suspicious rows with owner before any write.",
+  "go_blocker": true,
+  "protected_copy": true,
+  "suspicious_total": 1,
+  "snapshot_path": "/opt/cursor/artifacts/V8_3_OPERATIVO/PROD_SNAPSHOT_READONLY.json",
+  "isolation_fix_in_r2": {
+    "SAFE_TEST_forced": true,
+    "credentials_scrubbed_in_candidate_and_pilot": true,
+    "fetch_guard_supabase": true,
+    "cloud_fns_nooped": true
+  },
+  "conclusion": "Read-only snapshot captured. Suspicious rows listed for owner confirmation. NO writes performed. R2 isolation prevents recurrence from pilot."
+}

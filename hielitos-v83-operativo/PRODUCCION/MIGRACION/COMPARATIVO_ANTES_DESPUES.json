@@ -1,0 +1,172 @@
+{
+  "prepared_at": "2026-12-05T05:06:26.671Z",
+  "writes_executed": false,
+  "migration_executed": false,
+  "before": {
+    "label": "PRODUCCION_ACTUAL",
+    "sales": 1478,
+    "expenses": 241,
+    "movements": 291,
+    "stock": {
+      "Cubo": -55,
+      "Cilindro": -229
+    },
+    "cxc": {
+      "ss": 32143,
+      "reg": 3290,
+      "pg": 0,
+      "total": 35433,
+      "ssBags": 1687,
+      "ssInvoices": 78,
+      "regDetail": {
+        "Sra. Clara": 30,
+        "Tía Vicky": 30,
+        "Jimmy": 30,
+        "Toby": 40,
+        "Parroquia (mamá)": 2100,
+        "Tío Javier": 60,
+        "T javier": 90,
+        "Jasón": 60,
+        "Pepé Vidal": 30,
+        "Cesar": 500,
+        "Chuleta": 120,
+        "Cliente Prueba Cobro": 200
+      }
+    },
+    "donationBagsApprox": 57,
+    "deleted": {
+      "sales": 63,
+      "checks": 0,
+      "activos": 0,
+      "expenses": 6,
+      "movements": 10,
+      "maintenance": 4,
+      "pagosActivos": 0
+    },
+    "updatedAt": 1796446780990
+  },
+  "after_r4_base": {
+    "label": "R4_SIMULACION_4DIC_DONACIONES",
+    "sales": 1482,
+    "expenses": 241,
+    "movements": 291,
+    "stock": {
+      "Cubo": -57,
+      "Cilindro": -373
+    },
+    "cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "pg": 0,
+      "total": 13945,
+      "ssBags": 685,
+      "ssInvoices": 35,
+      "regDetail": {
+        "Jimmy": 30,
+        "Toby": 40,
+        "Tío Javier": 60,
+        "T javier": 90,
+        "Jasón": 60,
+        "Pepé Vidal": 30,
+        "Cesar": 500,
+        "Chuleta": 120
+      }
+    },
+    "donationBagsApprox": 94,
+    "deleted": {
+      "sales": 73,
+      "expenses": 6,
+      "movements": 9,
+      "maintenance": 4,
+      "checks": 0,
+      "activos": 0,
+      "pagosActivos": 0
+    },
+    "updatedAt": 1796399210260
+  },
+  "after_proposed": {
+    "label": "PROPUESTA_MIGRACION_R4",
+    "sales": 1482,
+    "expenses": 241,
+    "movements": 291,
+    "stock": {
+      "Cubo": -57,
+      "Cilindro": -373
+    },
+    "cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "pg": 0,
+      "total": 13945,
+      "ssBags": 685,
+      "ssInvoices": 35,
+      "regDetail": {
+        "Jimmy": 30,
+        "Toby": 40,
+        "Tío Javier": 60,
+        "T javier": 90,
+        "Jasón": 60,
+        "Pepé Vidal": 30,
+        "Cesar": 500,
+        "Chuleta": 120
+      }
+    },
+    "donationBagsApprox": 94,
+    "deleted": {
+      "sales": 73,
+      "expenses": 6,
+      "movements": 9,
+      "maintenance": 4,
+      "checks": 0,
+      "activos": 0,
+      "pagosActivos": 0
+    },
+    "updatedAt": 1796399210260
+  },
+  "deltas": {
+    "sales": 4,
+    "expenses": 0,
+    "movements": 0,
+    "cxc_total": -21488,
+    "cxc_ss": -19128,
+    "cxc_reg": -2360
+  },
+  "post_cut_ops_in_prod_count": 0,
+  "post_cut_ops_sample": [],
+  "suspicious": [
+    {
+      "type": "test_client",
+      "client": "Cliente Prueba Cobro"
+    }
+  ],
+  "references": {
+    "source": "05_hielitos_ahh_conciliado_SIMULACION_2026-12-04_donaciones.json",
+    "package": "07_paquete_historico_idempotente_2026-12-04_donaciones.json",
+    "prepared_at": "2026-12-05T05:06:26.670Z",
+    "writes_executed": false,
+    "note": "Base conciliada r4+donaciones. Incorporar movimientos legítimos posteriores al corte antes de importar a prod.",
+    "reference_cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "total": 13945,
+      "ssInvoices": 35,
+      "ssBags": 685
+    },
+    "reference_klar_apartados": {
+      "ss": 50808.05,
+      "conservadores": 9471,
+      "noviembre": 570.41,
+      "diciembre": 1100,
+      "suma4": 61949.46
+    },
+    "reference_cash_31oct": 35638,
+    "reference_inventory_physical": {
+      "Cilindro": 317,
+      "Cubo": 86,
+      "total": 403
+    },
+    "reference_donations_bags": 94
+  },
+  "recommendation": "No se detectaron ops con fecha > 2026-12-04 en el snapshot leído; confirmar dispositivos locales pendientes.",
+  "awaiting_owner_confirmation": true
+}

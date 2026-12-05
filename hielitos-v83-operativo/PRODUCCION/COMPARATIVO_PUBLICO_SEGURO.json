@@ -1,0 +1,73 @@
+{
+  "prepared_at": "2026-12-05T05:09:57.275Z",
+  "before_prod_cxc": {
+    "ss": 32143,
+    "reg": 3290,
+    "pg": 0,
+    "total": 35433,
+    "ssBags": 1687,
+    "ssInvoices": 78,
+    "regDetail": {
+      "Sra. Clara": 30,
+      "Tía Vicky": 30,
+      "Jimmy": 30,
+      "Toby": 40,
+      "Parroquia (mamá)": 2100,
+      "Tío Javier": 60,
+      "T javier": 90,
+      "Jasón": 60,
+      "Pepé Vidal": 30,
+      "Cesar": 500,
+      "Chuleta": 120,
+      "Cliente Prueba Cobro": 200
+    }
+  },
+  "after_merged_cxc": {
+    "ss": 13015,
+    "reg": 930,
+    "pg": 0,
+    "total": 13945,
+    "ssBags": 685,
+    "ssInvoices": 35,
+    "regDetail": {
+      "Jimmy": 30,
+      "Toby": 40,
+      "Tío Javier": 60,
+      "T javier": 90,
+      "Jasón": 60,
+      "Pepé Vidal": 30,
+      "Cesar": 500,
+      "Chuleta": 120
+    }
+  },
+  "delta_cxc_total": -21488,
+  "added_counts": {
+    "sales": 0,
+    "expenses": 0,
+    "movements": 0
+  },
+  "references": {
+    "cxc_r4_cut": {
+      "ss": 13015,
+      "reg": 930,
+      "total": 13945
+    },
+    "klar_4": {
+      "ss": 50808.05,
+      "cons": 9471,
+      "nov": 570.41,
+      "dic": 1100,
+      "sum": 61949.46
+    },
+    "cash_31oct": 35638,
+    "inv_physical": {
+      "Cilindro": 317,
+      "Cubo": 86,
+      "total": 403
+    },
+    "donations_bags": 94
+  },
+  "sync_isolated": "see SYNC_AISLADO_RESULT.json",
+  "writes_executed": false,
+  "awaiting_final_confirmation": true
+}

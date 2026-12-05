@@ -71,7 +71,51 @@ def inline_exceljs(html: str, vendor: Path) -> str:
     return html.replace("</head>", f'<script id="v83-exceljs-inline">\n{js}\n</script>\n</head>', 1)
 
 
+def scrub_embedded_business_data(html: str) -> str:
+    """Do not ship real ledgers inside gh-pages HTML; data comes from Supabase + import."""
+    m = re.search(r"const RECOVERY_BACKUP=", html)
+    if m:
+        start = m.start()
+        i = html.find("{", start)
+        depth = 0
+        j = i
+        end = len(html)
+        while j < len(html):
+            if html[j] == "{":
+                depth += 1
+            elif html[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    end = j + 1
+                    if end < len(html) and html[end] == ";":
+                        end += 1
+                    break
+            j += 1
+        empty = 'const RECOVERY_BACKUP={"debts":[],"sales":[],"expenses":[],"movements":[],"maintenance":[],"checks":{},"activos":[],"pagosActivos":[],"stock":{"Cubo":0,"Cilindro":0},"settings":{},"__updatedAt":0};'
+        html = html[:start] + empty + html[end:]
+    m = re.search(r"const ACTIVOS_MASTER\s*=\s*\[", html)
+    if m:
+        i = html.find("[", m.start())
+        depth = 0
+        j = i
+        end = len(html)
+        while j < len(html):
+            if html[j] == "[":
+                depth += 1
+            elif html[j] == "]":
+                depth -= 1
+                if depth == 0:
+                    end = j + 1
+                    if end < len(html) and html[end] == ";":
+                        end += 1
+                    break
+            j += 1
+        html = html[: m.start()] + "const ACTIVOS_MASTER=[];" + html[end:]
+    return html
+
+
 def wire_production(html: str, url: str, key: str, table: str) -> str:
+    html = scrub_embedded_business_data(html)
     # Force SAFE_TEST off by default; keep optional ?safeTest=1 for emergency local sandbox
     html = re.sub(
         r"const SAFE_TEST_MODE=\(function\(\)\{.*?\}\)\(\);",

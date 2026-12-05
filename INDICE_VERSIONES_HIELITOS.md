@@ -1,13 +1,10 @@
-# HIELITOS AHH!! — Índice
+# HIELITOS AHH!!
 
-## Producción (preparada — pendiente confirmación de despliegue)
+## Producción (lista — pendiente confirmación final GO)
 
-| Campo | Valor |
-|---|---|
-| **Versión** | `v8.3-operativo-r2-prod` |
-| **Archivo** | `hielitos.html` / `hielitos-v83-operativo/PRODUCCION/hielitos.html` |
-| **Enlace previsto** | https://mafecac8-gif.github.io/hielitos-app/hielitos.html |
-| **PR** | #4 · rama `cursor/v83-operativo-publicado-4af0` |
-| **Escrituras prod** | **NO ejecutadas** — esperando confirmación |
-
-Piloto aislado: `hielitos-v83-piloto/` (SAFE_TEST) — no usar para operar.
+- Versión: `v8.3-operativo-r2-prod`
+- Archivo: `hielitos.html`
+- Enlace: https://mafecac8-gif.github.io/hielitos-app/hielitos.html
+- PR: #4
+- JSON financiero: **no** en repo público (solo artifacts privados del agente)
+- Escrituras Supabase / merge a main: **pendientes de confirmación final**

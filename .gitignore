@@ -1,0 +1,9 @@
+
+# Datos financieros reales — nunca en repo público / gh-pages
+**/HISTORICO_R4_SIMULACION.json
+**/JSON_CONCILIADO*.json
+**/JSON_MIGRACION*.json
+**/RESPALDO_PRODUCCION*.json
+hielitos-v83-operativo/PRODUCCION/MIGRACION/JSON_CONCILIADO_DEFINITIVO_PROPUESTO.json
+hielitos-v83-piloto/datos/
+conciliation_work/out/

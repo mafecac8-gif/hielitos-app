@@ -1,0 +1,9 @@
+{
+  "version": "v8.3-operativo-r1",
+  "mode": "SAFE_TEST",
+  "published_look": true,
+  "visual_redesign": "SUSPENDED",
+  "pilot_index_sha256": "38bcefccf9bc9a53cc802001553ff818a6201e3cd725164e228cb45118887065",
+  "built_at": "2026-12-05T03:52:17.974285+00:00",
+  "production_unchanged": true
+}

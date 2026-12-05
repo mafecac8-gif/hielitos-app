@@ -1,0 +1,91 @@
+{
+  "version": "v8.3-operativo-r1",
+  "PASS": 8,
+  "FAIL": 0,
+  "rows": [
+    {
+      "id": "UI-NAV",
+      "status": "PASS",
+      "tabs": [
+        "tab-inicio",
+        "tab-stock",
+        "tab-ventas",
+        "tab-gastos",
+        "tab-mant",
+        "tab-check",
+        "tab-activos",
+        "tab-clientes",
+        "tab-datos"
+      ]
+    },
+    {
+      "id": "UI-COLOR",
+      "status": "PASS",
+      "azul": "#003882"
+    },
+    {
+      "id": "PAY-TR",
+      "status": "PASS",
+      "pay": [
+        "Transferencia"
+      ]
+    },
+    {
+      "id": "PAY-DEBE",
+      "status": "PASS",
+      "pay": [
+        "Debe"
+      ]
+    },
+    {
+      "id": "PAY-PARCIAL",
+      "status": "PASS",
+      "pay": [
+        "Parcial"
+      ]
+    },
+    {
+      "id": "STOCK-COMPRA",
+      "status": "PASS",
+      "buy": {
+        "active": [
+          "Compra hielo"
+        ],
+        "panel": "block"
+      }
+    },
+    {
+      "id": "COMPRA-NOT-PROD",
+      "status": "PASS",
+      "mov": {
+        "compra": {
+          "id": "buy_mx9vmcul_6sou59",
+          "opId": "buy_mx9vmcul_6sou59",
+          "date": "2026-12-05",
+          "tipo": "Cubo",
+          "mov": "Compra hielo",
+          "qty": 10,
+          "delta": 10,
+          "comment": "",
+          "ts": 1796442733965,
+          "provider": "Ever",
+          "unitCost": 16,
+          "totalCost": 160,
+          "packOrigin": "provider",
+          "ownPacks": 0,
+          "provPacks": 10,
+          "packCost": 0,
+          "linkedExpenseId": "buy_mx9vmcul_6sou59_exp",
+          "account": "Efectivo",
+          "payMethod": "Efectivo",
+          "ref": ""
+        },
+        "asProd": null
+      }
+    },
+    {
+      "id": "SCRUB",
+      "status": "PASS"
+    }
+  ]
+}

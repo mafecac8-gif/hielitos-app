@@ -1,0 +1,16 @@
+{
+  "version": "v8.3-operativo-r1",
+  "strategy": "published UI preserved; functional patches from V8.1/V8.2; visual redesign suspended",
+  "published_url": "https://mafecac8-gif.github.io/hielitos-app/hielitos.html",
+  "pq3_sha": "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9",
+  "candidate_sha": "f563556b66c3b1b037272ccd7b296e7b41414073402248af009f53c2659c9566",
+  "pilot_index_sha": "bafbd1da7f15272a66d876f23341ff091cbcc71e75d2eba6b9c1d6737a7015f4",
+  "enhancements_sha": "62c967820836673b713796fb8bcbadd86280adeb2a0357cfa32b0940cbcd396d",
+  "ops_patch_sha": "72c17e8469b147c2528c208ac610c184f656e7a5cb4f3f193b1350a0e9d9ed42",
+  "built_at": "2026-12-05T03:51:49.754689+00:00",
+  "production_unchanged": true,
+  "supabase_prod_writes": false,
+  "migration_executed": false,
+  "r4_imported": false,
+  "visual_redesign": "SUSPENDED"
+}

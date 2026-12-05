@@ -1,0 +1,3 @@
+HIELITOS AHH!! V8.3 OPERATIVO — PILOTO SAFE_TEST
+Misma apariencia que la app publicada. Mejoras funcionales + IndexedDB.
+Sin producción / sin Supabase productivo.

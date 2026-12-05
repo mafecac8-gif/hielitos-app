@@ -193,27 +193,25 @@
   }
 
   /* Corte bancario autorizado 2026-12-04 — independiente del mes del EERR.
-     Se reinyecta en settings porque mergeKeepHistory no fusiona settings. */
+     Folios 890/891 NO pagados: sin proyección post-corte. */
   var BANK_CUT_R2={
     asOf:'2026-12-04',
     pots:{sanchez_facturas:50808.05, conservadores:9471, noviembre:570.41, diciembre:1100, total:61949.46},
-    postCutPending:{
-      date:'2026-12-05', total:627, status:'identified_not_bank_verified',
-      items:[{folio:890,amount:380},{folio:891,amount:247}],
-      projected_if_credited:{sanchez_facturas:51435.05, conservadores:9471, noviembre:570.41, diciembre:1100, total:62576.46}
-    }
+    postCutPending:null,
+    note:'Corte bancario confirmado'
   };
-  var CASH_PHYS_R2={asOf:'2026-10-31', amount:35638, note:'Efectivo físico de referencia; no es efectivo actual de diciembre'};
+  var CASH_PHYS_R2={asOf:'2026-10-31', amount:35638, note:'Efectivo físico de referencia; no es efectivo actual'};
 
   function ensureBankCutInDb(){
     try{
       if(!window.db) return null;
       db.settings=db.settings||{};
       var missing=!db.settings.bankCut || !db.settings.bankCut.pots;
+      var hadProj=!!(db.settings.bankCut && db.settings.bankCut.postCutPending);
       db.settings.bankCut=BANK_CUT_R2;
       db.settings.cashPhysicalCut=CASH_PHYS_R2;
       db.settings.klarDisplayMode='bank_cut_dated';
-      if(missing){
+      if(missing || hadProj){
         try{ if(typeof persistLocal==='function') persistLocal(); else if(typeof save==='function') save(); }catch(_){}
         try{ if(typeof queueCloudSync==='function') queueCloudSync(); }catch(_){}
       }
@@ -221,49 +219,50 @@
     }catch(_){ return BANK_CUT_R2; }
   }
 
-  /** Klar: saldo bancario por corte fechado (independiente del mes del EERR) */
+  /** Klar: 4 apartados + total + fecha de corte (sin proyección $627) */
   function applyKlarBankCutDisplay(){
     try{
       var cut=ensureBankCutInDb()||BANK_CUT_R2;
       var pots=cut.pots||{};
-      var pend=cut.postCutPending||{};
-      var elS=document.getElementById('rKlarSaldo');
-      var elA=document.getElementById('rKlarActivosSaldo');
-      if(elS){
-        elS.textContent=moneyLocal(pots.sanchez_facturas||0);
-        elS.title='Corte bancario Sánchez Facturas al '+(cut.asOf||'')+' · no usa klarInitial+mes';
-      }
-      if(elA){
-        elA.textContent=moneyLocal(pots.conservadores||0);
-        elA.title='Corte bancario Conservadores al '+(cut.asOf||'')+' · distinto del fondo teórico de activos';
-      }
-      try{
-        var labS=elS && elS.parentElement && elS.parentElement.querySelector('span');
-        if(labS) labS.textContent='Klar Sánchez (corte '+((cut.asOf||'').slice(5)||'')+')';
-        var labA=elA && elA.parentElement && elA.parentElement.querySelector('span');
-        if(labA) labA.textContent='Klar Conservadores (corte)';
-      }catch(_){}
-      var box=document.getElementById('v83BankCutNote');
-      if(!box){
-        var host=document.getElementById('rKlarSaldo');
-        host=host && host.closest('.kpis, .grid, .card, main');
-        if(host){
-          box=document.createElement('div');
-          box.id='v83BankCutNote';
-          box.style.cssText='grid-column:1/-1;margin:8px 0 4px;padding:10px 12px;background:#f0f7ff;border:1px solid #cfe0f5;border-radius:12px;font-size:12px;line-height:1.45;color:#17324d';
-          host.appendChild(box);
+      var host=document.getElementById('v83KlarPots') || document.getElementById('rKlarSaldo');
+      host=host && (document.getElementById('v83KlarPots') || (host.closest('[style*="border-left"]') || host.parentElement));
+      var block=document.getElementById('v83KlarPots');
+      if(!block){
+        var section=document.getElementById('rKlarSaldo');
+        section=section && section.closest('[style*="border-left"]');
+        if(section){
+          var grid=section.querySelector('[style*="grid"]') || section;
+          block=document.createElement('div');
+          block.id='v83KlarPots';
+          block.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%';
+          /* hide legacy 3 KPIs */
+          Array.prototype.slice.call(grid.querySelectorAll('.kpi')).forEach(function(k){ k.style.display='none'; });
+          grid.appendChild(block);
         }
       }
-      if(box){
-        var proj=pend.projected_if_credited||{};
-        box.innerHTML='<b>Corte bancario '+escHtmlSafe(cut.asOf||'')+'</b>: Sánchez '+moneyLocal(pots.sanchez_facturas)+
-          ' · Conservadores '+moneyLocal(pots.conservadores)+
-          ' · Nov '+moneyLocal(pots.noviembre)+
-          ' · Dic '+moneyLocal(pots.diciembre)+
-          ' · Total '+moneyLocal(pots.total)+
-          (pend.total?('<br><span style="color:#68788c">Cobros post-corte identificados $'+pend.total+' (folios 890/891, '+escHtmlSafe(pend.date||'')+') — <b>no</b> presentados como saldo bancario verificado. Proyección si se acreditan: Sánchez '+moneyLocal(proj.sanchez_facturas)+' · Total '+moneyLocal(proj.total)+'.</span>'):'')+
-          ('<br><span style="color:#68788c">Efectivo físico ref. '+escHtmlSafe(CASH_PHYS_R2.asOf)+': '+moneyLocal(CASH_PHYS_R2.amount)+' (no es efectivo actual de diciembre).</span>');
+      if(block){
+        block.innerHTML=
+          '<div class="kpi" style="border-top-color:var(--azul)"><span>Sánchez Facturas</span><b id="rKlarPotSanchez">'+moneyLocal(pots.sanchez_facturas)+'</b></div>'+
+          '<div class="kpi" style="border-top-color:var(--azul)"><span>Conservadores</span><b id="rKlarPotCons">'+moneyLocal(pots.conservadores)+'</b></div>'+
+          '<div class="kpi" style="border-top-color:var(--azul)"><span>Noviembre</span><b id="rKlarPotNov">'+moneyLocal(pots.noviembre)+'</b></div>'+
+          '<div class="kpi" style="border-top-color:var(--azul)"><span>Diciembre</span><b id="rKlarPotDic">'+moneyLocal(pots.diciembre)+'</b></div>'+
+          '<div class="kpi" style="border-top-color:var(--azul);grid-column:1/-1"><span>Total Klar (corte '+escHtmlSafe(cut.asOf||'')+')</span><b id="rKlarPotTotal">'+moneyLocal(pots.total)+'</b></div>';
       }
+      var box=document.getElementById('v83BankCutNote');
+      if(!box && block){
+        box=document.createElement('div');
+        box.id='v83BankCutNote';
+        box.style.cssText='grid-column:1/-1;margin:4px 0 0;padding:8px 10px;background:#f0f7ff;border:1px solid #cfe0f5;border-radius:10px;font-size:11px;line-height:1.4;color:#17324d';
+        (block.parentElement||block).appendChild(box);
+      }
+      if(box){
+        box.innerHTML='Último corte bancario confirmado: <b>'+escHtmlSafe(cut.asOf||'')+'</b>. Independiente del mes del estado de resultados.'+
+          '<br><span style="color:#68788c">Efectivo físico ref. '+escHtmlSafe(CASH_PHYS_R2.asOf)+': '+moneyLocal(CASH_PHYS_R2.amount)+' (no es saldo actual).</span>';
+      }
+      /* keep legacy ids populated for any other code */
+      var elS=document.getElementById('rKlarSaldo'); if(elS) elS.textContent=moneyLocal(pots.sanchez_facturas||0);
+      var elA=document.getElementById('rKlarActivosSaldo'); if(elA) elA.textContent=moneyLocal(pots.conservadores||0);
+      var elI=document.getElementById('rKlarIngresos'); if(elI) elI.textContent=moneyLocal(0);
     }catch(_){}
   }
 
@@ -389,10 +388,109 @@
     }catch(_){}
   }
 
+  function isPubClient(c){
+    return /p[uú]blico|mostrador|general|walk.?in/i.test(String(c||''));
+  }
+  function isSsClientHF(c){
+    try{ return typeof isSuperSanchezClient==='function' ? isSuperSanchezClient(c) : /super\s*sanchez|^ss(\s|-|#|\d|$)/i.test(String(c||'')); }
+    catch(_){ return /super\s*sanchez|^ss/i.test(String(c||'')); }
+  }
+  function isDonSaleHF(s){
+    try{ return typeof isDonationSale==='function' ? isDonationSale(s) : !!(s&&(s.status==='Donación'||s.pay==='Donación')); }
+    catch(_){ return false; }
+  }
+
+  /** Ventas por fecha de venta + cobros por fecha de pago (corrige mezcla EERR). */
+  function computeVentasCobros(periodSales, allSales){
+    var vSs=0,vReg=0,vPub=0,vTot=0;
+    (periodSales||[]).forEach(function(s){
+      if(isDonSaleHF(s)) return;
+      var tot=+s.total||0;
+      vTot+=tot;
+      if(isSsClientHF(s.client)) vSs+=tot;
+      else if(isPubClient(s.client)) vPub+=tot;
+      else vReg+=tot;
+    });
+    var cEf=0,cTrReg=0,cTrSs=0;
+    (allSales||[]).forEach(function(s){
+      if(isDonSaleHF(s)) return;
+      var pays=Array.isArray(s.payments)&&s.payments.length?s.payments:null;
+      if(pays){
+        pays.forEach(function(p){
+          if(typeof inPeriod==='function' ? !inPeriod(p.date) : true) return;
+          var a=+p.amount||0;
+          var meth=String(p.method||'');
+          if(/efectivo/i.test(meth)) cEf+=a;
+          else if(isSsClientHF(s.client)) cTrSs+=a;
+          else cTrReg+=a;
+        });
+      } else if((+s.paid||0)>0){
+        var pd=s.lastPayDate||s.date;
+        if(typeof inPeriod==='function' && !inPeriod(pd)) return;
+        var a2=+s.paid||0;
+        if(/efectivo/i.test(String(s.pay||''))) cEf+=a2;
+        else if(isSsClientHF(s.client)) cTrSs+=a2;
+        else if(/transf/i.test(String(s.pay||''))) cTrReg+=a2;
+      }
+    });
+    return {
+      ventasSs:vSs, ventasReg:vReg, ventasPub:vPub, ventasBrutas:vTot,
+      cobrosEfectivo:cEf, cobrosTrReg:cTrReg, cobrosTrSs:cTrSs,
+      cobrosTotal:cEf+cTrReg+cTrSs
+    };
+  }
+
+  function ensureEerrPanels(){
+    var ingresosTitle=null;
+    document.querySelectorAll('div').forEach(function(d){
+      if((d.textContent||'').trim()==='💵 Ingresos' && d.children.length===0) ingresosTitle=d;
+    });
+    var host=document.getElementById('rVentas');
+    host=host && host.closest('[style*="border-left"]');
+    if(!host) return;
+    if(ingresosTitle) ingresosTitle.textContent='Ventas y cobros del periodo';
+    var legacy=host.querySelector('.kpi-grid-3');
+    if(legacy) legacy.style.display='none';
+    var panel=document.getElementById('v83EerrSplit');
+    if(!panel){
+      panel=document.createElement('div');
+      panel.id='v83EerrSplit';
+      host.appendChild(panel);
+    }
+    return panel;
+  }
+
+  function applyEerrVentasCobrosDisplay(m){
+    try{
+      var panel=ensureEerrPanels();
+      if(!panel || !m) return;
+      panel.innerHTML=
+        '<div style="font-size:10px;font-weight:900;color:var(--ok);text-transform:uppercase;margin:0 0 6px">Ventas del mes (fecha de venta)</div>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'+
+        '<div class="kpi" style="border-top-color:var(--ok)"><span>Súper Sánchez</span><b id="rVentaSs">'+moneyLocal(m.ventasSs)+'</b></div>'+
+        '<div class="kpi" style="border-top-color:var(--ok)"><span>Clientes regulares</span><b id="rVentaReg">'+moneyLocal(m.ventasReg)+'</b></div>'+
+        '<div class="kpi" style="border-top-color:var(--ok)"><span>Público general</span><b id="rVentaPub">'+moneyLocal(m.ventasPub)+'</b></div>'+
+        '<div class="kpi" style="border-top-color:var(--ok)"><span>Total ventas</span><b id="rVentaTot">'+moneyLocal(m.ventasBrutas)+'</b></div>'+
+        '</div>'+
+        '<div style="font-size:10px;font-weight:900;color:var(--azul);text-transform:uppercase;margin:0 0 6px">Cobros recibidos (fecha de pago)</div>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+        '<div class="kpi" style="border-top-color:var(--azul)"><span>Efectivo</span><b id="rCobroEf">'+moneyLocal(m.cobrosEfectivo)+'</b></div>'+
+        '<div class="kpi" style="border-top-color:var(--azul)"><span>Transf. regulares</span><b id="rCobroTrReg">'+moneyLocal(m.cobrosTrReg)+'</b></div>'+
+        '<div class="kpi" style="border-top-color:var(--azul)"><span>Transf. Súper Sánchez</span><b id="rCobroTrSs">'+moneyLocal(m.cobrosTrSs)+'</b></div>'+
+        '<div class="kpi" style="border-top-color:var(--azul)"><span>Total cobrado</span><b id="rCobroTot">'+moneyLocal(m.cobrosTotal)+'</b></div>'+
+        '</div>';
+      /* legacy ids: show ventas total / cobros for any code reading them */
+      var rV=document.getElementById('rVentas'); if(rV) rV.textContent=moneyLocal(m.ventasBrutas);
+      var rE=document.getElementById('rVEfectivo'); if(rE) rE.textContent=moneyLocal(m.cobrosEfectivo);
+      var rT=document.getElementById('rVTransferencia'); if(rT) rT.textContent=moneyLocal(m.cobrosTrReg);
+      var rU=document.getElementById('rUtil'); if(rU && m.utilidadNeta!=null) rU.textContent=moneyLocal(m.utilidadNeta);
+    }catch(_){}
+  }
+
   function wrapCalcCfoMetrics(){
     if(typeof calcCfoMetrics!=='function' || calcCfoMetrics.__v83Bank) return;
     var _c=calcCfoMetrics;
-    window.calcCfoMetrics=function(){
+    window.calcCfoMetrics=function(sales, expenses, dbRef, pagosPeriodo){
       var m=_c.apply(this, arguments);
       try{
         var cut=ensureBankCutInDb()||BANK_CUT_R2;
@@ -402,6 +500,16 @@
           m.bankCutAsOf=cut.asOf;
           m.bankCutPots=cut.pots;
         }
+        var all=(dbRef&&dbRef.sales)||(window.db&&db.sales)||[];
+        var split=computeVentasCobros(sales||[], all);
+        Object.assign(m, split);
+        /* Estado de resultados: utilidad sobre VENTAS del periodo, no sobre cobros mezclados */
+        m.ventasTotal=split.ventasBrutas;
+        m.klarIngresos=split.cobrosTrSs; /* cobros SS del periodo (fecha pago), no “ventas Klar” */
+        m.vEfectivo=split.cobrosEfectivo;
+        m.vTransferencia=split.cobrosTrReg;
+        m.utilidadNeta=split.ventasBrutas - (+m.gEfectivo||0) - (+m.gTransferencia||0) - (+m.gKlar||0);
+        m.__eerrFixed=true;
       }catch(_){}
       return m;
     };
@@ -413,7 +521,15 @@
     var _r=render;
     window.render=function(){
       var out=_r.apply(this, arguments);
-      try{ applyKlarBankCutDisplay(); syncMantExpenseCosts(); }catch(_){}
+      try{
+        var salesD=(window.db&&db.sales||[]).filter(function(s){ return typeof inPeriod==='function'?inPeriod(s.date):true; });
+        var expD=(window.db&&db.expenses||[]).filter(function(e){ return typeof inPeriod==='function'?inPeriod(e.date):true; });
+        var pagosD=(window.db&&db.pagosActivos||[]).filter(function(p){ return typeof inPeriod==='function'?inPeriod(p.fecha):true; });
+        var m=typeof calcCfoMetrics==='function'?calcCfoMetrics(salesD,expD,db,pagosD):null;
+        applyEerrVentasCobrosDisplay(m);
+        applyKlarBankCutDisplay();
+        syncMantExpenseCosts();
+      }catch(_){}
       return out;
     };
     window.render.__v83Klar=true;

@@ -1,0 +1,24 @@
+{
+  "diagnosed_at": "2026-12-05T06:07:00Z",
+  "zone": "Atlantic/Canary",
+  "cause": {
+    "summary": "Las etiquetas decían 'Ventas' pero calcCfoMetrics sumaba cobrado (paid) filtrado por fecha de venta, y metía cobros SS (klarIngresos) dentro de 'Ventas total'.",
+    "nov_r4_ventas_fecha_venta": 41137,
+    "nov_ui_antes_ventas_total": 30358,
+    "nov_diferencia_10779": "Deuda pendiente sobre ventas de noviembre (41137 - 30358 = 10779). No faltaban ventas en la base.",
+    "nov_ui_ef_10515_tr_2040": "Cobros de clientes NO-SS atribuidos a ventas con fecha en noviembre (no cobros por fecha de pago).",
+    "nov_gap_17803": "klarIngresos = paid de ventas SS con fecha en noviembre (17803). 10515+2040+17803=30358.",
+    "fix": "Separar VENTAS (fecha venta: SS/reg/público/total) y COBROS (fecha pago: ef/tr reg/tr SS/total). Utilidad = ventas brutas − gastos del periodo."
+  },
+  "may_dic_ventas_fecha_venta": {
+    "2026-05": 97572.74,
+    "2026-06": 56103,
+    "2026-07": 67510,
+    "2026-08": 79332,
+    "2026-09": 64453,
+    "2026-10": 41391,
+    "2026-11": 41137,
+    "2026-12": 3516
+  },
+  "historical_records_modified_for_eerr": false
+}

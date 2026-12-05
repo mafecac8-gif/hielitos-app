@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-05T06:07:40.724Z",
+  "action": "revert_ss_cobros_890_891",
+  "backup": {
+    "path": "/opt/cursor/artifacts/RESPALDO_PRE_REVERT_890_891_1796450861475.json",
+    "sha256": "8a580c5dd96e46b922b390a015e19e05ca4dc94e61a71a62a404a0c0a59bc6b1",
+    "bytes": 1003092
+  },
+  "before": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 12388,
+      "reg": 930,
+      "pub": 0,
+      "total": 13318
+    },
+    "hasAdj": true,
+    "hasTorrey": true
+  },
+  "reverted": [
+    {
+      "folio": "890",
+      "ok": true,
+      "before": {
+        "paid": 380,
+        "debt": 0,
+        "status": "Pagado",
+        "pay": "Transferencia",
+        "lastPayDate": "2026-12-05",
+        "payments": [
+          {
+            "ts": 1796443234877,
+            "date": "2026-12-05",
+            "note": "cobro",
+            "amount": 380,
+            "method": "Transferencia"
+          }
+        ],
+        "total": 380,
+        "qty": 20,
+        "price": 19,
+        "date": "2026-12-01",
+        "client": "SS Nacajuca 1"
+      },
+      "after": {
+        "paid": 0,
+        "debt": 380,
+        "status": "Debe",
+        "pay": "Debe",
+        "comment": "Folio 890",
+        "total": 380,
+        "qty": 20,
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "folio": "891",
+      "ok": true,
+      "before": {
+        "paid": 247,
+        "debt": 0,
+        "status": "Pagado",
+        "pay": "Transferencia",
+        "lastPayDate": "2026-12-05",
+        "payments": [
+          {
+            "ts": 1796443241449,
+            "date": "2026-12-05",
+            "note": "cobro",
+            "amount": 247,
+            "method": "Transferencia"
+          }
+        ],
+        "total": 247,
+        "qty": 13,
+        "price": 19,
+        "date": "2026-12-01",
+        "client": "SS Nacajuca 3"
+      },
+      "after": {
+        "paid": 0,
+        "debt": 247,
+        "status": "Debe",
+        "pay": "Debe",
+        "comment": "Folio 891",
+        "total": 247,
+        "qty": 13,
+        "date": "2026-12-01"
+      }
+    }
+  ],
+  "patchStatus": 200,
+  "verify": {
+    "stock": {
+      "Cubo": 86,
+      "Cilindro": 317
+    },
+    "cxc": {
+      "ss": 13015,
+      "reg": 930,
+      "pub": 0,
+      "total": 13945
+    },
+    "folio890": {
+      "paid": 0,
+      "debt": 380,
+      "status": "Debe",
+      "pay": "Debe",
+      "total": 380,
+      "qty": 20,
+      "date": "2026-12-01"
+    },
+    "folio891": {
+      "paid": 0,
+      "debt": 247,
+      "status": "Debe",
+      "pay": "Debe",
+      "total": 247,
+      "qty": 13,
+      "date": "2026-12-01"
+    },
+    "bankCut": {
+      "total": 61949.46,
+      "diciembre": 1100,
+      "noviembre": 570.41,
+      "conservadores": 9471,
+      "sanchez_facturas": 50808.05
+    },
+    "postCutPending": null,
+    "klarInitial": 88825.65,
+    "hasAdj": true,
+    "hasTorrey": true
+  }
+}

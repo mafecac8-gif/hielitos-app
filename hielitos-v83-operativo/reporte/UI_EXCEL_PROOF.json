@@ -1,0 +1,77 @@
+{
+  "version": "v8.3-operativo-r2",
+  "device": "playwright-chromium iPhone-viewport (NO dispositivo físico)",
+  "exceljs_blocker": "RESOLVED_INLINE",
+  "steps": [
+    {
+      "step": 1,
+      "name": "open_pilot",
+      "ok": true,
+      "exceljs": true
+    },
+    {
+      "step": 2,
+      "name": "version_banner_isolation",
+      "ok": true,
+      "ver": {
+        "app": "v8.3-operativo-r2",
+        "banner": "HIELITOS AHH!! · v8.3-operativo-r2 · PILOTO AISLADO (no producción)",
+        "safe": true,
+        "cloud": true,
+        "inline": true
+      }
+    },
+    {
+      "step": 3,
+      "name": "ss_card_visible",
+      "ok": true
+    },
+    {
+      "step": 4,
+      "name": "excel_read_analyze",
+      "ok": true,
+      "preview": {
+        "n": 10,
+        "sheet": "Súper Sánchez",
+        "hash": "fh_240be01b_7854"
+      }
+    },
+    {
+      "step": 5,
+      "name": "authorize_apply",
+      "ok": true,
+      "applied": {
+        "applied": 9,
+        "backupId": "bk-1796444990739-d8u7r",
+        "debt9002": 0
+      }
+    },
+    {
+      "step": 6,
+      "name": "reimport_no_dup",
+      "ok": true,
+      "idem": {
+        "selected": 0,
+        "skips": 0
+      }
+    },
+    {
+      "step": 7,
+      "name": "persist_reopen",
+      "ok": true,
+      "persisted": {
+        "hist": 1,
+        "debt": 0
+      }
+    }
+  ],
+  "screenshots": [
+    "UI_01_piloto_abierto.png",
+    "UI_02_conciliacion_ss_ubicacion.png",
+    "UI_03_excel_analizado.png",
+    "UI_04_aplicado.png",
+    "UI_05_reimport_idempotente.png"
+  ],
+  "PASS": 7,
+  "FAIL": 0
+}

@@ -1,3 +1,4 @@
-HIELITOS AHH!! V8.3 OPERATIVO — PILOTO SAFE_TEST
-Misma apariencia que la app publicada. Mejoras funcionales + IndexedDB.
+HIELITOS AHH!! v8.3-operativo-r2 — PILOTO SAFE_TEST
+ExcelJS va INLINE en index.html (Safari iPhone).
+vendor/exceljs.min.js también incluido como respaldo.
 Sin producción / sin Supabase productivo.

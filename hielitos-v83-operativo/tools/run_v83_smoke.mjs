@@ -83,7 +83,7 @@ async function main() {
   rows.push({ id: 'SCRUB', status: !html.includes('sb_publishable_') && !html.includes('hdiugadrnvepalrxjljq') ? 'PASS' : 'FAIL' });
 
   const summary = {
-    version: 'v8.3-operativo-r1',
+    version: 'v8.3-operativo-r2',
     PASS: rows.filter(r => r.status === 'PASS').length,
     FAIL: rows.filter(r => r.status === 'FAIL').length,
     rows

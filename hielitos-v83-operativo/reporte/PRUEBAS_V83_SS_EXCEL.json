@@ -1,8 +1,16 @@
 {
-  "version": "v8.3-operativo-r1",
-  "PASS": 9,
+  "version": "v8.3-operativo-r2",
+  "PASS": 15,
   "FAIL": 0,
   "rows": [
+    {
+      "id": "EXCELJS-READY",
+      "status": "PASS",
+      "excelReady": {
+        "defined": true,
+        "inline": true
+      }
+    },
     {
       "id": "ISO-CLOUD",
       "status": "PASS",
@@ -16,19 +24,49 @@
     {
       "id": "SS-VISIBLE",
       "status": "PASS",
-      "label": "Conciliar Excel Súper Sánchez"
+      "layout": {
+        "label": "Conciliación Súper Sánchez",
+        "btnText": "Cargar Excel",
+        "orderOk": true,
+        "histCollapsed": true
+      }
+    },
+    {
+      "id": "SS-BEFORE-HIST",
+      "status": "PASS",
+      "layout": {
+        "label": "Conciliación Súper Sánchez",
+        "btnText": "Cargar Excel",
+        "orderOk": true,
+        "histCollapsed": true
+      }
+    },
+    {
+      "id": "HIST-COLLAPSED",
+      "status": "PASS",
+      "layout": {
+        "label": "Conciliación Súper Sánchez",
+        "btnText": "Cargar Excel",
+        "orderOk": true,
+        "histCollapsed": true
+      }
     },
     {
       "id": "SS-ANALYZE",
       "status": "PASS",
       "preview1": {
-        "n": 4,
+        "n": 10,
         "kinds": {
           "factura_nueva": 3,
-          "pago_nuevo": 1
+          "pago_nuevo": 1,
+          "factura_nueva+pago": 2,
+          "sin_cambios": 2,
+          "importe": 1,
+          "cancelacion_o_sustitucion": 1
         },
-        "fileHash": "fh_2f0d548e_6837",
-        "selected": 4
+        "fileHash": "fh_240be01b_7854",
+        "sheetName": "Súper Sánchez",
+        "sheetHow": "nombre Súper Sánchez"
       }
     },
     {
@@ -37,8 +75,38 @@
       "enviada": {
         "kind": "factura_nueva",
         "selected": true,
-        "reason": "Factura SS no encontrada en la app",
-        "status": "ENVIADA"
+        "reason": "Factura SS no encontrada en la app · ENVIADA sin fecha de pago → queda a crédito",
+        "status": "ENVIADA",
+        "payDate": ""
+      }
+    },
+    {
+      "id": "SS-ENVIADA-WITH-PAYDATE",
+      "status": "PASS",
+      "enviadaPay": {
+        "kind": "factura_nueva+pago",
+        "selected": true,
+        "payDate": "2026-12-01",
+        "after": {
+          "date": "2026-11-18",
+          "total": 228,
+          "pay": "Debe",
+          "paid": 228,
+          "debt": 0,
+          "store": "Jalpa 2",
+          "bags": 12,
+          "status": "Pagado",
+          "payDate": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "SS-NO-SECOND-PAY",
+      "status": "PASS",
+      "noDupPay": {
+        "kind": "sin_cambios",
+        "selected": false,
+        "reason": "Pago ya registrado — no duplicar"
       }
     },
     {
@@ -47,26 +115,119 @@
       "after1": {
         "n9001": true,
         "debt9001": 380,
-        "pay9001": "Debe",
         "debt9002": 0,
         "paid9002": 836,
         "method": "Transferencia",
+        "debt9005": 0,
+        "pays9005": 1,
+        "backupId": "bk-1796444984290-m3a48",
         "hist": {
-          "id": "ssrec_mx9w95lj_w3hetb",
-          "ts": 1796443797655,
-          "fileName": "v83_ss_control_folio_ficticio.xlsx",
-          "fileHash": "fh_2f0d548e_6837",
-          "proposed": 4,
-          "authorized": 4,
-          "applied": 4,
+          "id": "ssrec_mx9wyl7n_gbzly5",
+          "ts": 1796444984291,
+          "fileName": "PLANTILLA_SS_CONTROL_FOLIO_FICTICIA.xlsx",
+          "fileHash": "fh_240be01b_7854",
+          "sheetName": "Súper Sánchez",
+          "proposed": 10,
+          "authorized": 7,
+          "applied": 7,
           "omitted": 0,
-          "cxcBefore": 1026,
-          "cxcAfter": 988,
-          "backupId": "bak_1796443797655",
+          "cxcBefore": 1406,
+          "cxcAfter": 1483,
+          "backupId": "bk-1796444984290-m3a48",
           "status": "applied",
-          "revertHint": "Restaurar respaldo bak_1796443797655 desde Datos → respaldos versionados"
+          "affected": [
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_f6bn9i",
+              "invoice": "9001",
+              "before": null,
+              "after": {
+                "total": 380,
+                "debt": 380
+              }
+            },
+            {
+              "op": "update",
+              "id": "seed9002",
+              "invoice": "9002",
+              "before": {
+                "total": 836,
+                "paid": 0,
+                "debt": 836,
+                "date": "2026-11-20",
+                "store": "Jalpa 8"
+              },
+              "after": {
+                "total": 836,
+                "paid": 836,
+                "debt": 0,
+                "date": "2026-11-20",
+                "store": "Jalpa 8"
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_7u9dje",
+              "invoice": "9003",
+              "before": null,
+              "after": {
+                "total": 418,
+                "debt": 418
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_9cduiy",
+              "invoice": "9004",
+              "before": null,
+              "after": {
+                "total": 190,
+                "debt": 0
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_dii1qz",
+              "invoice": "9005",
+              "before": null,
+              "after": {
+                "total": 228,
+                "debt": 0
+              }
+            },
+            {
+              "op": "update",
+              "id": "seed9007",
+              "invoice": "9007",
+              "before": {
+                "total": 380,
+                "paid": 0,
+                "debt": 380,
+                "date": "2026-11-01",
+                "store": "Nacajuca 2"
+              },
+              "after": {
+                "total": 400,
+                "paid": 0,
+                "debt": 400,
+                "date": "2026-11-01",
+                "store": "Nacajuca 2"
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_9jtq20",
+              "invoice": "9010",
+              "before": null,
+              "after": {
+                "total": 95,
+                "debt": 95
+              }
+            }
+          ],
+          "revertHint": "Restaurar respaldo bk-1796444984290-m3a48 desde Datos → respaldos versionados (preserva ops posteriores si se hace merge)"
         },
-        "salesN": 4
+        "salesN": 8
       }
     },
     {
@@ -80,33 +241,140 @@
       }
     },
     {
+      "id": "SS-ENVIADA-PAY-APPLIED",
+      "status": "PASS",
+      "after1": {
+        "n9001": true,
+        "debt9001": 380,
+        "debt9002": 0,
+        "paid9002": 836,
+        "method": "Transferencia",
+        "debt9005": 0,
+        "pays9005": 1,
+        "backupId": "bk-1796444984290-m3a48",
+        "hist": {
+          "id": "ssrec_mx9wyl7n_gbzly5",
+          "ts": 1796444984291,
+          "fileName": "PLANTILLA_SS_CONTROL_FOLIO_FICTICIA.xlsx",
+          "fileHash": "fh_240be01b_7854",
+          "sheetName": "Súper Sánchez",
+          "proposed": 10,
+          "authorized": 7,
+          "applied": 7,
+          "omitted": 0,
+          "cxcBefore": 1406,
+          "cxcAfter": 1483,
+          "backupId": "bk-1796444984290-m3a48",
+          "status": "applied",
+          "affected": [
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_f6bn9i",
+              "invoice": "9001",
+              "before": null,
+              "after": {
+                "total": 380,
+                "debt": 380
+              }
+            },
+            {
+              "op": "update",
+              "id": "seed9002",
+              "invoice": "9002",
+              "before": {
+                "total": 836,
+                "paid": 0,
+                "debt": 836,
+                "date": "2026-11-20",
+                "store": "Jalpa 8"
+              },
+              "after": {
+                "total": 836,
+                "paid": 836,
+                "debt": 0,
+                "date": "2026-11-20",
+                "store": "Jalpa 8"
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_7u9dje",
+              "invoice": "9003",
+              "before": null,
+              "after": {
+                "total": 418,
+                "debt": 418
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_9cduiy",
+              "invoice": "9004",
+              "before": null,
+              "after": {
+                "total": 190,
+                "debt": 0
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_dii1qz",
+              "invoice": "9005",
+              "before": null,
+              "after": {
+                "total": 228,
+                "debt": 0
+              }
+            },
+            {
+              "op": "update",
+              "id": "seed9007",
+              "invoice": "9007",
+              "before": {
+                "total": 380,
+                "paid": 0,
+                "debt": 380,
+                "date": "2026-11-01",
+                "store": "Nacajuca 2"
+              },
+              "after": {
+                "total": 400,
+                "paid": 0,
+                "debt": 400,
+                "date": "2026-11-01",
+                "store": "Nacajuca 2"
+              }
+            },
+            {
+              "op": "create",
+              "id": "ss_mx9wyl7n_9jtq20",
+              "invoice": "9010",
+              "before": null,
+              "after": {
+                "total": 95,
+                "debt": 95
+              }
+            }
+          ],
+          "revertHint": "Restaurar respaldo bk-1796444984290-m3a48 desde Datos → respaldos versionados (preserva ops posteriores si se hace merge)"
+        },
+        "salesN": 8
+      }
+    },
+    {
       "id": "SS-IDEMPOTENT",
       "status": "PASS",
       "after2": {
-        "salesN": 4,
+        "salesN": 8,
         "pays9002": 1,
-        "lastHist": {
-          "id": "ssrec_mx9w95lj_w3hetb",
-          "ts": 1796443797655,
-          "fileName": "v83_ss_control_folio_ficticio.xlsx",
-          "fileHash": "fh_2f0d548e_6837",
-          "proposed": 4,
-          "authorized": 4,
-          "applied": 4,
-          "omitted": 0,
-          "cxcBefore": 1026,
-          "cxcAfter": 988,
-          "backupId": "bak_1796443797655",
-          "status": "applied",
-          "revertHint": "Restaurar respaldo bak_1796443797655 desde Datos → respaldos versionados"
-        }
+        "pays9009": 1
       }
     },
     {
       "id": "SS-PERSIST",
       "status": "PASS",
       "persisted": {
-        "salesN": 4,
+        "salesN": 8,
         "histN": 1
       }
     },
@@ -116,6 +384,8 @@
       "regs": 0
     }
   ],
+  "fixture": "/workspace/hielitos-v83-piloto/PLANTILLA_SS_CONTROL_FOLIO_FICTICIA.xlsx",
+  "device": "playwright-chromium-mobile-viewport (NO iPhone físico)",
   "production_unchanged": true,
   "supabase_prod_writes": false
 }

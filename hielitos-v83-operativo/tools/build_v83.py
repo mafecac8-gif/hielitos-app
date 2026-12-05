@@ -20,10 +20,12 @@ SEC = CAND_DIR / "tools" / "v83_security_isolation.js"
 SSX = CAND_DIR / "tools" / "v83_ss_excel.js"
 XLOADER = CAND_DIR / "tools" / "v83_exceljs_loader.js"
 VLAYOUT = CAND_DIR / "tools" / "v83_ventas_layout.js"
+HIST = CAND_DIR / "tools" / "v83_historico_loader.js"
 VENDOR = CAND_DIR / "vendor" / "exceljs.min.js"
+HIST_SRC = Path("/opt/cursor/artifacts/05_hielitos_ahh_conciliado_SIMULACION_2026-12-04_donaciones.json")
 
 EXPECTED_PQ3 = "bc3205a4272a72d4ed4c48ebc6bf61f67e97b2f1a58edb7178f8281ebb2f0be9"
-VERSION = "v8.3-operativo-r2"
+VERSION = "v8.3-operativo-estable"
 PUBLISHED_URL = "https://mafecac8-gif.github.io/hielitos-app/hielitos.html"
 
 
@@ -100,6 +102,7 @@ def force_isolation(html: str, *, scrub_recovery: bool) -> str:
         "APP_VERSION='v8.2-idb-candidato-r1'",
         "APP_VERSION='v8.2.1-idb-candidato-r1'",
         "APP_VERSION='v8.3-operativo-r1'",
+        "APP_VERSION='v8.3-operativo-r2'",
     ):
         html = html.replace(old, f"APP_VERSION='{VERSION}'")
     html = re.sub(
@@ -182,15 +185,17 @@ def build() -> dict:
         OPS.read_text(encoding="utf-8"),
         SSX.read_text(encoding="utf-8"),
         VLAYOUT.read_text(encoding="utf-8"),
+        HIST.read_text(encoding="utf-8"),
         SEC.read_text(encoding="utf-8"),
     ]
     html = inject_scripts(html, scripts)
     # Candidate isolated by default (keeps RECOVERY_BACKUP for migration prep; no prod keys)
     html = scrub_for_candidate(html)
 
-    cand_path = CAND_DIR / "hielitos_V8_3_OPERATIVO_r2.html"
-    # keep r1 name as same revision pointer for continuity (R2 is official)
+    cand_path = CAND_DIR / "hielitos_V8_3_OPERATIVO_ESTABLE.html"
     cand_path.write_text(html, encoding="utf-8")
+    # Pointers históricos (mismo contenido estable; no son candidatos distintos)
+    (CAND_DIR / "hielitos_V8_3_OPERATIVO_r2.html").write_text(html, encoding="utf-8")
     (CAND_DIR / "hielitos_V8_3_OPERATIVO_r1.html").write_text(html, encoding="utf-8")
 
     pilot_html = scrub_for_pilot(html)
@@ -223,11 +228,17 @@ def build() -> dict:
             pilot_html = re.sub(r"<body([^>]*)>", r"<body\1>\n" + banner, pilot_html, count=1)
 
     (PILOT_DIR / "index.html").write_text(pilot_html, encoding="utf-8")
+    # Histórico r4 para carga SAFE_TEST (no prod)
+    datos_dir = PILOT_DIR / "datos"
+    datos_dir.mkdir(exist_ok=True)
+    if HIST_SRC.exists():
+        shutil.copy2(HIST_SRC, datos_dir / "HISTORICO_R4_SIMULACION.json")
     (PILOT_DIR / "cursor-app.json").write_text(json.dumps({"name": "hielitos-operativo"}, indent=2), encoding="utf-8")
     (PILOT_DIR / "LEE_PRIMERO.txt").write_text(
-        f"HIELITOS AHH!! {VERSION} — PILOTO SAFE_TEST\n"
-        "ExcelJS va INLINE en index.html (Safari iPhone).\n"
-        "vendor/exceljs.min.js también incluido como respaldo.\n"
+        f"HIELITOS AHH!! {VERSION} — PILOTO SAFE_TEST / FASE 1 OPERATIVA\n"
+        "Historial de ventas restaurado (contraído, no eliminado).\n"
+        "Conciliación Excel automática = FASE 2 deshabilitada.\n"
+        "Datos → Cargar histórico r4 (SAFE_TEST) para ver CxC conciliados.\n"
         "Sin producción / sin Supabase productivo.\n",
         encoding="utf-8",
     )
@@ -235,7 +246,9 @@ def build() -> dict:
         json.dumps(
             {
                 "version": VERSION,
-                "exceljs": "inline+vendor",
+                "phase1": True,
+                "phase2_excel_auto": False,
+                "historico_r4": "datos/HISTORICO_R4_SIMULACION.json",
                 "isolation": "SAFE_TEST forced + CLOUD_DISABLED",
                 "built_at": datetime.now(timezone.utc).isoformat(),
             },
@@ -246,21 +259,24 @@ def build() -> dict:
 
     meta = {
         "version": VERSION,
-        "strategy": "published UI preserved; ExcelJS inline for iPhone; Ventas layout; r4 SS",
+        "strategy": "Phase1 ops: restore sales history; Excel auto deferred; r4 load in SAFE_TEST",
         "published_url": PUBLISHED_URL,
-        "main_file": "hielitos-v83-operativo/hielitos_V8_3_OPERATIVO_r2.html",
+        "main_file": "hielitos-v83-operativo/hielitos_V8_3_OPERATIVO_ESTABLE.html",
         "pilot_entry": "hielitos-v83-piloto/index.html",
         "pq3_sha": pq3_sha,
         "candidate_sha": sha256(cand_path),
         "pilot_index_sha": sha256(PILOT_DIR / "index.html"),
         "exceljs_vendor_sha": sha256(VENDOR),
         "exceljs_inline": True,
+        "phase2_excel_disabled": True,
+        "historico_r4_bundled": (datos_dir / "HISTORICO_R4_SIMULACION.json").exists(),
         "enhancements_sha": sha256(ENH),
         "ops_patch_sha": sha256(OPS),
         "security_sha": sha256(SEC),
         "ss_excel_sha": sha256(SSX),
         "exceljs_loader_sha": sha256(XLOADER),
         "ventas_layout_sha": sha256(VLAYOUT),
+        "historico_loader_sha": sha256(HIST),
         "built_at": datetime.now(timezone.utc).isoformat(),
         "production_unchanged": True,
         "supabase_prod_writes": False,
@@ -268,7 +284,7 @@ def build() -> dict:
         "r4_imported": False,
         "visual_redesign": "SUSPENDED",
         "cloud_isolation": True,
-        "exceljs_iphone_blocker": "FIXED_INLINE",
+        "regression_fix": "hist_hidden_by_display_none + excel_await_broke_ios_picker",
     }
     (CAND_DIR / "V83_BUILD_META.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     (ART / "V83_BUILD_META.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

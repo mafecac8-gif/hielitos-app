@@ -60,5 +60,5 @@
     }
   }catch(_){}
 
-  window.V83_SECURITY={isolated:true, cloudDisabled:true, version:'v8.3-operativo-r2', exceljs:'inline+vendor'};
+  window.V83_SECURITY={isolated:true, cloudDisabled:true, version:'v8.3-operativo-estable', phase2_excel:false};
 })();

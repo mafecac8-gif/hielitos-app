@@ -1,6 +1,8 @@
 {
-  "version": "v8.3-operativo-r2",
-  "exceljs": "inline+vendor",
+  "version": "v8.3-operativo-estable",
+  "phase1": true,
+  "phase2_excel_auto": false,
+  "historico_r4": "datos/HISTORICO_R4_SIMULACION.json",
   "isolation": "SAFE_TEST forced + CLOUD_DISABLED",
-  "built_at": "2026-12-05T04:29:41.610476+00:00"
+  "built_at": "2026-12-05T04:51:38.864306+00:00"
 }

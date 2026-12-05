@@ -1,0 +1,22 @@
+HIELITOS AHH!! V8.2.1 — PILOTO SAFE_TEST
+Versión: v8.2.1-idb-candidato-r1
+
+COMPUTADORA
+1. Descomprime el ZIP
+2. Abre index.html en Chrome/Edge/Firefox
+3. Debe verse navegación: Inicio · Stock · Ventas · Gastos · Más
+
+IPHONE
+- Abrir HTML local desde Archivos NO garantiza IndexedDB.
+- Alternativa segura: alojamiento privado autenticado (Cursor private app).
+- Requiere autorización expresa antes de habilitar hosting.
+
+RESTRICCIONES
+PRODUCCIÓN SIN CAMBIOS · SUPABASE PROD SIN ESCRITURAS · r4 NO IMPORTADA · MIGRACIÓN NO EJECUTADA
+
+HASHES
+{
+  "candidate": "23b3b7c1cf108810d6636e9ade19e96407cc14ee484090e4d8494f4058a9c7ce",
+  "pilot_index": "a84a31e2d29629f2f98d9ce869cd320b1e9d158515c4ec226e663760199647c1",
+  "stabilization_js": "568495e0c4e747c9bf3a11953916b87e6fe7741881f837a4cf474e0557092cab"
+}

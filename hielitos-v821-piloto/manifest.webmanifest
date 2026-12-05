@@ -1,0 +1,32 @@
+{
+  "name": "Hielitos AHH!! V8.2.1",
+  "short_name": "Hielitos",
+  "description": "Piloto privado SAFE_TEST · datos ficticios · sin producción",
+  "start_url": "./index.html?safeTest=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F1F5F9",
+  "theme_color": "#1768AC",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

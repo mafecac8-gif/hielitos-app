@@ -1,0 +1,31 @@
+GUÍA DE PRUEBAS USUARIO — V8.2
+
+A. Ventas
+1) Efectivo sin capturar monto → Pagado, cobrado=total, debe=0
+2) Transferencia sin capturar monto → igual
+3) Debe → cobrado=0, pendiente=total
+4) Parcial → captura monto + método, sin sobrepago
+5) Cliente Súper Sánchez → precio 19, inicia Debe
+6) Cobro Sánchez → Transferencia, no nueva venta ni nuevo descuento stock
+
+B. Inventario
+1) Producción → +hielo, −empaques (si hay conteo)
+2) Compra hielo proveedor empaque → +hielo, gasto vinculado, empaques propios 0
+3) Compra hielo empaque propio → +hielo, −empaques, costo empaque no es 2º pago
+4) Donación → −stock, ingreso 0, CxC 0, reserva 0
+5) Merma / ajuste con signo en formulario (sin prompt nativo)
+
+C. Empaques y reserva
+1) Sin conteo inicial muestra Pendiente
+2) Compra empaques vacíos no sube hielo
+3) Reserva teórica solo tras cobro elegible; transferida aparte
+
+D. Conciliación Excel SS
+1) Cargar plantilla ficticia
+2) Revisar clasificación; autorizar cambios
+3) Re-cargar mismo archivo → 0 cambios nuevos
+
+E. Persistencia local
+1) Registrar venta offline
+2) Cerrar pestaña y reabrir (piloto SAFE_TEST)
+3) Verificar que el registro sigue

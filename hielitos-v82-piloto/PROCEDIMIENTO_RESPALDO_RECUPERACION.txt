@@ -1,0 +1,6 @@
+RESPALDO Y RECUPERACIÓN (piloto V8.2)
+1. Datos → Descargar respaldo JSON / Exportación emergencia
+2. Antes de conciliar Excel SS se intenta respaldo versionado automático
+3. Importar respaldo JSON desde Datos
+4. No restaurar bases antiguas eliminando movimientos posteriores sin revisión
+5. Estado de chips: Local Guardado ≠ Nube Confirmada

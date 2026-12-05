@@ -1,0 +1,218 @@
+[
+  {
+    "id": "OBS-001",
+    "tema": "Efectivo/Transfer sin monto quedan Debe",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T02 T03 auto paid=total"
+  },
+  {
+    "id": "OBS-002",
+    "tema": "Demasiadas interacciones manuales",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "Mobile CSS + fewer prompts; more polish pending"
+  },
+  {
+    "id": "OBS-003",
+    "tema": "Edición gastos con prompts consecutivos",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T10 formulario integral"
+  },
+  {
+    "id": "OBS-004",
+    "tema": "UI no mobile-first",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "CSS v82 + botones grandes"
+  },
+  {
+    "id": "OBS-005",
+    "tema": "Impacto financiero donaciones poco visible",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T07 + panel impacto"
+  },
+  {
+    "id": "OBS-006",
+    "tema": "Sin control visible empaques vacíos",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T11 panel empaques"
+  },
+  {
+    "id": "OBS-007",
+    "tema": "Trazabilidad stock antes/después",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "opImpacts en altas nuevas; histórico legacy=no disponible"
+  },
+  {
+    "id": "OBS-008",
+    "tema": "Ver detalle en historial",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "viewOpDetail + panel; botones listado a extender"
+  },
+  {
+    "id": "OBS-009",
+    "tema": "Inventario empaques independiente",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "packStock/packMoves"
+  },
+  {
+    "id": "OBS-010",
+    "tema": "Donaciones reglas financieras",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T07 T12"
+  },
+  {
+    "id": "OBS-011",
+    "tema": "Reserva bolsas visible",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "reserveLedger + panel"
+  },
+  {
+    "id": "OBS-012",
+    "tema": "Importador Excel SS",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T15 análisis; apply selectivo"
+  },
+  {
+    "id": "OBS-013",
+    "tema": "ENVIADA≠PAGADA",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "ssClassify"
+  },
+  {
+    "id": "OBS-014",
+    "tema": "Fechas combinadas pago",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "ExcelJS cell handling; plantilla ficticia"
+  },
+  {
+    "id": "OBS-015",
+    "tema": "No duplicar al reimportar",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "dup checks en pagos; prueba repetición pendiente ampliar"
+  },
+  {
+    "id": "OBS-016",
+    "tema": "No borrar por ausencia en Excel",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "no delete path"
+  },
+  {
+    "id": "OBS-017",
+    "tema": "Historial conciliaciones",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "ssReconcileHistory"
+  },
+  {
+    "id": "OBS-018",
+    "tema": "SS precio 19",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T06"
+  },
+  {
+    "id": "OBS-019",
+    "tema": "SS inicia Debe",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T06"
+  },
+  {
+    "id": "OBS-020",
+    "tema": "Cobro SS Transferencia",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "modal cobro + reconcile forceTransfer"
+  },
+  {
+    "id": "OBS-021",
+    "tema": "No nueva venta al cobrar",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "confirmCobroVenta"
+  },
+  {
+    "id": "OBS-022",
+    "tema": "Tarifas configurables/protegidas",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "settings.v82.ssUnitPrice + clientPricing"
+  },
+  {
+    "id": "OBS-023",
+    "tema": "Compra hielo formulario único",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T08 T09"
+  },
+  {
+    "id": "OBS-024",
+    "tema": "Compra genera gasto vinculado",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T08"
+  },
+  {
+    "id": "OBS-025",
+    "tema": "Origen empaque proveedor/propio/mixto",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "UI + validación mixta"
+  },
+  {
+    "id": "OBS-026",
+    "tema": "Costo empaque no 2º pago",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "T09 packCost"
+  },
+  {
+    "id": "OBS-027",
+    "tema": "Bidireccional Gastos↔Stock",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "desde Stock/Producción; entrada Gastos categoría lista"
+  },
+  {
+    "id": "OBS-028",
+    "tema": "Edición/eliminación vinculada",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "delete/edit linked; bloqueo stock vendido heurístico"
+  },
+  {
+    "id": "OBS-029",
+    "tema": "COGS vs compra inventario",
+    "estado": "DOCUMENTADO",
+    "evidencia": "isInventoryPurchase flag; margen en reportes a ampliar"
+  },
+  {
+    "id": "OBS-030",
+    "tema": "Método costo inventario mezclado",
+    "estado": "PENDIENTE_AUTORIZACION",
+    "evidencia": "propuesta promedio ponderado; no retroactivo"
+  },
+  {
+    "id": "OBS-031",
+    "tema": "Reserva solo cobrado elegible",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "packOrigin own only"
+  },
+  {
+    "id": "OBS-032",
+    "tema": "Reserva teórica≠transferida",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "reserveSummary"
+  },
+  {
+    "id": "OBS-033",
+    "tema": "Compra empaques vacíos",
+    "estado": "IMPLEMENTADO",
+    "evidencia": "savePackPurchase"
+  },
+  {
+    "id": "OBS-034",
+    "tema": "Acceso iPhone",
+    "estado": "PROPUESTO",
+    "evidencia": "ZIP + alternativa publish privado autenticado; sin deploy sin autorización"
+  },
+  {
+    "id": "OBS-035",
+    "tema": "Sync E2E multi-dispositivo",
+    "estado": "NOT_TESTED",
+    "evidencia": "T16; cloud disabled en piloto"
+  },
+  {
+    "id": "OBS-036",
+    "tema": "Persistencia offline real",
+    "estado": "IMPLEMENTADO_PARCIAL",
+    "evidencia": "T13 SAFE_TEST LS/IDB; E2E cola CAS pendiente"
+  }
+]

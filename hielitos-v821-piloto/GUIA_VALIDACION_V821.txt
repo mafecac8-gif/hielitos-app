@@ -1,0 +1,7 @@
+GUÍA BREVE V8.2.1
+1) Ventas: tocar Transferencia / Debe / Parcial (clientes regulares) — deben activarse
+2) Súper Sánchez: precio 19, Debe; Efectivo deshabilitado visualmente
+3) Stock: tocar Compra de hielo / Merma / Donación / Ajuste — campos dinámicos
+4) Editar un gasto: formulario debajo, Cancelar/Guardar
+5) Tras guardar: confirmación compacta (no panel verde oscuro)
+6) Más: checklist, activos, clientes, datos

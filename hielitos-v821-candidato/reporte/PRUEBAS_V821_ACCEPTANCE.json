@@ -1,0 +1,396 @@
+{
+  "version": "v8.2.1-idb-candidato-r1",
+  "total": 15,
+  "PASS": 14,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "NOT_TESTED": 1,
+  "root_cause": "V8.2 mountV82UI replaced choice segment innerHTML and wiped choice() onclick bindings; mobile nav overlapped pay controls.",
+  "rows": [
+    {
+      "id": "V82-002a",
+      "scenario": "UI click Transferencia (móvil)",
+      "expected": "active=Transferencia",
+      "observed": [
+        "Transferencia"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "active": [
+          "Transferencia"
+        ]
+      },
+      "at": "2026-12-05T03:07:34.309Z"
+    },
+    {
+      "id": "V82-002b",
+      "scenario": "UI click Debe (móvil)",
+      "expected": "active=Debe",
+      "observed": [
+        "Debe"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "active": [
+          "Debe"
+        ]
+      },
+      "at": "2026-12-05T03:07:34.372Z"
+    },
+    {
+      "id": "V82-002c",
+      "scenario": "UI click Parcial (móvil)",
+      "expected": "active=Parcial",
+      "observed": [
+        "Parcial"
+      ],
+      "status": "PASS",
+      "evidence": {
+        "active": [
+          "Parcial"
+        ]
+      },
+      "at": "2026-12-05T03:07:34.439Z"
+    },
+    {
+      "id": "V82-001-Compra",
+      "scenario": "UI click Stock Compra hielo",
+      "expected": "active=Compra hielo",
+      "observed": {
+        "got": [
+          "Compra hielo"
+        ],
+        "panel": "block"
+      },
+      "status": "PASS",
+      "evidence": {
+        "got": [
+          "Compra hielo"
+        ],
+        "panel": "block"
+      },
+      "at": "2026-12-05T03:07:35.062Z"
+    },
+    {
+      "id": "V82-001-Merma",
+      "scenario": "UI click Stock Merma",
+      "expected": "active=Merma",
+      "observed": {
+        "got": [
+          "Merma"
+        ],
+        "panel": "n/a"
+      },
+      "status": "PASS",
+      "evidence": {
+        "got": [
+          "Merma"
+        ],
+        "panel": "n/a"
+      },
+      "at": "2026-12-05T03:07:35.275Z"
+    },
+    {
+      "id": "V82-001-Donaci",
+      "scenario": "UI click Stock Donación",
+      "expected": "active=Donación",
+      "observed": {
+        "got": [
+          "Donación"
+        ],
+        "panel": "block"
+      },
+      "status": "PASS",
+      "evidence": {
+        "got": [
+          "Donación"
+        ],
+        "panel": "block"
+      },
+      "at": "2026-12-05T03:07:35.477Z"
+    },
+    {
+      "id": "V82-001-Ajuste",
+      "scenario": "UI click Stock Ajuste inventario",
+      "expected": "active=Ajuste inventario",
+      "observed": {
+        "got": [
+          "Ajuste inventario"
+        ],
+        "panel": "block"
+      },
+      "status": "PASS",
+      "evidence": {
+        "got": [
+          "Ajuste inventario"
+        ],
+        "panel": "block"
+      },
+      "at": "2026-12-05T03:07:35.697Z"
+    },
+    {
+      "id": "V82-003",
+      "scenario": "Venta Transferencia UI + confirmación compacta",
+      "expected": "sale paid=60, toast visible",
+      "observed": {
+        "sale": {
+          "id": "sale_mx9u10zp_y3kgsz",
+          "date": "2026-12-05",
+          "client": "Cliente Regular Demo",
+          "tipo": "Cubo",
+          "qty": 2,
+          "price": 30,
+          "total": 60,
+          "pay": "Transferencia",
+          "paid": 60,
+          "debt": 0,
+          "status": "Pagado",
+          "comment": "",
+          "payments": [
+            {
+              "ts": 1796440059205,
+              "date": "2026-12-05",
+              "amount": 60,
+              "method": "Transferencia",
+              "note": "auto-venta"
+            }
+          ],
+          "ts": 1796440059205,
+          "opId": "sale_mx9u10zp_y3kgsz",
+          "packOrigin": "own_assumed_unknown",
+          "lastPayDate": "2026-12-05",
+          "lastPayMethod": "Transferencia",
+          "__reserveAdded": 0
+        },
+        "toast": {
+          "shown": "block",
+          "title": "Venta registrada"
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "sale": {
+          "id": "sale_mx9u10zp_y3kgsz",
+          "date": "2026-12-05",
+          "client": "Cliente Regular Demo",
+          "tipo": "Cubo",
+          "qty": 2,
+          "price": 30,
+          "total": 60,
+          "pay": "Transferencia",
+          "paid": 60,
+          "debt": 0,
+          "status": "Pagado",
+          "comment": "",
+          "payments": [
+            {
+              "ts": 1796440059205,
+              "date": "2026-12-05",
+              "amount": 60,
+              "method": "Transferencia",
+              "note": "auto-venta"
+            }
+          ],
+          "ts": 1796440059205,
+          "opId": "sale_mx9u10zp_y3kgsz",
+          "packOrigin": "own_assumed_unknown",
+          "lastPayDate": "2026-12-05",
+          "lastPayMethod": "Transferencia",
+          "__reserveAdded": 0
+        },
+        "toast": {
+          "shown": "block",
+          "title": "Venta registrada"
+        }
+      },
+      "at": "2026-12-05T03:07:39.620Z"
+    },
+    {
+      "id": "V82-004",
+      "scenario": "Sánchez UI precio 19 y Debe",
+      "expected": "price 19 Debe, Efectivo blocked",
+      "observed": {
+        "price": "19",
+        "pay": [
+          "Debe"
+        ],
+        "efectivoPE": "none"
+      },
+      "status": "PASS",
+      "evidence": {
+        "price": "19",
+        "pay": [
+          "Debe"
+        ],
+        "efectivoPE": "none"
+      },
+      "at": "2026-12-05T03:07:40.116Z"
+    },
+    {
+      "id": "V82-005",
+      "scenario": "Navegación Más",
+      "expected": "sección Más visible",
+      "observed": "block",
+      "status": "PASS",
+      "evidence": {
+        "mas": "block"
+      },
+      "at": "2026-12-05T03:07:40.780Z"
+    },
+    {
+      "id": "V82-006",
+      "scenario": "Edición gasto desplegable",
+      "expected": "host visible con Cancelar/Guardar",
+      "observed": {
+        "host": "block",
+        "hasCancel": true,
+        "hasSave": true
+      },
+      "status": "PASS",
+      "evidence": {
+        "host": "block",
+        "hasCancel": true,
+        "hasSave": true
+      },
+      "at": "2026-12-05T03:07:41.343Z"
+    },
+    {
+      "id": "V82-007",
+      "scenario": "Donación UI sin ingreso",
+      "expected": "income 0 commercial 600",
+      "observed": {
+        "income": 0,
+        "commercialValue": 600,
+        "qty": 20
+      },
+      "status": "PASS",
+      "evidence": {
+        "don": {
+          "income": 0,
+          "commercialValue": 600,
+          "qty": 20
+        }
+      },
+      "at": "2026-12-05T03:07:42.307Z"
+    },
+    {
+      "id": "V82-008",
+      "scenario": "Compra hielo UI vinculada",
+      "expected": "mov+exp 800 own packs",
+      "observed": {
+        "mov": {
+          "id": "buy_mx9u13gi_1580hn",
+          "opId": "buy_mx9u13gi_1580hn",
+          "date": "2026-12-05",
+          "tipo": "Cubo",
+          "mov": "Compra hielo",
+          "qty": 50,
+          "delta": 50,
+          "comment": "",
+          "ts": 1796440062402,
+          "provider": "Ever",
+          "unitCost": 16,
+          "totalCost": 800,
+          "packOrigin": "own",
+          "ownPacks": 50,
+          "provPacks": 0,
+          "packCost": 82.5,
+          "linkedExpenseId": "buy_mx9u13gi_1580hn_exp",
+          "account": "Efectivo",
+          "payMethod": "Efectivo",
+          "ref": ""
+        },
+        "exp": {
+          "id": "buy_mx9u13gi_1580hn_exp",
+          "opId": "buy_mx9u13gi_1580hn",
+          "date": "2026-12-05",
+          "provider": "Ever",
+          "amount": 800,
+          "invoice": "No",
+          "method": "Efectivo",
+          "account": "Efectivo",
+          "ref": "",
+          "category": "Compra de hielo terminado",
+          "isInventoryPurchase": true,
+          "tipo": "Cubo",
+          "qty": 50,
+          "unitCost": 16,
+          "packOrigin": "own",
+          "packCost": 82.5,
+          "estimatedProductCost": 882.5,
+          "comment": "Compra hielo Cubo x50",
+          "ts": 1796440062402,
+          "linkedMovementId": "buy_mx9u13gi_1580hn"
+        }
+      },
+      "status": "PASS",
+      "evidence": {
+        "mov": {
+          "id": "buy_mx9u13gi_1580hn",
+          "opId": "buy_mx9u13gi_1580hn",
+          "date": "2026-12-05",
+          "tipo": "Cubo",
+          "mov": "Compra hielo",
+          "qty": 50,
+          "delta": 50,
+          "comment": "",
+          "ts": 1796440062402,
+          "provider": "Ever",
+          "unitCost": 16,
+          "totalCost": 800,
+          "packOrigin": "own",
+          "ownPacks": 50,
+          "provPacks": 0,
+          "packCost": 82.5,
+          "linkedExpenseId": "buy_mx9u13gi_1580hn_exp",
+          "account": "Efectivo",
+          "payMethod": "Efectivo",
+          "ref": ""
+        },
+        "exp": {
+          "id": "buy_mx9u13gi_1580hn_exp",
+          "opId": "buy_mx9u13gi_1580hn",
+          "date": "2026-12-05",
+          "provider": "Ever",
+          "amount": 800,
+          "invoice": "No",
+          "method": "Efectivo",
+          "account": "Efectivo",
+          "ref": "",
+          "category": "Compra de hielo terminado",
+          "isInventoryPurchase": true,
+          "tipo": "Cubo",
+          "qty": 50,
+          "unitCost": 16,
+          "packOrigin": "own",
+          "packCost": 82.5,
+          "estimatedProductCost": 882.5,
+          "comment": "Compra hielo Cubo x50",
+          "ts": 1796440062402,
+          "linkedMovementId": "buy_mx9u13gi_1580hn"
+        }
+      },
+      "at": "2026-12-05T03:07:42.813Z"
+    },
+    {
+      "id": "V82-009",
+      "scenario": "Sin credenciales prod en piloto",
+      "expected": "clean",
+      "observed": [],
+      "status": "PASS",
+      "evidence": {
+        "bad": []
+      },
+      "at": "2026-12-05T03:07:43.367Z"
+    },
+    {
+      "id": "V82-010",
+      "scenario": "E2E sync 5 dispositivos",
+      "expected": "CAS multi-device",
+      "observed": "NOT TESTED — requiere hosting/API aislada autorizada",
+      "status": "NOT TESTED",
+      "evidence": {},
+      "at": "2026-12-05T03:07:43.367Z"
+    }
+  ]
+}

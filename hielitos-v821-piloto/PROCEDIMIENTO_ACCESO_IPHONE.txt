@@ -1,0 +1,9 @@
+HIELITOS AHH!! V8.2.1 — Acceso iPhone (prioridad)
+=================================================
+
+1. Confirmar Publish PRIVATE desde este chat (Safari o Cursor).
+2. Abrir la URL HTTPS del piloto e iniciar sesión con tu cuenta Cursor.
+3. Safari → Compartir → Agregar a pantalla de inicio.
+
+Datos ficticios SAFE_TEST. Sin producción. Offline local vía IndexedDB + SW.
+Sync multi-dispositivo: backend de pruebas aislado (autorización aparte).

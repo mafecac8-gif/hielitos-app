@@ -1,0 +1,9 @@
+{
+  "version": "v8.2.1-idb-candidato-r1",
+  "mode": "SAFE_TEST",
+  "pwa": true,
+  "production_unchanged": true,
+  "supabase_prod": false,
+  "pilot_index_sha256": "5cfb45d0473c73d67a20a3112dcb3c2d1a80e969e45e86f96520aadafb9017ff",
+  "built_at": "2026-12-05T03:16:13.494297+00:00"
+}

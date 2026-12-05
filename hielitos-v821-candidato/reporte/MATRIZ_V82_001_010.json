@@ -1,0 +1,150 @@
+{
+  "version": "v8.2.1-idb-candidato-r1",
+  "rows": [
+    {
+      "id": "V82-001",
+      "tema": "Selectores Stock (Compra/Merma/Donación/Ajuste)",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-001-Compra",
+          "status": "PASS",
+          "scenario": "UI click Stock Compra hielo"
+        },
+        {
+          "id": "V82-001-Merma",
+          "status": "PASS",
+          "scenario": "UI click Stock Merma"
+        },
+        {
+          "id": "V82-001-Donaci",
+          "status": "PASS",
+          "scenario": "UI click Stock Donación"
+        },
+        {
+          "id": "V82-001-Ajuste",
+          "status": "PASS",
+          "scenario": "UI click Stock Ajuste inventario"
+        }
+      ]
+    },
+    {
+      "id": "V82-002",
+      "tema": "Selectores Ventas (Transferencia/Debe/Parcial)",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-002a",
+          "status": "PASS",
+          "scenario": "UI click Transferencia (móvil)"
+        },
+        {
+          "id": "V82-002b",
+          "status": "PASS",
+          "scenario": "UI click Debe (móvil)"
+        },
+        {
+          "id": "V82-002c",
+          "status": "PASS",
+          "scenario": "UI click Parcial (móvil)"
+        }
+      ]
+    },
+    {
+      "id": "V82-003",
+      "tema": "Confirmación compacta post-venta",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-003",
+          "status": "PASS",
+          "scenario": "Venta Transferencia UI + confirmación compacta"
+        }
+      ]
+    },
+    {
+      "id": "V82-004",
+      "tema": "Reglas Súper Sánchez",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-004",
+          "status": "PASS",
+          "scenario": "Sánchez UI precio 19 y Debe"
+        }
+      ]
+    },
+    {
+      "id": "V82-005",
+      "tema": "Navegación Más",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-005",
+          "status": "PASS",
+          "scenario": "Navegación Más"
+        }
+      ]
+    },
+    {
+      "id": "V82-006",
+      "tema": "Edición desplegable gastos",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-006",
+          "status": "PASS",
+          "scenario": "Edición gasto desplegable"
+        }
+      ]
+    },
+    {
+      "id": "V82-007",
+      "tema": "Donación sin ingreso ficticio",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-007",
+          "status": "PASS",
+          "scenario": "Donación UI sin ingreso"
+        }
+      ]
+    },
+    {
+      "id": "V82-008",
+      "tema": "Compra hielo vinculada Gastos/Stock",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-008",
+          "status": "PASS",
+          "scenario": "Compra hielo UI vinculada"
+        }
+      ]
+    },
+    {
+      "id": "V82-009",
+      "tema": "Piloto sin credenciales productivas",
+      "status": "PASS",
+      "detalle": [
+        {
+          "id": "V82-009",
+          "status": "PASS",
+          "scenario": "Sin credenciales prod en piloto"
+        }
+      ]
+    },
+    {
+      "id": "V82-010",
+      "tema": "E2E sync 5 dispositivos",
+      "status": "NOT TESTED",
+      "detalle": [
+        {
+          "id": "V82-010",
+          "status": "NOT TESTED",
+          "scenario": "E2E sync 5 dispositivos"
+        }
+      ]
+    }
+  ]
+}
